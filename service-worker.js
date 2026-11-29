@@ -1,4 +1,4 @@
-const CACHE_NAME = 'think-and-play-v7.0';
+const CACHE_NAME = 'think-and-play-v7.5';
 const CORE_ASSETS = [
   './',
   './index.html',
