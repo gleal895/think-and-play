@@ -64,7 +64,58 @@
     }
 
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-pill { display: inline-flex; align-items: center; gap: 8px; }
+    .brand-avatar {
+      width: 60px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 35%;
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
     .brand-title { font-weight: 900; font-size: 1.08em; color: var(--primary-dark); letter-spacing: -0.02em; white-space: nowrap; }
+
+    /* Banner Ilustrado da Família na Home */
+    .family-hero {
+      background: #FFFFFF;
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+    }
+    .family-hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .family-hero-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .family-hero-body h2 {
+      font-size: 1.25em;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+    .family-hero-body p {
+      font-size: 0.9em;
+      color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .family-hero { grid-template-columns: 1fr; }
+      .family-hero-img { max-height: 205px; }
+    }
     .profile-switcher { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .profile-btn {
@@ -166,7 +217,7 @@
       scroll-margin-top: 130px;
     }
 
-    /* Caixa clara de instrução ("Como fazer") */
+    /* Caixa clara de instrução ("Como fazer") com áudio obrigatório */
     .how-to-box {
       background: #F0F9FF;
       border: 1.5px solid #BAE6FD;
@@ -177,7 +228,12 @@
       font-weight: 600;
       margin-bottom: 14px;
       line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
+    .how-to-box > span { flex: 1; }
 
     /* Barra de Progresso Universal (Rodadas e Aulas) */
     .round-progress-wrap {
@@ -659,7 +715,10 @@
 
   <header>
     <div class="brand-row">
-      <span class="brand-title">✨ Think &amp; Play</span>
+      <div class="brand-pill">
+        <img src="./family-art.jpg" alt="Think &amp; Play — Papai, Ester e Liz" class="brand-avatar" />
+        <span class="brand-title">✨ Think &amp; Play</span>
+      </div>
       <div class="profile-switcher">
         <button id="btn-ester" type="button" class="profile-btn active" onclick="switchProfile('ester')">👧 Ester (7 anos)</button>
         <button id="btn-liz" type="button" class="profile-btn" onclick="switchProfile('liz')">🧒 Liz (4 anos)</button>
@@ -680,6 +739,17 @@
 
     <!-- HOME VIEW -->
     <section id="home-view">
+      <!-- Banner Ilustrado da Família -->
+      <div class="family-hero">
+        <img src="./family-art.jpg" alt="Ilustração do Papai Gustavo, Ester e Liz" class="family-hero-img" />
+        <div class="family-hero-body">
+          <h2 id="hero-greeting">Oi, Ester! Vamos brincar e aprender juntos?</h2>
+          <p id="hero-sub">Escolha uma aula divertida ou abra a Oficina de Jogos para brincar o quanto quiser!</p>
+          <div>
+            <button id="hero-audio-btn" type="button" class="audio-btn audio-btn-mini" data-speak="Oi, Ester! Vamos brincar e aprender juntos? Escolha uma aula divertida ou abra a Oficina de Jogos!" data-lang="pt-BR">🔊 Ouvir Boas-vindas</button>
+          </div>
+        </div>
+      </div>
       <!-- Sugestão Inteligente Baseada nos Erros (Ciclo Fechado) -->
       <div id="adaptive-recommendation-box" class="adaptive-card hidden">
         <h3>🎯 Sugestão Inteligente para Treinar Hoje</h3>
@@ -891,8 +961,8 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'think_and_play_v75';
-    const LEGACY_KEYS = ['think_and_play_v6', 'copiloto_steam_v6'];
+    const STORAGE_KEY = 'think_and_play_v76';
+    const LEGACY_KEYS = ['think_and_play_v75', 'think_and_play_v6', 'copiloto_steam_v6'];
     const SYNC_CFG_KEY = 'think_and_play_sync_cfg';
     const VOICE_PREF_KEY = 'think_and_play_voice_prefs';
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -1402,14 +1472,11 @@
                   {
                     q: 'Na engenharia, qual forma deixa pontes e telhados mais firmes sem entortar: quadrado ou triângulo?',
                     a: 'Triângulo!',
-                    englishPhrase: "It's a triangle!",
+                    englishPhrase: '',
                     why: 'O triângulo distribui o peso pelos três lados, impedindo que a estrutura dobre.'
                   }
                 ],
-                chunks: [
-                  { en: "It's a triangle!", pt: 'Isto é um triângulo!' },
-                  { en: "Let's test our idea!", pt: 'Vamos testar nossa ideia!' }
-                ],
+                chunks: [],
                 enigma: {
                   title: 'Ponte de Papel Super Forte',
                   hypothesisPrompt: 'Uma folha lisa entre dois livros aguenta um carrinho? E se dobrarmos a folha em sanfona formando triângulos?',
@@ -1445,15 +1512,11 @@
                   {
                     q: 'Se colocarmos uma moeda e uma tampinha plástica na água, qual delas você acha que flutua?',
                     a: 'A tampinha plástica flutua e a moeda afunda!',
-                    englishPhrase: 'Why does it float?',
+                    englishPhrase: '',
                     why: 'Objetos mais leves para o tamanho que ocupam (ou cheios de ar) flutuam; os mais densos (como metal) afundam.'
                   }
                 ],
-                chunks: [
-                  { en: 'Why does it float?', pt: 'Por que isso flutua?' },
-                  { en: "It's heavy!", pt: 'Isso é pesado!' },
-                  { en: "It's light!", pt: 'Isso é leve!' }
-                ],
+                chunks: [],
                 enigma: {
                   title: 'Previsão de Cientista na Água',
                   hypothesisPrompt: 'Uma bola de massinha afunda. Mas se a gente moldar a MESMA massinha como um barquinho, será que ela flutua?',
@@ -1493,10 +1556,7 @@
                     why: 'P e B são parecidos na boca, mas trocar um pelo outro muda completamente o sentido da palavra.'
                   }
                 ],
-                chunks: [
-                  { en: 'Can you repeat, please?', pt: 'Pode repetir, por favor?' },
-                  { en: 'Great job!', pt: 'Ótimo trabalho!' }
-                ],
+                chunks: [],
                 enigma: {
                   title: 'Detetive de Rótulos & Palmas',
                   hypothesisPrompt: 'Qual palavra você acha que tem MAIS sílabas (palmas): CHAVE ou CHOCOLATE?',
@@ -1685,15 +1745,11 @@
                   {
                     q: 'Entre Maçã, Banana e Bola, qual deles NÃO é de comer?',
                     a: 'A Bola!',
-                    englishPhrase: "It's a ball!",
+                    englishPhrase: '',
                     why: 'Maçã e banana são frutas de comer; a bola é um brinquedo!'
                   }
                 ],
-                chunks: [
-                  { en: "It's a ball!", pt: 'É uma bola!' },
-                  { en: 'Happy puppy!', pt: 'Cachorrinho feliz!' },
-                  { en: 'Sleepy cat!', pt: 'Gatinho com sono!' }
-                ],
+                chunks: [],
                 enigma: {
                   title: 'O Intruso dos Brinquedos',
                   hypothesisPrompt: 'Se juntarmos 2 carrinhos e 1 colher, qual objeto não combina com o grupo?',
@@ -2037,11 +2093,34 @@
       showToast(`🎲 Ideia sorteada: ${chosen}`);
     }
 
+    function renderHowTo(htmlText) {
+      const plain = String(htmlText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return `
+        <div class="how-to-box">
+          <span>📌 <strong>Como fazer:</strong> ${htmlText}</span>
+          <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML('Como fazer: ' + plain)}" data-lang="pt-BR">🔊 Ouvir</button>
+        </div>
+      `;
+    }
+
     function renderHome() {
       const prof = state.profiles[state.activeProfile];
       const isLiz = state.activeProfile === 'liz';
 
       updateStarCounter();
+      const heroGreeting = isLiz
+        ? 'Oi, Liz! Vamos brincar e aprender juntas?'
+        : 'Oi, Ester! Vamos brincar e aprender juntos?';
+      const heroSub = isLiz
+        ? 'Toque em um jogo colorido ou em uma brincadeira para ouvir e descobrir!'
+        : 'Escolha uma aula do seu assunto favorito ou abra a Oficina de Jogos sem limite de tempo!';
+      const gEl = document.getElementById('hero-greeting');
+      const sEl = document.getElementById('hero-sub');
+      const aEl = document.getElementById('hero-audio-btn');
+      if (gEl) gEl.textContent = heroGreeting;
+      if (sEl) sEl.textContent = heroSub;
+      if (aEl) aEl.dataset.speak = `${heroGreeting} ${heroSub}`;
+
       document.getElementById('welcome-title').textContent = isLiz
         ? '🌈 Toque em uma brincadeira!'
         : '🚀 Escolha uma Missão para Hoje!';
@@ -2206,10 +2285,7 @@
             why: 'Ligar um assunto novo a coisas reais do dia a dia facilita muito o entendimento.'
           }
         ],
-        chunks: [
-          { en: 'Why does it happen?', pt: 'Por que isso acontece?' },
-          { en: "Let's test our idea!", pt: 'Vamos testar nossa ideia!' }
-        ],
+        chunks: [],
         enigma: {
           title: `Investigação STEAM: ${cleanTitle}`,
           hypothesisPrompt: `Pense como uma cientista: qual é o seu palpite sobre como "${cleanTitle}" funciona ou para que serve?`,
@@ -2398,13 +2474,8 @@
       const topic = prof.topics.find(t => t.id === topicId);
       if (!topic) return;
 
-      // Só intercala outro tema se a criança JÁ estudou aquele tema antes (evita conceito solto fora de contexto!)
-      const studiedTitles = new Set((prof.history || []).map(h => h.topic));
-      const studiedOthers = prof.topics.filter(t => t.id !== topicId && studiedTitles.has(t.title) && t.warmups && t.warmups.length > 0);
-      const isInterleaved = studiedOthers.length > 0;
-      const warmupObj = isInterleaved
-        ? { ...studiedOthers[0].warmups[0], fromTopic: studiedOthers[0].title, isReview: true }
-        : { ...topic.warmups[0], fromTopic: topic.title, isReview: false };
+      // Sempre aquece com uma pergunta DO PRÓPRIO TEMA da aula (sem misturar assuntos desconexos!)
+      const warmupObj = { ...topic.warmups[0], fromTopic: topic.title, isReview: false };
 
       const preparedQuiz = topic.quiz.map(q => ({
         ...q,
@@ -2565,7 +2636,7 @@
                 <span>${escapeHTML(step.text)}</span>
                 ${pos >= 0 ? `<span class="seq-order-badge">${pos + 1}º</span>` : '<span style="color:#64748B; font-size:0.85em;">Tocar</span>'}
               </button>
-              ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(step.speak || step.text)}" data-lang="pt-BR">🔊</button>` : ''}
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(step.speak || step.text)}" data-lang="pt-BR">🔊</button>
             </div>
           `;
         }).join('');
@@ -2605,7 +2676,7 @@
               <button type="button" class="${cls}" style="flex:1;" onclick="pickDeduceCandidate('${escapeHTML(cand.id)}')">
                 <span>${escapeHTML(cand.label)}</span>
               </button>
-              ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(cand.speak || cand.label)}" data-lang="pt-BR">🔊</button>` : ''}
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(cand.speak || cand.label)}" data-lang="${isLiz ? 'pt-BR' : 'en-US'}">🔊</button>
             </div>
           `;
         }).join('');
@@ -2654,11 +2725,11 @@
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
           </div>
-          <div class="how-to-box">📌 <strong>Como fazer:</strong> Leia (ou ouça) a pergunta, tente responder em voz alta primeiro e só depois clique em "Ver Resposta".</div>
+          ${renderHowTo('Leia ou ouça a pergunta abaixo, tente responder em voz alta primeiro e só depois clique em "Ver Resposta".')}
           <div class="section-title">⚡ ${escapeHTML(item.topicTitle)}</div>
           <div class="prompt-box">
             <p style="font-weight:800; font-size:1.1em; margin-bottom:10px;">${escapeHTML(item.warmup.q)}</p>
-            ${isLiz ? `<button type="button" class="audio-btn" data-speak="${escapeHTML(item.warmup.q)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>` : ''}
+            <button type="button" class="audio-btn" data-speak="${escapeHTML(item.warmup.q)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>
           </div>
           ${!activeSession.revealed ? `
             <button type="button" class="btn-primary" onclick="revealFlashItem()">👁️ Ver Resposta &amp; Explicação</button>
@@ -2668,7 +2739,10 @@
                 <strong style="font-size:1.1em; color:#065F46;">✅ ${escapeHTML(item.warmup.a)}</strong>
                 ${item.warmup.englishPhrase ? `<button type="button" class="audio-btn" data-speak="${escapeHTML(item.warmup.englishPhrase)}" data-lang="en-US">🔊 Ouvir Pronúncia</button>` : ''}
               </div>
-              <div class="why-box"><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(item.warmup.why)}</div>
+              <div class="why-box">
+                <div><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(item.warmup.why)}</div>
+                <div style="margin-top:6px;"><button type="button" class="audio-btn audio-btn-mini" style="background:var(--secondary);" data-speak="${escapeHTML(item.warmup.why)}" data-lang="pt-BR">🔊 Ouvir Explicação</button></div>
+              </div>
             </div>
             <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="rateFlashItem(false)">😄 Lembrou Fácil! (+5 ⭐)</button>
@@ -2701,11 +2775,11 @@
         const w = activeSession.interleavedWarmup;
         container.innerHTML = `
           ${progressBarHTML}
-          <div class="section-title">⚡ Etapa 1: Aquecimento da Memória</div>
-          <div class="how-to-box">📌 <strong>Como fazer:</strong> ${w.isReview ? `Antes da aula de hoje, vamos relembrar rapidinho <strong>${escapeHTML(w.fromTopic)}</strong>.` : 'Vamos aquecer com uma pergunta da aula de hoje!'} Tente responder em voz alta antes de abrir a resposta.</div>
+          <div class="section-title">⚡ Etapa 1: Aquecimento da Aula</div>
+          ${renderHowTo('Leia ou ouça a pergunta abaixo, tente responder em voz alta primeiro e só depois toque em "Ver Resposta".')}
           <div class="prompt-box">
             <p style="font-weight:800; font-size:1.1em; margin-bottom:10px;">${escapeHTML(w.q)}</p>
-            ${isLiz ? `<button type="button" class="audio-btn" data-speak="${escapeHTML(w.q)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>` : ''}
+            <button type="button" class="audio-btn" data-speak="${escapeHTML(w.q)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>
           </div>
           ${!activeSession.warmupRevealed ? `
             <button type="button" class="btn-primary" onclick="activeSession.warmupRevealed=true; renderSessionStep();">👁️ Ver Resposta &amp; Explicação</button>
@@ -2715,7 +2789,10 @@
                 <strong style="font-size:1.1em; color:#065F46;">✅ ${escapeHTML(w.a)}</strong>
                 ${w.englishPhrase ? `<button type="button" class="audio-btn" data-speak="${escapeHTML(w.englishPhrase)}" data-lang="en-US">🔊 Ouvir Pronúncia</button>` : ''}
               </div>
-              <div class="why-box"><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(w.why)}</div>
+              <div class="why-box">
+                <div><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(w.why)}</div>
+                <div style="margin-top:6px;"><button type="button" class="audio-btn audio-btn-mini" style="background:var(--secondary);" data-speak="${escapeHTML(w.why)}" data-lang="pt-BR">🔊 Ouvir Explicação</button></div>
+              </div>
             </div>
             <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="activeSession.warmupUsedHint=false; activeSession.step=2; renderSessionStep();">😄 Lembrou Fácil! →</button>
@@ -2724,6 +2801,7 @@
           `}
         `;
       } else if (s === 2) {
+        const hasChunks = Array.isArray(t.chunks) && t.chunks.length > 0;
         const chunksHTML = (t.chunks || []).map(c => `
           <div class="chunk-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -2736,27 +2814,36 @@
           </div>
         `).join('');
 
+        const step2HowTo = hasChunks
+          ? '1) Toque em "Ouvir e Repetir 3x" para praticar as frases em inglês; 2) Responda em voz alta à pergunta do Passo 1; 3) Toque no botão para abrir a atividade prática!'
+          : '1) Leia ou ouça a pergunta do Passo 1 e responda em voz alta o que você acha; 2) Toque no botão azul para abrir a atividade prática!';
+
         container.innerHTML = `
           ${progressBarHTML}
           <div class="section-title">🔬 Etapa 2: Descoberta &amp; Prática</div>
-          <div class="how-to-box">📌 <strong>Como fazer:</strong> 1) Ouça e repita cada frase em inglês 3 vezes; 2) Converse e dê seu palpite abaixo; 3) Clique em "Ver Desafio" para fazer a atividade interativa!</div>
+          ${renderHowTo(step2HowTo)}
           ${chunksHTML}
           <div class="prompt-box" style="margin-top:12px;">
-            <h4 style="margin-bottom:6px;">🧩 ${escapeHTML(t.enigma.title)}</h4>
-            <p style="margin-bottom:10px;"><strong>1º Dar um Palpite:</strong> ${escapeHTML(t.enigma.hypothesisPrompt)}</p>
-            ${isLiz ? `<button type="button" class="audio-btn" style="margin-bottom:10px;" data-speak="${escapeHTML(t.enigma.hypothesisPrompt)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>` : ''}
+            <h4 style="margin-bottom:8px;">🧩 ${escapeHTML(t.enigma.title)}</h4>
+            <p style="margin-bottom:8px;"><strong>💭 Passo 1 — Conversem antes de começar:</strong><br/>${escapeHTML(t.enigma.hypothesisPrompt)}</p>
+            <div style="margin-bottom:10px;">
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(t.enigma.hypothesisPrompt)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>
+            </div>
             ${!activeSession.hypothesisConfirmed ? `
+              <p style="font-size:0.86em; color:var(--text-muted); margin-bottom:10px;">👉 Converse com o papai ou a mamãe e diga em voz alta o que você acha. Quando terminar de falar, toque no botão abaixo:</p>
               <div>
-                <button type="button" class="btn-secondary" onclick="activeSession.hypothesisConfirmed=true; renderSessionStep();">🗣️ Já demos nosso palpite! Ver Desafio</button>
+                <button type="button" class="btn-secondary" onclick="activeSession.hypothesisConfirmed=true; renderSessionStep();">👉 Já respondi em voz alta — Abrir Atividade!</button>
               </div>
             ` : `
               <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #F59E0B;">
-                <p style="margin-bottom:8px;"><strong>2º Fazer na Prática:</strong> ${escapeHTML(t.enigma.challenge)}</p>
-                ${isLiz ? `<button type="button" class="audio-btn" style="margin-bottom:8px;" data-speak="${escapeHTML(t.enigma.challenge)}" data-lang="pt-BR">🔊 Ouvir Desafio</button>` : ''}
+                <p style="margin-bottom:8px;"><strong>🧩 Passo 2 — Agora é a sua vez de fazer:</strong><br/>${escapeHTML(t.enigma.challenge)}</p>
+                <div style="margin-bottom:8px;">
+                  <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(t.enigma.challenge)}" data-lang="pt-BR">🔊 Ouvir Atividade</button>
+                </div>
                 ${renderInteractiveLabHTML(t, isLiz)}
                 <div class="dad-tip-box"><strong>🧭 Dica para o Papai/Mamãe:</strong> ${escapeHTML(t.enigma.dadTip)}</div>
                 <button type="button" class="btn-primary" style="margin-top:14px;" onclick="activeSession.step=3; renderSessionStep();">
-                  ${isLiz ? '👏 Liz Conseguiu! Ir para o Quiz →' : '✅ Desafio Feito! Ir para o Quiz →'}
+                  ${isLiz ? '👏 Terminei! Ir para o Quiz →' : '✅ Atividade Feita! Ir para o Quiz →'}
                 </button>
               </div>
             `}
@@ -2770,27 +2857,28 @@
             if (opt === qItem.correctText) cls += ' correct';
             else if (opt === qItem.selectedOption) cls += ' wrong';
           }
-          if (isLiz) {
-            return `
-              <div class="option-row">
-                <button type="button" class="${cls}" ${qItem.answered ? 'disabled' : ''} onclick="answerQuiz(${idx})">${escapeHTML(opt)}</button>
-                <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(opt)}" data-lang="pt-BR">🔊</button>
-              </div>
-            `;
-          }
-          return `<button type="button" class="${cls}" ${qItem.answered ? 'disabled' : ''} onclick="answerQuiz(${idx})">${escapeHTML(opt)}</button>`;
+          const isEnglishOpt = /^[A-Za-z0-9\s'"?!.,$-]+$/.test(stripEmojisForSpeech(opt)) && t.mode === 'english' && !opt.startsWith('R$');
+          return `
+            <div class="option-row">
+              <button type="button" class="${cls}" ${qItem.answered ? 'disabled' : ''} onclick="answerQuiz(${idx})">${escapeHTML(opt)}</button>
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(opt)}" data-lang="${isEnglishOpt ? 'en-US' : 'pt-BR'}">🔊</button>
+            </div>
+          `;
         }).join('');
 
         container.innerHTML = `
           ${progressBarHTML}
           <div class="section-title">🎯 Etapa 3: Quiz (${activeSession.quizIndex + 1} de ${activeSession.quizList.length})</div>
-          <div class="how-to-box">📌 <strong>Como fazer:</strong> Leia (ou ouça) a pergunta e toque na resposta certa. Se errar, o app guarda automaticamente para treinarmos de novo depois!</div>
-          <p style="font-weight:800; font-size:1.12em; margin-bottom:12px;">${escapeHTML(qItem.q)}</p>
-          ${isLiz ? `<button type="button" class="audio-btn" style="margin-bottom:12px;" data-speak="${escapeHTML(qItem.q)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>` : ''}
+          ${renderHowTo('Leia ou ouça a pergunta e toque na resposta certa. Você pode clicar no botão de som ao lado de cada opção para ouvir!')}
+          <p style="font-weight:800; font-size:1.12em; margin-bottom:10px;">${escapeHTML(qItem.q)}</p>
+          <div style="margin-bottom:12px;">
+            <button type="button" class="audio-btn" data-speak="${escapeHTML(qItem.q)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>
+          </div>
           <div>${optsHTML}</div>
           ${qItem.answered ? `
             <div class="why-box">
-              <strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(qItem.why)}
+              <div><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(qItem.why)}</div>
+              <div style="margin-top:6px;"><button type="button" class="audio-btn audio-btn-mini" style="background:var(--secondary);" data-speak="${escapeHTML(qItem.why)}" data-lang="pt-BR">🔊 Ouvir Explicação</button></div>
             </div>
             <button type="button" class="btn-primary" style="margin-top:14px;" onclick="nextQuizOrFinish()">Continuar →</button>
           ` : ''}
@@ -2799,7 +2887,7 @@
         container.innerHTML = `
           ${progressBarHTML}
           <div class="section-title">🌡️ Etapa 4: Como você achou a aula hoje?</div>
-          <div class="how-to-box">📌 <strong>Como fazer:</strong> Toque na carinha que combina com o que você sentiu. Isso ajuda o Think &amp; Play a decidir quando revisar <strong>${escapeHTML(t.title)}</strong> novamente!</div>
+          ${renderHowTo(`Toque na carinha que combina com o que você sentiu hoje. Assim o Think &amp; Play sabe quando revisar ${escapeHTML(t.title)} de novo!`)}
           <div style="display:grid; gap:10px;">
             <button type="button" class="option-btn" onclick="completeLesson('easy')">😄 Moleza! Já sei bem (revisar em 10 dias)</button>
             <button type="button" class="option-btn" onclick="completeLesson('medium')">🙂 Mais ou menos, foi legal treinar (revisar em 4 dias)</button>
@@ -2987,7 +3075,7 @@
 
         content.innerHTML = `
           <div class="section-title">🎮 Escolha um Jogo (${isLiz ? 'Liz • 4 anos' : 'Ester • 7 anos'})</div>
-          <div class="how-to-box">📌 <strong>Como funciona:</strong> Todos os jogos têm barra de progresso, rodadas ilimitadas e priorizam frases que você ainda está treinando!</div>
+          ${renderHowTo('Todos os jogos têm barra de progresso, rodadas ilimitadas e priorizam frases que você ainda está treinando!')}
           <div class="games-hub-grid">
             <button type="button" class="game-tile" onclick="startListenPointGame()">
               <span class="game-tile-emoji">👂</span>
@@ -3145,7 +3233,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div class="how-to-box">📌 <strong>Como fazer:</strong> Clique em <strong>"🔊 Ouvir em Inglês"</strong> (ou <strong>"🐢 Bem Devagar"</strong>) e toque na figura que combina com a frase!</div>
+        ${renderHowTo('Clique em <strong>"Ouvir em Inglês"</strong> (ou <strong>"Bem Devagar"</strong>) e toque na figura que combina com a frase!')}
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="audio-btn" data-speak="${escapeHTML(q.target.en)}" data-lang="en-US">🔊 Ouvir em Inglês</button>
           <button type="button" class="audio-btn" style="background:var(--secondary);" data-speak="${escapeHTML(q.target.en)}" data-lang="en-US" data-rate="0.62">🐢 Bem Devagar</button>
@@ -3280,7 +3368,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div class="how-to-box">📌 <strong>Como fazer:</strong> Vire 2 cartas por vez para formar pares que combinam (frase em inglês + significado ou figura). Ouça o som ao virar!</div>
+        ${renderHowTo('Vire 2 cartas por vez para formar pares que combinam (frase em inglês + significado ou figura). Ouça o som ao virar!')}
         ${variantTabs}
         <div class="memory-grid ${colsCls}">${cardsHTML}</div>
         ${gameState.completed ? `
@@ -3419,7 +3507,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div class="how-to-box">📌 <strong>Como fazer:</strong> 1) Tente dizer a frase abaixo em inglês em voz alta; 2) Toque no cartão para virar e ouvir; 3) Marque <strong>"Já sei!"</strong> ou <strong>"Treinar de novo"</strong>.</div>
+        ${renderHowTo('1) Tente dizer a frase abaixo em inglês em voz alta; 2) Toque no cartão para virar e ouvir; 3) Marque <strong>"Já sei!"</strong> ou <strong>"Treinar de novo"</strong>.')}
         ${catTabs}
         <div class="flip-stage">
           <div class="flip-card" onclick="toggleFlipCard()">
@@ -3428,7 +3516,7 @@
                 <span style="font-size:2.6em;">${escapeHTML(cur.emoji)}</span>
                 <span style="font-size:0.8em; font-weight:700; color:var(--text-muted);">${escapeHTML(cur.topic)}</span>
                 <strong style="font-size:1.15em; color:var(--text-main);">Como falamos em inglês:<br>"${escapeHTML(cur.frontPt)}"</strong>
-                ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(cur.frontPt)}" data-lang="pt-BR">🔊 Ouvir em Português</button>` : ''}
+                <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML('Como falamos em inglês: ' + cur.frontPt)}" data-lang="pt-BR">🔊 Ouvir em Português</button>
                 <span style="font-size:0.82em; color:var(--primary-dark); font-weight:700;">👆 Toque no cartão para ver a resposta</span>
               </div>
               <div class="flip-face flip-back">
@@ -3546,7 +3634,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div class="how-to-box">📌 <strong>Como fazer:</strong> Toque primeiro em 1 cartão da coluna da <strong>ESQUERDA</strong> e depois toque no par certo na coluna da <strong>DIREITA</strong>!</div>
+        ${renderHowTo('Toque primeiro em 1 cartão da coluna da <strong>ESQUERDA</strong> e depois toque no par certo na coluna da <strong>DIREITA</strong>!')}
         <div class="match-columns">
           <div class="match-col">${leftHTML}</div>
           <div class="match-col">${rightHTML}</div>
@@ -3706,7 +3794,7 @@
           </div>
           <div class="progress-track"><div id="cw-progress-fill" class="progress-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div class="how-to-box">📌 <strong>Como fazer:</strong> Leia as dicas numeradas abaixo (ou clique em <strong>🔊 Ouvir</strong>), digite 1 letra em cada quadradinho em inglês e use <strong>💡 Dica de Letra</strong> sempre que precisar!</div>
+        ${renderHowTo('Leia as dicas numeradas abaixo (ou clique em <strong>Ouvir</strong>), digite 1 letra em cada quadradinho em inglês e use <strong>Dica de Letra</strong> sempre que precisar!')}
         <div class="section-title">🔤 ${escapeHTML(puz.title)}</div>
         <div class="cw-grid-wrap">
           <div class="cw-grid" style="grid-template-columns: repeat(${puz.cols}, auto);">${cellsHTML}</div>
@@ -3834,7 +3922,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div class="how-to-box">📌 <strong>Como fazer:</strong> Ouça a história e toque nas figuras na ordem certa: primeiro o <strong>1º</strong>, depois o <strong>2º</strong> e por último o <strong>3º</strong>!</div>
+        ${renderHowTo('Ouça a história e toque nas figuras na ordem certa: primeiro o <strong>1º</strong>, depois o <strong>2º</strong> e por último o <strong>3º</strong>!')}
         <div class="section-title">🧩 ${escapeHTML(cur.title)}</div>
         <div style="margin-bottom:12px;">
           <button type="button" class="audio-btn" data-speak="${escapeHTML(cur.title + ' Toque nas figuras do primeiro até o último!')}" data-lang="pt-BR">🔊 Ouvir História</button>

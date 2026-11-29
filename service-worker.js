@@ -1,9 +1,10 @@
-const CACHE_NAME = 'think-and-play-v7.5';
+const CACHE_NAME = 'think-and-play-v7.6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './family-art.jpg'
 ];
 
 self.addEventListener('install', (event) => {
