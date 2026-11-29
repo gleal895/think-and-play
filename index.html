@@ -888,17 +888,22 @@
         </div>
 
         <div class="dad-section">
-          <h4 style="margin-bottom:6px;">🎙️ Voz &amp; Pronúncia neste Aparelho</h4>
-          <p style="font-size:0.82em; color:var(--text-muted); margin-bottom:8px;">
-            Dica: no Windows, o Microsoft Edge oferece vozes neurais naturais gratuitas. Escolha abaixo a voz preferida:
+          <h4 style="margin-bottom:6px;">🎙️ Voz Neural &amp; Pronúncia neste Aparelho</h4>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.88em; font-weight:700; margin-bottom:6px; cursor:pointer;">
+            <input type="checkbox" id="neural-tts-toggle" onchange="saveVoicePref()" />
+            <span>✨ Usar Voz Neural Natural (Gemini TTS + Cache 0 Tokens)</span>
+          </label>
+          <p id="audio-cache-stats" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;">
+            Cada frase é gerada 1 única vez e salva no cache local + nuvem da família (0 tokens nas próximas vezes!).
           </p>
-          <label style="font-size:0.82em; font-weight:700; display:block; margin-bottom:4px;">Inglês (en-US):</label>
+          <label style="font-size:0.82em; font-weight:700; display:block; margin-bottom:4px;">Voz reserva do navegador — Inglês (en-US):</label>
           <select id="voice-select-en" class="dad-field" onchange="saveVoicePref()"></select>
-          <label style="font-size:0.82em; font-weight:700; display:block; margin-bottom:4px;">Português (pt-BR):</label>
+          <label style="font-size:0.82em; font-weight:700; display:block; margin-bottom:4px;">Voz reserva do navegador — Português (pt-BR):</label>
           <select id="voice-select-pt" class="dad-field" onchange="saveVoicePref()"></select>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="audio-btn audio-btn-mini" data-speak="Can I have water, please?" data-lang="en-US">🔊 Testar Inglês</button>
             <button type="button" class="audio-btn audio-btn-mini" style="background:var(--secondary);" data-speak="Vamos brincar e aprender no Think and Play!" data-lang="pt-BR">🔊 Testar Português</button>
+            <button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.8em;" onclick="clearLocalAudioCache()">🧹 Limpar Cache</button>
           </div>
         </div>
 
@@ -1977,16 +1982,214 @@
         .trim();
     }
 
-    function speakText(text, lang = 'en-US', btnEl = null, customRate = null) {
-      const cleanText = stripEmojisForSpeech(text);
-      if (!cleanText || !('speechSynthesis' in window)) {
+    /* ==================== CACHE LOCAL DE ÁUDIO NEURAL (INDEXEDDB — 0 TOKENS NO REUSO) ==================== */
+    const AUDIO_DB_NAME = 'ThinkAndPlayAudioDB';
+    const AUDIO_STORE_NAME = 'clips';
+    let activeHtmlAudio = null;
+    let activeAudioUrl = null;
+    let speechRequestSeq = 0;
+
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+            db.createObjectStore(AUDIO_STORE_NAME, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGetAudio(key) {
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(AUDIO_STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function idbPutAudio(key, audioBase64, mimeType) {
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+          tx.objectStore(AUDIO_STORE_NAME).put({ key, audioBase64, mimeType, savedAt: Date.now() });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
+
+    async function idbCountAudio() {
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(AUDIO_STORE_NAME).count();
+          req.onsuccess = () => resolve(req.result || 0);
+          req.onerror = () => resolve(0);
+        });
+      } catch (e) { return 0; }
+    }
+
+    async function clearLocalAudioCache() {
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+          tx.objectStore(AUDIO_STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+        showToast('🧹 Cache de áudio limpo!');
+        populateVoiceSelectors();
+      } catch (e) {}
+    }
+
+    function pcmBase64ToWavBlobUrl(b64, sampleRate = 24000) {
+      const bin = atob(b64);
+      const pcmLen = bin.length;
+      const buffer = new ArrayBuffer(44 + pcmLen);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcmLen, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcmLen, true);
+      const out = new Uint8Array(buffer, 44);
+      for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    }
+
+    function stopAllSpeech() {
+      clearTimeout(activeSpeechFallbackTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (activeHtmlAudio) {
+        try { activeHtmlAudio.pause(); } catch (e) {}
+        activeHtmlAudio = null;
+      }
+      if (activeAudioUrl) {
+        URL.revokeObjectURL(activeAudioUrl);
+        activeAudioUrl = null;
+      }
+      if (activeSpeechBtn) restoreSpeechButton(activeSpeechBtn);
+    }
+
+    function playBase64AudioClip(audioBase64, mimeType, btnEl, rate) {
+      return new Promise((resolve) => {
+        try {
+          const isPcm = !mimeType || /pcm|l16/i.test(mimeType);
+          const url = isPcm
+            ? pcmBase64ToWavBlobUrl(audioBase64, 24000)
+            : `data:${mimeType};base64,${audioBase64}`;
+          if (isPcm) activeAudioUrl = url;
+
+          const audio = new Audio(url);
+          audio.playbackRate = rate || 1.0;
+          activeHtmlAudio = audio;
+
+          if (btnEl) {
+            btnEl.classList.add('speaking');
+            btnEl.textContent = '🔊 Falando...';
+          }
+
+          audio.onended = () => {
+            if (activeHtmlAudio === audio) activeHtmlAudio = null;
+            if (btnEl) restoreSpeechButton(btnEl);
+            resolve(true);
+          };
+          audio.onerror = () => {
+            if (activeHtmlAudio === audio) activeHtmlAudio = null;
+            if (btnEl) restoreSpeechButton(btnEl);
+            resolve(false);
+          };
+
+          const playPromise = audio.play();
+          if (playPromise && playPromise.catch) {
+            playPromise.catch(() => {
+              if (btnEl) restoreSpeechButton(btnEl);
+              resolve(false);
+            });
+          }
+        } catch (e) {
+          if (btnEl) restoreSpeechButton(btnEl);
+          resolve(false);
+        }
+      });
+    }
+
+    async function fetchNeuralTTSClip(cleanText, lang) {
+      const cfg = loadSyncCfg();
+      const normLang = String(lang || 'en-US').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US';
+
+      // Caminho 1 (Preferencial & compartilhado entre casas): Google Apps Script com cache permanente na aba AudioCache
+      if (cfg.url && cfg.code) {
+        try {
+          const res = await fetch(cfg.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'tts', code: cfg.code, text: cleanText, lang: normLang })
+          });
+          const data = await res.json();
+          if (data && data.ok && data.audioBase64) {
+            return { audioBase64: data.audioBase64, mimeType: data.mimeType || 'audio/L16;codec=pcm;rate=24000' };
+          }
+        } catch (e) {}
+      }
+
+      // Caminho 2 (Opcional local): chave Gemini configurada no aparelho no Modo Papai
+      if (cfg.localGeminiKey) {
+        try {
+          const prefix = normLang === 'pt-BR'
+            ? 'Fale em português do Brasil de forma alegre e carinhosa para crianças: '
+            : 'Speak in American English warmly and clearly for a child: ';
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(cfg.localGeminiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prefix + cleanText }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } }
+              }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+            if (inline && inline.data) {
+              return { audioBase64: inline.data, mimeType: inline.mimeType || 'audio/L16;codec=pcm;rate=24000' };
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function speakWithBrowserFallback(cleanText, lang, btnEl, customRate) {
+      if (!('speechSynthesis' in window)) {
+        if (btnEl) restoreSpeechButton(btnEl);
         showToast('Áudio não suportado neste navegador.');
         return;
       }
-      clearTimeout(activeSpeechFallbackTimer);
-      if (activeSpeechBtn && activeSpeechBtn !== btnEl) restoreSpeechButton(activeSpeechBtn);
-
-      window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = lang;
       utter.rate = customRate || (state.activeProfile === 'liz' ? 0.80 : 0.90);
@@ -2007,6 +2210,55 @@
       }
 
       setTimeout(() => window.speechSynthesis.speak(utter), 40);
+    }
+
+    function isNeuralTTSEnabled() {
+      const prefs = loadVoicePrefs();
+      if (prefs.neuralEnabled === false) return false;
+      const cfg = loadSyncCfg();
+      return Boolean((cfg.url && cfg.code) || cfg.localGeminiKey);
+    }
+
+    async function speakText(text, lang = 'en-US', btnEl = null, customRate = null) {
+      const cleanText = stripEmojisForSpeech(text);
+      if (!cleanText) return;
+
+      const mySeq = ++speechRequestSeq;
+      stopAllSpeech();
+
+      if (btnEl && !btnEl.dataset.origHtml) btnEl.dataset.origHtml = btnEl.innerHTML;
+      if (btnEl) activeSpeechBtn = btnEl;
+
+      const normLang = String(lang || 'en-US').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US';
+      const cacheKey = `${normLang}|${cleanText.toLowerCase()}`;
+      const playbackRate = customRate ? Math.max(0.68, Math.min(1.0, customRate / 0.85)) : (state.activeProfile === 'liz' ? 0.92 : 1.0);
+
+      if (isNeuralTTSEnabled() && cleanText.length <= 260) {
+        // 1) Cache local permanente IndexedDB (0 ms, 0 tokens, funciona offline!)
+        const cached = await idbGetAudio(cacheKey);
+        if (mySeq !== speechRequestSeq) return;
+        if (cached && cached.audioBase64) {
+          const played = await playBase64AudioClip(cached.audioBase64, cached.mimeType, btnEl, playbackRate);
+          if (played) return;
+        }
+
+        // 2) Busca da nuvem (cache compartilhado na planilha ou gera 1 única vez no Gemini TTS)
+        if (btnEl) {
+          btnEl.classList.add('speaking');
+          btnEl.textContent = '⏳ Voz...';
+        }
+        const remote = await fetchNeuralTTSClip(cleanText, normLang);
+        if (mySeq !== speechRequestSeq) return;
+        if (remote && remote.audioBase64) {
+          idbPutAudio(cacheKey, remote.audioBase64, remote.mimeType);
+          const played = await playBase64AudioClip(remote.audioBase64, remote.mimeType, btnEl, playbackRate);
+          if (played) return;
+        }
+      }
+
+      if (mySeq !== speechRequestSeq) return;
+      // 3) Fallback automático instantâneo para Web Speech API
+      speakWithBrowserFallback(cleanText, lang, btnEl, customRate);
     }
 
     // Event delegation na fase de captura (botões 🔊 dentro de cards não viram/selecionam o card pai)
@@ -4020,12 +4272,19 @@
       `;
     }
 
-    function populateVoiceSelectors() {
+    async function populateVoiceSelectors() {
       const selEn = document.getElementById('voice-select-en');
       const selPt = document.getElementById('voice-select-pt');
+      const neuralToggle = document.getElementById('neural-tts-toggle');
+      const statsEl = document.getElementById('audio-cache-stats');
+      const prefs = loadVoicePrefs();
+      if (neuralToggle) neuralToggle.checked = prefs.neuralEnabled !== false;
+      if (statsEl) {
+        const cnt = await idbCountAudio();
+        statsEl.textContent = `📦 ${cnt} áudio(s) salvo(s) no cache offline deste aparelho (0 tokens nas repetições + cache compartilhado na nuvem).`;
+      }
       if (!selEn || !selPt || !('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices() || [];
-      const prefs = loadVoicePrefs();
 
       const fill = (sel, prefix, savedVal) => {
         const list = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
@@ -4040,8 +4299,9 @@
     function saveVoicePref() {
       const en = document.getElementById('voice-select-en')?.value || '';
       const pt = document.getElementById('voice-select-pt')?.value || '';
+      const neuralEnabled = document.getElementById('neural-tts-toggle')?.checked !== false;
       try {
-        localStorage.setItem(VOICE_PREF_KEY, JSON.stringify({ en, pt }));
+        localStorage.setItem(VOICE_PREF_KEY, JSON.stringify({ en, pt, neuralEnabled }));
         showToast('🎙️ Preferência de voz salva!');
       } catch (e) {}
     }

@@ -1,16 +1,16 @@
 /**
- * Think & Play — Backend Gratuito (Google Apps Script + Google Sheets + Proxy Gemini Seguro)
+ * Think & Play — Backend Gratuito (Google Apps Script + Google Sheets + Gemini TTS & Aulas IA)
  *
- * COMO ATIVAR EM 3 MINUTOS (sem a mãe precisar da sua conta Google):
- * 1. Crie uma planilha nova no seu Google Drive chamada "ThinkAndPlaySync".
- * 2. Vá em Extensões -> Apps Script e cole TODO este código.
- * 3. Em Configurações do Projeto -> Propriedades do Script, adicione:
- *    - FAMILY_CODE: uma senha curta da família (ex: ester-liz-2026)
- *    - GEMINI_API_KEY (opcional, para gerar aulas com IA): sua chave do Google AI Studio
- * 4. Clique em Implantar -> Nova implantação -> App da Web:
- *    - Executar como: Eu
- *    - Quem pode acessar: Qualquer pessoa
- * 5. Copie a URL gerada e cole no Modo Papai -> Sincronização entre Casas nos celulares.
+ * Recursos incluídos:
+ * 1. Sincronização automática entre casas (aba SyncState) protegida por FAMILY_CODE (mãe não precisa de conta Google).
+ * 2. Voz Neural Natural (action="tts") via gemini-2.5-flash-preview-tts com CACHE COMPARTILHADO PERMANENTE na aba AudioCache:
+ *    - Cada frase é gerada UMA ÚNICA VEZ (mínimo consumo de tokens).
+ *    - Todas as reproduções seguintes em qualquer casa/celular saem do cache (0 tokens!).
+ * 3. Geração dinâmica de aulas personalizadas via Gemini (action="generateLesson").
+ *
+ * Propriedades do Script (Configurações do projeto -> Propriedades do script):
+ * - FAMILY_CODE: ex. ester-liz-2026
+ * - GEMINI_API_KEY: chave gratuita do Google AI Studio (https://aistudio.google.com/apikey)
  */
 
 function jsonResponse(obj) {
@@ -19,19 +19,19 @@ function jsonResponse(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function getOrCreateSheet() {
+function getOrCreateSheet(name, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName('SyncState');
+  let sheet = ss.getSheetByName(name);
   if (!sheet) {
-    sheet = ss.insertSheet('SyncState');
-    sheet.appendRow(['familyCode', 'updatedAt', 'stateJson']);
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
   }
   return sheet;
 }
 
 function isAuthorized(code) {
   const expected = PropertiesService.getScriptProperties().getProperty('FAMILY_CODE') || '';
-  if (!expected) return true; // Se não configurou senha ainda, aceita
+  if (!expected) return true;
   return String(code || '').trim() === expected.trim();
 }
 
@@ -41,7 +41,7 @@ function doGet(e) {
     if (!isAuthorized(code)) {
       return jsonResponse({ ok: false, error: 'Código da família inválido.' });
     }
-    const sheet = getOrCreateSheet();
+    const sheet = getOrCreateSheet('SyncState', ['familyCode', 'updatedAt', 'stateJson']);
     const rows = sheet.getDataRange().getValues();
     for (let i = 1; i < rows.length; i++) {
       if (String(rows[i][0]) === String(code)) {
@@ -66,6 +66,10 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: 'Código da família inválido.' });
     }
 
+    if (body.action === 'tts') {
+      return handleNeuralTTS(body);
+    }
+
     if (body.action === 'generateLesson') {
       return handleGenerateLesson(body);
     }
@@ -77,7 +81,7 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: 'Estado inválido.' });
     }
 
-    const sheet = getOrCreateSheet();
+    const sheet = getOrCreateSheet('SyncState', ['familyCode', 'updatedAt', 'stateJson']);
     const rows = sheet.getDataRange().getValues();
     let rowIdx = -1;
     for (let i = 1; i < rows.length; i++) {
@@ -85,7 +89,6 @@ function doPost(e) {
         rowIdx = i + 1;
         const currentTs = Number(rows[i][1]) || 0;
         if (currentTs > incomingTs) {
-          // Nuvem já tem versão mais recente — devolve a mais nova sem sobrescrever
           return jsonResponse({
             ok: true,
             mergedFromCloud: true,
@@ -109,6 +112,110 @@ function doPost(e) {
   }
 }
 
+/* ==================== VOZ NEURAL GEMINI TTS + CACHE COMPARTILHADO (0 TOKENS NO REUSO) ==================== */
+function getAudioFromCacheSheet(cacheKey) {
+  const sheet = getOrCreateSheet('AudioCache', ['cacheKey', 'mimeType', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']);
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]) === cacheKey) {
+      const mimeType = String(rows[i][1] || 'audio/L16;codec=pcm;rate=24000');
+      let b64 = '';
+      for (let c = 2; c < rows[i].length; c++) {
+        if (rows[i][c]) b64 += String(rows[i][c]);
+      }
+      if (b64) return { mimeType, audioBase64: b64 };
+    }
+  }
+  return null;
+}
+
+function saveAudioToCacheSheet(cacheKey, mimeType, b64) {
+  // Limite de segurança por célula no Sheets é 50.000 chars; dividimos em blocos de 45.000 (até ~360KB base64 = ~5.5s de áudio)
+  const CHUNK_SIZE = 45000;
+  if (!b64 || b64.length > CHUNK_SIZE * 8) return;
+  const sheet = getOrCreateSheet('AudioCache', ['cacheKey', 'mimeType', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']);
+  const row = [cacheKey, mimeType];
+  for (let i = 0; i < 8; i++) {
+    row.push(b64.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE));
+  }
+  sheet.appendRow(row);
+}
+
+function handleNeuralTTS(body) {
+  const rawText = String(body.text || '').trim().slice(0, 260);
+  const lang = String(body.lang || 'en-US').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US';
+  if (!rawText) return jsonResponse({ ok: false, error: 'Texto vazio.' });
+
+  const cacheKey = lang + '|' + rawText.toLowerCase();
+
+  // 1) Cache rápido em memória (CacheService — 6h)
+  const memCache = CacheService.getScriptCache();
+  const memKey = 'tts_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, cacheKey));
+  const memHit = memCache.get(memKey);
+  if (memHit) {
+    return jsonResponse({ ok: true, cached: 'memory', mimeType: 'audio/L16;codec=pcm;rate=24000', audioBase64: memHit });
+  }
+
+  // 2) Cache permanente compartilhado na planilha AudioCache (0 tokens!)
+  const sheetHit = getAudioFromCacheSheet(cacheKey);
+  if (sheetHit) {
+    if (sheetHit.audioBase64.length < 95000) {
+      try { memCache.put(memKey, sheetHit.audioBase64, 21600); } catch (e) {}
+    }
+    return jsonResponse({ ok: true, cached: 'sheet', mimeType: sheetHit.mimeType, audioBase64: sheetHit.audioBase64 });
+  }
+
+  // 3) Gera apenas na 1ª vez usando Gemini 2.5 Flash TTS (prompt mínimo para máxima economia de tokens)
+  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) {
+    return jsonResponse({ ok: false, error: 'GEMINI_API_KEY não configurada.' });
+  }
+
+  const promptPrefix = lang === 'pt-BR'
+    ? 'Fale em português do Brasil de forma alegre e carinhosa para crianças: '
+    : 'Speak in American English warmly and clearly for a child: ';
+
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=' + encodeURIComponent(apiKey);
+  const payload = {
+    contents: [{ parts: [{ text: promptPrefix + rawText }] }],
+    generationConfig: {
+      responseModalities: ['AUDIO'],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName: 'Aoede' }
+        }
+      }
+    }
+  };
+
+  const res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    payload: JSON.stringify(payload)
+  });
+
+  if (res.getResponseCode() !== 200) {
+    return jsonResponse({ ok: false, error: 'TTS HTTP ' + res.getResponseCode() });
+  }
+
+  const data = JSON.parse(res.getContentText());
+  const part = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0];
+  const inline = part && part.inlineData;
+  if (!inline || !inline.data) {
+    return jsonResponse({ ok: false, error: 'Áudio não retornado pelo modelo.' });
+  }
+
+  const mimeType = inline.mimeType || 'audio/L16;codec=pcm;rate=24000';
+  saveAudioToCacheSheet(cacheKey, mimeType, inline.data);
+  if (inline.data.length < 95000) {
+    try { memCache.put(memKey, inline.data, 21600); } catch (e) {}
+  }
+
+  return jsonResponse({ ok: true, cached: 'generated', mimeType: mimeType, audioBase64: inline.data });
+}
+
+/* ==================== GERAÇÃO DINÂMICA DE AULAS VIA GEMINI ==================== */
 function handleGenerateLesson(body) {
   const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   if (!apiKey) {
@@ -118,19 +225,23 @@ function handleGenerateLesson(body) {
   const mode = ['english', 'school', 'steam'].includes(body.mode) ? body.mode : 'steam';
   const age = Number(body.age) === 4 ? 4 : 7;
 
-  const prompt = `Crie uma aula infantil para o app Think & Play em JSON ESTRITO sobre "${topic}" (criança de ${age} anos, modo "${mode}", metodologia STEAM + abordagem lexical inFlux). Retorne APENAS JSON puro sem markdown:
+  const chunksRule = mode === 'english'
+    ? '"chunks": [{ "en": "Frase do dia a dia em inglês", "pt": "Tradução natural" }, { "en": "Segunda frase", "pt": "Tradução natural" }],'
+    : '"chunks": [],';
+
+  const prompt = `Crie uma aula infantil para o Think & Play em JSON ESTRITO sobre "${topic}" (criança de ${age} anos, modo "${mode}", linguagem simples sem jargões técnicos). Não misture inglês se o modo não for "english". Retorne APENAS JSON puro:
 {
-  "title": "Título curto e divertido",
+  "title": "Título curto",
   "mode": "${mode}",
   "emoji": "🚀",
-  "warmups": [{ "q": "Pergunta de memória/ativação", "a": "Resposta curta", "englishPhrase": "Chunk curto em inglês", "why": "Explicação simples do motivo" }],
-  "chunks": [{ "en": "Bloco comunicativo em inglês", "pt": "Tradução comunicativa" }, { "en": "Segundo bloco em inglês", "pt": "Tradução comunicativa" }],
-  "enigma": { "title": "Desafio prático", "hypothesisPrompt": "Pergunta de previsão antes do teste", "challenge": "Missão prática em casa", "dadTip": "Dica rápida para o pai/mãe" },
-  "interactive": { "type": "sequence", "title": "Ordene os 3 passos", "steps": [{ "id": "s1", "order": 1, "text": "Passo 1" }, { "id": "s2", "order": 2, "text": "Passo 2" }, { "id": "s3", "order": 3, "text": "Passo 3" }] },
-  "quiz": [{ "q": "Pergunta de raciocínio", "options": ["Certa", "Distrator 1", "Distrator 2"], "correctText": "Certa", "why": "Explicação do raciocínio" }]
+  "warmups": [{ "q": "Pergunta clara de ativação", "a": "Resposta curta", "englishPhrase": "${mode === 'english' ? 'Frase em inglês' : ''}", "why": "Explicação simples" }],
+  ${chunksRule}
+  "enigma": { "title": "Atividade prática", "hypothesisPrompt": "Pergunta para conversar antes de começar", "challenge": "Missão prática simples", "dadTip": "Dica rápida para o pai/mãe" },
+  "interactive": { "type": "sequence", "title": "Toque nos passos na ordem certa (1º → 2º → 3º)", "steps": [{ "id": "s1", "order": 1, "text": "Passo 1" }, { "id": "s2", "order": 2, "text": "Passo 2" }, { "id": "s3", "order": 3, "text": "Passo 3" }] },
+  "quiz": [{ "q": "Pergunta clara de raciocínio", "options": ["Certa", "Distrator 1", "Distrator 2"], "correctText": "Certa", "why": "Explicação do raciocínio" }]
 }`;
 
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(apiKey);
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
   const res = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
@@ -147,5 +258,5 @@ function handleGenerateLesson(body) {
     return jsonResponse({ ok: false, error: 'Resposta vazia da API Gemini.' });
   }
   const lesson = JSON.parse(rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
-  return jsonResponse({ ok: true, lesson });
+  return jsonResponse({ ok: true, lesson: lesson });
 }
