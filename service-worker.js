@@ -1,7 +1,8 @@
-const CACHE_NAME = 'think-and-play-v7.7';
+const CACHE_NAME = 'think-and-play-v8.0';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './curriculum-v8.js',
   './manifest.json',
   './icon.svg',
   './family-art.jpg'
@@ -26,11 +27,15 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Não intercepta chamadas externas de sincronização/IA
   if (url.origin !== self.location.origin) return;
 
-  // Network-first para HTML (garante receber atualizações do GitHub Pages)
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+  // Network-first para HTML e JS (garante receber atualizações imediatas do GitHub Pages)
+  if (
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('/')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
@@ -43,7 +48,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first com atualização em segundo plano para assets estáticos
+  // Cache-first com atualização em segundo plano para imagens e manifest
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request).then((res) => {

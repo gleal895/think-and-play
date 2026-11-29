@@ -20,16 +20,18 @@
    - **🔗 Ligar os Pontos:** 2 colunas com destaque colorido numerado e áudio de apoio.
    - **🔤 Cruzadinha Infantil (5 pacotes para Ester, 7 anos) / 🧩 Monta-Sequência Visual (Liz, 4 anos):** cruzadinha com dicas por emoji, `🔊 Ouvir` e `💡 Dica de Letra` para Ester; substituída por sequência visual com áudio para a Liz.
 
-## 3. Histórico de Evolução e Entregas da Versão 7.0 (Atual)
+## 3. Histórico de Evolução e Entregas até a Versão 8.0 (Atual)
 - **v5 (Google Sites):** Perdia `localStorage` no F5 pela rotação de subdomínios `*-atari-embeds.googleusercontent.com`.
-- **v6 → v6.1 (GitHub Pages `gleal895/think-and-play`):** Persistência real no F5, isolamento Ester/Liz, revisão espaçada temporal, ciclo STEAM prever-testar, Modo Papai, `.ics` RFC 5545, chips + `🎲 Sortear Ideia`, áudio via `data-speak` sem `SyntaxError`, remoção de leitura duplicada de emojis (`stripEmojisForSpeech`) e **🎮 Oficina de Jogos**.
-- **v7.0 — Pacote Completo de Evolução (Entregue):**
-  1. **PWA Instalável Offline (`manifest.json`, `icon.svg`, `service-worker.js`):** Instalável na tela inicial do celular/tablet em tela cheia (`standalone`), botão automático `📲 Instalar App` quando suportado e cache offline (network-first para HTML + cache-first para assets).
-  2. **Áudio Aprimorado & Seletor de Voz no Modo Papai:** Filtro `stripEmojisForSpeech()` (nunca lê nome do emoji duplicado), captura de clique em `[data-speak]` (botões `🔊` dentro de Flashcards e Ligar os Pontos não acionam o cartão pai), ranqueamento priorizando vozes neurais naturais (`Ana`/`Jenny`/`Aria` em `en-US` e `Thalita`/`Francisca` em `pt-BR`) + seletor manual de voz e botões de teste dentro do Modo Papai.
-  3. **☁️ Sincronização Automática entre Casas (`google-apps-script.gs`):** Backend pronto em Google Apps Script + Google Sheets autenticado apenas por **Código Secreto da Família** (a mãe acessa da casa dela sem precisar da conta Google do pai), com `updatedAt`, pull automático ao abrir, push com debounce ao salvar e indicador `☁️ Sincronizado` / `📴 Offline`.
-  4. **✨ Geração Dinâmica Real com IA (Segura + Fallback Offline):** `startCustomTopic()` usa automaticamente o proxy seguro do Google Apps Script (`action=generateLesson` com `GEMINI_API_KEY` em `ScriptProperties` — nunca exposta no GitHub Pages) ou chave Gemini local opcional no Modo Papai, com fallback instantâneo para o gerador local caso esteja offline.
-  5. **📊 Painel de Evolução no Modo Papai:** % de domínio (`🟢`), aulas concluídas, rodadas jogadas na Oficina (`gamesPlayed`), distribuição `🟢/🟡/🔴` e lista rápida de temas em reforço (`🔴`) com botão `▶️ Treinar`.
-  6. **Expansão & Manutenção:** **5 Cruzadinhas Infantis** validadas na Oficina de Jogos da Ester + botão **⚠️ Restaurar Padrão** com dupla confirmação no Modo Papai.
+- **v6 → v6.1 (GitHub Pages `gleal895/think-and-play`):** Persistência real no F5, isolamento Ester/Liz, revisão espaçada temporal, ciclo prever-testar, Modo Papai, `.ics` RFC 5545, áudio via `data-speak` sem `SyntaxError`, `stripEmojisForSpeech` e **🎮 Oficina de Jogos**.
+- **v7.0 → v7.6:** PWA instalável offline, ilustração storybook da família (`family-art.jpg`), sincronização ao vivo entre casas via Google Apps Script (`ThinkAndPlaySync`), banco Pareto 80/20, ciclo adaptativo fechado de erros (`weakItems`), barras de progresso, `📌 Como fazer:` + `🔊 Ouvir` universal e aulas coesas.
+- **v7.7 — Voz Neural Natural (0 Tokens no Reuso):** Motor de áudio em 3 camadas: (1) `IndexedDB` permanente local (`ThinkAndPlayAudioDB`) com conversor PCM→WAV; (2) proxy `action: 'tts'` no Apps Script (`gemini-2.5-flash-preview-tts`, voz `Aoede`) com aba compartilhada `AudioCache` no Sheets (0 tokens no reuso entre casas); (3) fallback automático `Web Speech API`.
+- **v8.0 — Arquitetura Pedagógica Completa (Escola Particular Forte + WEF 2030 + Meu Cantinho):**
+  1. **Anti-Paralisia por Análise na Home:** Destaque principal único (**⭐ Missão do Dia** escolhida automaticamente equilibrando os 5 mundos e priorizando reforços); após concluir, libera destaque para **Estudo Extra por Tema** e **Oficina de Jogos**.
+  2. **5 Mundos com Ícones Grandes (sem o termo técnico "STEAM"):** `🗣️ Inglês no Dia a Dia`, `📖 Leitura & Escrita`, `🔢 Números & Lógica`, `🔬 Ciências & Invenções` e `🤖 Mundo Digital & Emoções` (IA & Dados, Segurança Cibernética, Pensamento Crítico, Criatividade, Resiliência, Empatia & Liderança — WEF 2030).
+  3. **Currículo Equilibrado (`curriculum-v8.js`):** 15 aulas organizadas em trilhas numeradas para a Ester (3 por mundo) e 10 aulas para a Liz (2 por mundo), com **Anatomia Clara em 4 Etapas (`💡 Aprender → 🛠️ Praticar → 🎯 Testar → 🌡️ Fechar`)** incluindo Mini-Aula visual com áudio.
+  4. **🏠 Meu Cantinho (Inspirado no *Avatar World*):** Avatar + Pet + Quarto decorável com interações faladas e **🎁 Caixas Surpresa** ganhas ao concluir missões ou a cada 2 rodadas de jogos.
+  5. **🧭 Radar de Desenvolvimento Progressivo por Idade (Modo Papai):** Compara conhecimento atual vs. marcos esperados de **Escola Particular Forte + WEF 2030** de **4 a 9 anos** (evolutivo conforme Ester e Liz crescem), com checklist interativo por mundo.
+  6. **Correções de UX/Áudio:** Cabeçalho fixo em `16px` (nunca muda de tamanho ao alternar Ester ↔ Liz), pronúncia fonética correta de sílabas (`chô`, `cô`, `lá-te`) e pergunta natural na Etapa 4 (`"O que você achou desta aula?"`).
 
 ## 4. Como Ativar a Nuvem entre Casas e a IA em 3 Minutos (Opcional)
 1. Crie uma planilha no seu Google Drive chamada `ThinkAndPlaySync`.
