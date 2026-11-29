@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Think &amp; Play</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#DB2777" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Think &amp; Play" />
   <style>
     :root {
       --primary: #DB2777;
@@ -979,6 +986,80 @@
         padding: 8px 6px;
       }
     }
+
+    /* v7.0: PWA, Sync & Painel de Evolução */
+    .sync-pill {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1.5px solid #6EE7B7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78em;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sync-pill.syncing { background: #EFF6FF; color: #1E40AF; border-color: #93C5FD; }
+    .sync-pill.error { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
+
+    .install-btn {
+      background: #0F766E;
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.8em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.3em;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 0.75em;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .dad-section {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .dad-field {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      font-size: 0.88em;
+      margin-bottom: 8px;
+    }
+    .danger-btn {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 2px solid #FCA5A5;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85em;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -992,6 +1073,8 @@
       </div>
     </div>
     <div class="header-stats">
+      <span id="sync-status-pill" class="sync-pill hidden">☁️ Sincronizado</span>
+      <button id="btn-install-pwa" type="button" class="install-btn hidden" onclick="triggerPWAInstall()">📲 Instalar App</button>
       <span id="star-counter" class="star-badge">⭐ 0 estrelas</span>
       <button type="button" class="dad-gate-btn" onclick="openDadGate()">🔒 Modo Papai</button>
     </div>
@@ -1146,14 +1229,51 @@
           </ul>
         </div>
 
-        <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0;">
-          <h4 style="margin-bottom:6px;">💾 Backup &amp; Sincronização</h4>
+        <div class="dad-section">
+          <h4 style="margin-bottom:8px;">📊 Painel de Evolução (<span id="dad-stats-name"></span>)</h4>
+          <div id="dad-analytics-box"></div>
+        </div>
+
+        <div class="dad-section">
+          <h4 style="margin-bottom:6px;">🎙️ Voz &amp; Pronúncia neste Aparelho</h4>
+          <p style="font-size:0.82em; color:var(--text-muted); margin-bottom:8px;">
+            Dica: no Windows, o Microsoft Edge oferece vozes neurais naturais gratuitas. Escolha abaixo a voz preferida:
+          </p>
+          <label style="font-size:0.82em; font-weight:700; display:block; margin-bottom:4px;">Inglês (en-US):</label>
+          <select id="voice-select-en" class="dad-field" onchange="saveVoicePref()"></select>
+          <label style="font-size:0.82em; font-weight:700; display:block; margin-bottom:4px;">Português (pt-BR):</label>
+          <select id="voice-select-pt" class="dad-field" onchange="saveVoicePref()"></select>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="audio-btn audio-btn-mini" data-speak="I like apples and bananas!" data-lang="en-US">🔊 Testar Inglês</button>
+            <button type="button" class="audio-btn audio-btn-mini" style="background:var(--secondary);" data-speak="Vamos brincar e aprender no Think and Play!" data-lang="pt-BR">🔊 Testar Português</button>
+          </div>
+        </div>
+
+        <div class="dad-section">
+          <h4 style="margin-bottom:6px;">☁️ Sincronização entre Casas &amp; IA Dinâmica</h4>
+          <p style="font-size:0.82em; color:var(--text-muted); margin-bottom:8px;">
+            Sincroniza Ester e Liz automaticamente entre celulares/casas usando apenas um Código da Família (a mãe não precisa da sua conta Google!).
+          </p>
+          <input type="url" id="sync-url-input" class="dad-field" placeholder="URL do Web App (Google Apps Script)..." />
+          <input type="text" id="sync-code-input" class="dad-field" placeholder="Código Secreto da Família (ex: ester-liz-2026)" />
+          <input type="password" id="local-gemini-key-input" class="dad-field" placeholder="(Opcional) Chave Gemini local só neste aparelho para gerar aulas IA" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" onclick="saveSyncSettings()">💾 Salvar &amp; Sincronizar</button>
+            <button type="button" class="btn-outline" onclick="pullCloudState(true)">🔄 Puxar da Nuvem</button>
+            <button type="button" class="btn-outline" onclick="copyAppsScriptGuide()">📋 Guia Apps Script</button>
+          </div>
+          <p id="sync-detail-text" style="font-size:0.8em; color:var(--text-muted); margin-top:6px;"></p>
+        </div>
+
+        <div class="dad-section">
+          <h4 style="margin-bottom:6px;">💾 Backup Local &amp; Manutenção</h4>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-secondary" onclick="exportBackup()">⬇️ Exportar Backup (.json)</button>
             <div class="file-upload-wrap">
               <button type="button" class="btn-outline">⬆️ Importar Backup (.json)</button>
               <input type="file" accept=".json" onchange="importBackup(event)" />
             </div>
+            <button type="button" class="danger-btn" onclick="factoryResetApp()">⚠️ Restaurar Padrão</button>
           </div>
         </div>
 
@@ -1170,12 +1290,16 @@
   <script>
     const STORAGE_KEY = 'think_and_play_v6';
     const LEGACY_STORAGE_KEY = 'copiloto_steam_v6';
+    const SYNC_CFG_KEY = 'think_and_play_sync_cfg';
+    const VOICE_PREF_KEY = 'think_and_play_voice_prefs';
     const DAY_MS = 24 * 60 * 60 * 1000;
     let storageAvailable = true;
     let currentFilter = 'all';
     let gateExpectedAnswer = 0;
     let activeSpeechBtn = null;
     let activeSpeechFallbackTimer = null;
+    let cloudPushTimer = null;
+    let deferredInstallPrompt = null;
 
     const QUICK_IDEAS = {
       all: [
@@ -1358,6 +1482,28 @@
           { num: 2, dir: 'V', r: 0, c: 0, answer: 'BALL', clue: '⚽ Bola em inglês', speak: 'Ball!' },
           { num: 3, dir: 'H', r: 3, c: 0, answer: 'LION', clue: '🦁 Leão em inglês', speak: 'Lion!' }
         ]
+      },
+      {
+        id: 'cw-4',
+        title: 'Clima, Cor & Pet (Inglês)',
+        rows: 3,
+        cols: 4,
+        words: [
+          { num: 1, dir: 'H', r: 0, c: 0, answer: 'RAIN', clue: '🌧️ Chuva em inglês', speak: 'Rain!' },
+          { num: 2, dir: 'V', r: 0, c: 0, answer: 'RED', clue: '❤️ Cor vermelha em inglês', speak: 'Red!' },
+          { num: 3, dir: 'H', r: 2, c: 0, answer: 'DOG', clue: '🐶 Cachorro em inglês', speak: 'Dog!' }
+        ]
+      },
+      {
+        id: 'cw-5',
+        title: 'Festa, Cozinha & Escola (Inglês)',
+        rows: 3,
+        cols: 4,
+        words: [
+          { num: 1, dir: 'H', r: 0, c: 0, answer: 'CAKE', clue: '🎂 Bolo em inglês', speak: 'Cake!' },
+          { num: 2, dir: 'V', r: 0, c: 0, answer: 'CUP', clue: '☕ Xícara em inglês', speak: 'Cup!' },
+          { num: 3, dir: 'H', r: 2, c: 0, answer: 'PEN', clue: '🖊️ Caneta em inglês', speak: 'Pen!' }
+        ]
       }
     ];
 
@@ -1401,13 +1547,15 @@
     function getDefaultState() {
       const now = Date.now();
       return {
-        version: 6.1,
+        version: 7.0,
+        updatedAt: now,
         activeProfile: 'ester',
         profiles: {
           ester: {
             name: 'Ester',
             age: 7,
             stars: 0,
+            gamesPlayed: 0,
             weeklyDone: 0,
             weeklyGoal: 3,
             rewardText: 'Escolher o filme da noite com pipoca',
@@ -1687,10 +1835,12 @@
       }
     }
 
-    function saveState(st) {
+    function saveState(st, skipCloudPush = false) {
       try {
+        st.updatedAt = Date.now();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
         storageAvailable = true;
+        if (!skipCloudPush) scheduleCloudPush();
       } catch (e) {
         storageAvailable = false;
         document.getElementById('storage-warning').style.display = 'block';
@@ -1714,9 +1864,12 @@
       document.getElementById('star-counter').textContent = `⭐ ${prof.stars} estrelas`;
     }
 
-    function addStars(amount) {
+    function addStars(amount, countGame = true) {
       const prof = state.profiles[state.activeProfile];
       prof.stars += amount;
+      if (countGame) {
+        prof.gamesPlayed = (prof.gamesPlayed || 0) + 1;
+      }
       saveState(state);
       updateStarCounter();
     }
@@ -1730,7 +1883,15 @@
       if (activeSpeechBtn === btnEl) activeSpeechBtn = null;
     }
 
-    // Ranqueamento de vozes naturais/neurais
+    function loadVoicePrefs() {
+      try {
+        return JSON.parse(localStorage.getItem(VOICE_PREF_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // Ranqueamento de vozes naturais/neurais (com preferência manual opcional do Modo Papai)
     function pickBestVoice(lang) {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -1738,13 +1899,19 @@
 
       const targetFull = lang.toLowerCase();
       const targetBase = targetFull.slice(0, 2);
+      const prefs = loadVoicePrefs();
+      const preferredName = targetBase === 'en' ? prefs.en : prefs.pt;
+      if (preferredName) {
+        const saved = voices.find(v => v.name === preferredName);
+        if (saved) return saved;
+      }
 
       const candidates = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(targetBase));
       if (!candidates.length) return null;
 
       const preferredPattern = targetBase === 'en'
-        ? /natural|neural|online|google us english|aria|jenny|ava|samantha|allison|guy/i
-        : /natural|neural|online|google portugu[eê]s|francisca|thalita|antonio|luciana/i;
+        ? /ana.*natural|jenny.*natural|aria.*natural|natural|neural|online|google us english|aria|jenny|ava|samantha|allison/i
+        : /thalita.*natural|francisca.*natural|natural|neural|online|google portugu[eê]s|francisca|thalita|antonio|luciana/i;
 
       const scored = candidates.map(v => {
         let score = 0;
@@ -1752,6 +1919,7 @@
         const vName = v.name || '';
         if (vLang === targetFull || vLang.replace('_', '-') === targetFull) score += 40;
         if (preferredPattern.test(vName)) score += 50;
+        if (/ana online|jenny online|thalita online|francisca online/i.test(vName)) score += 25;
         if (/microsoft|google|apple/i.test(vName)) score += 10;
         if (/espeak|compact/i.test(vName)) score -= 30;
         if (v.default) score += 5;
@@ -2077,7 +2245,68 @@
       };
     }
 
-    function startCustomTopic() {
+    async function tryGenerateDynamicAILesson(topicText, mode, age) {
+      const cfg = loadSyncCfg();
+      const effectiveMode = mode === 'all' ? 'steam' : mode;
+
+      // Caminho 1 (Preferencial e seguro): Proxy Google Apps Script
+      if (cfg.url && cfg.code) {
+        try {
+          const res = await fetch(cfg.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'generateLesson',
+              code: cfg.code,
+              topic: topicText,
+              mode: effectiveMode,
+              age
+            })
+          });
+          const data = await res.json();
+          if (data && data.ok && data.lesson && data.lesson.title && data.lesson.enigma && Array.isArray(data.lesson.quiz)) {
+            return data.lesson;
+          }
+        } catch (e) { /* fallback abaixo */ }
+      }
+
+      // Caminho 2 (Opcional local no aparelho do pai): Gemini API Key informada no Modo Papai
+      if (cfg.localGeminiKey) {
+        try {
+          const prompt = `Crie uma aula infantil para o app Think & Play em JSON ESTRITO sobre "${topicText}" (criança de ${age} anos, modo "${effectiveMode}", metodologia STEAM + abordagem lexical inFlux). Retorne APENAS JSON puro sem markdown:
+{
+  "title": "Título curto",
+  "mode": "${effectiveMode}",
+  "emoji": "🚀",
+  "warmups": [{ "q": "Pergunta de memória", "a": "Resposta", "englishPhrase": "Chunk curto em inglês", "why": "Explicação simples" }],
+  "chunks": [{ "en": "Bloco em inglês", "pt": "Tradução comunicativa" }, { "en": "Segundo bloco", "pt": "Tradução comunicativa" }],
+  "enigma": { "title": "Desafio prático", "hypothesisPrompt": "Pergunta de previsão antes do teste", "challenge": "Missão prática em casa", "dadTip": "Dica rápida para o pai" },
+  "interactive": { "type": "sequence", "title": "Ordene os 3 passos", "steps": [{ "id": "s1", "order": 1, "text": "Passo 1" }, { "id": "s2", "order": 2, "text": "Passo 2" }, { "id": "s3", "order": 3, "text": "Passo 3" }] },
+  "quiz": [{ "q": "Pergunta de raciocínio", "options": ["Certa", "Distrator 1", "Distrator 2"], "correctText": "Certa", "why": "Explicação do raciocínio" }]
+}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(cfg.localGeminiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (rawText) {
+            const parsed = JSON.parse(rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+            if (parsed && parsed.title && parsed.enigma && Array.isArray(parsed.quiz)) {
+              return parsed;
+            }
+          }
+        } catch (e) { /* fallback local */ }
+      }
+      return null;
+    }
+
+    async function startCustomTopic() {
       const input = document.getElementById('custom-topic-input');
       const val = input.value.trim();
       if (!val) {
@@ -2085,7 +2314,33 @@
         return;
       }
       const prof = state.profiles[state.activeProfile];
-      const newTopic = buildContextualLesson(val, currentFilter, state.activeProfile === 'liz');
+      const cfg = loadSyncCfg();
+      let newTopic = null;
+
+      if ((cfg.url && cfg.code) || cfg.localGeminiKey) {
+        showToast('✨ Criando aula personalizada com IA...');
+        const aiLesson = await tryGenerateDynamicAILesson(val, currentFilter, prof.age);
+        if (aiLesson) {
+          newTopic = {
+            id: 'ai-' + Date.now(),
+            title: String(aiLesson.title),
+            mode: ['english', 'school', 'steam'].includes(aiLesson.mode) ? aiLesson.mode : (currentFilter === 'all' ? 'steam' : currentFilter),
+            emoji: String(aiLesson.emoji || '✨'),
+            status: 'yellow',
+            nextReviewAt: Date.now(),
+            warmups: Array.isArray(aiLesson.warmups) && aiLesson.warmups.length ? aiLesson.warmups : [{ q: `O que você já sabe sobre "${val}"?`, a: 'Vamos descobrir juntos!', englishPhrase: '', why: 'Ativação inicial.' }],
+            chunks: Array.isArray(aiLesson.chunks) ? aiLesson.chunks : [],
+            enigma: aiLesson.enigma,
+            interactive: aiLesson.interactive || null,
+            quiz: aiLesson.quiz
+          };
+          showToast('✨ Aula criada com IA!');
+        }
+      }
+
+      if (!newTopic) {
+        newTopic = buildContextualLesson(val, currentFilter, state.activeProfile === 'liz');
+      }
       prof.topics.unshift(newTopic);
       saveState(state);
       input.value = '';
@@ -3395,7 +3650,12 @@
     function renderDadPanel() {
       const prof = state.profiles[state.activeProfile];
       document.getElementById('dad-profile-name').textContent = prof.name;
+      document.getElementById('dad-stats-name').textContent = prof.name;
       document.getElementById('reward-input').value = prof.rewardText;
+
+      renderDadAnalytics(prof);
+      populateVoiceSelectors();
+      renderSyncFields();
 
       const histEl = document.getElementById('history-list');
       if (prof.history.length === 0) {
@@ -3407,6 +3667,208 @@
           </div>`
         ).join('');
       }
+    }
+
+    function renderDadAnalytics(prof) {
+      const box = document.getElementById('dad-analytics-box');
+      if (!box) return;
+      const total = prof.topics.length || 1;
+      const greens = prof.topics.filter(t => t.status === 'green').length;
+      const yellows = prof.topics.filter(t => t.status === 'yellow').length;
+      const reds = prof.topics.filter(t => t.status === 'red');
+      const pctMastery = Math.round((greens / total) * 100);
+      const gamesCount = prof.gamesPlayed || 0;
+
+      const redListHTML = reds.length > 0
+        ? `
+          <div style="margin-top:8px; background:#FEF2F2; border:1.5px solid #FCA5A5; border-radius:12px; padding:10px;">
+            <strong style="font-size:0.86em; color:#991B1B; display:block; margin-bottom:6px;">🔴 Temas para reforçar agora (${reds.length}):</strong>
+            ${reds.map(r => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; font-size:0.85em;">
+                <span>${escapeHTML(r.emoji || '⭐')} ${escapeHTML(r.title)}</span>
+                <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.82em; white-space:nowrap;" onclick="closeDadModal(); startLesson('${escapeHTML(r.id)}');">▶️ Treinar</button>
+              </div>
+            `).join('')}
+          </div>
+        `
+        : `<p style="font-size:0.84em; color:#166534; font-weight:700;">🟢 Ótimo ritmo! Nenhum tema em alerta vermelho no momento.</p>`;
+
+      box.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num">${pctMastery}%</div><div class="stat-lbl">🟢 Domínio (${greens}/${prof.topics.length})</div></div>
+          <div class="stat-box"><div class="stat-num">${prof.history.length}</div><div class="stat-lbl">📚 Aulas Feitas</div></div>
+          <div class="stat-box"><div class="stat-num">${gamesCount}</div><div class="stat-lbl">🎮 Rodadas Jogos</div></div>
+          <div class="stat-box"><div class="stat-num">${yellows} / ${reds.length}</div><div class="stat-lbl">🟡 Pratic. / 🔴 Reforço</div></div>
+        </div>
+        ${redListHTML}
+      `;
+    }
+
+    function populateVoiceSelectors() {
+      const selEn = document.getElementById('voice-select-en');
+      const selPt = document.getElementById('voice-select-pt');
+      if (!selEn || !selPt || !('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefs = loadVoicePrefs();
+
+      const fill = (sel, prefix, savedVal) => {
+        const list = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+        sel.innerHTML = `<option value="">✨ Automática (Melhor voz natural disponível)</option>` +
+          list.map(v => `<option value="${escapeHTML(v.name)}" ${v.name === savedVal ? 'selected' : ''}>${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`).join('');
+      };
+
+      fill(selEn, 'en', prefs.en || '');
+      fill(selPt, 'pt', prefs.pt || '');
+    }
+
+    function saveVoicePref() {
+      const en = document.getElementById('voice-select-en')?.value || '';
+      const pt = document.getElementById('voice-select-pt')?.value || '';
+      try {
+        localStorage.setItem(VOICE_PREF_KEY, JSON.stringify({ en, pt }));
+        showToast('🎙️ Preferência de voz salva!');
+      } catch (e) {}
+    }
+
+    /* ==================== SINCRONIZAÇÃO ENTRE CASAS (GOOGLE APPS SCRIPT) ==================== */
+    function loadSyncCfg() {
+      try {
+        return JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setSyncPill(mode, text) {
+      const pill = document.getElementById('sync-status-pill');
+      if (!pill) return;
+      if (!mode) {
+        pill.classList.add('hidden');
+        return;
+      }
+      pill.classList.remove('hidden', 'syncing', 'error');
+      if (mode === 'syncing') pill.classList.add('syncing');
+      if (mode === 'error') pill.classList.add('error');
+      pill.textContent = text;
+    }
+
+    function renderSyncFields() {
+      const cfg = loadSyncCfg();
+      const urlEl = document.getElementById('sync-url-input');
+      const codeEl = document.getElementById('sync-code-input');
+      const keyEl = document.getElementById('local-gemini-key-input');
+      const detailEl = document.getElementById('sync-detail-text');
+      if (urlEl) urlEl.value = cfg.url || '';
+      if (codeEl) codeEl.value = cfg.code || '';
+      if (keyEl) keyEl.value = cfg.localGeminiKey || '';
+      if (detailEl) {
+        detailEl.textContent = (cfg.url && cfg.code)
+          ? '✅ Nuvem da família configurada. Sincronização automática ativa entre dispositivos.'
+          : '💡 Opcional: deixe em branco para usar apenas neste aparelho ou cole a URL do Google Apps Script para sincronizar com a casa da mãe.';
+      }
+    }
+
+    async function saveSyncSettings() {
+      const url = (document.getElementById('sync-url-input')?.value || '').trim();
+      const code = (document.getElementById('sync-code-input')?.value || '').trim();
+      const localGeminiKey = (document.getElementById('local-gemini-key-input')?.value || '').trim();
+      try {
+        localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ url, code, localGeminiKey }));
+      } catch (e) {}
+      renderSyncFields();
+      if (url && code) {
+        showToast('☁️ Sincronizando com a nuvem da família...');
+        await pullCloudState(false);
+        await pushCloudState(true);
+      } else {
+        setSyncPill(null, '');
+        showToast('⚙️ Configurações salvas localmente!');
+      }
+    }
+
+    function scheduleCloudPush() {
+      const cfg = loadSyncCfg();
+      if (!cfg.url || !cfg.code) return;
+      clearTimeout(cloudPushTimer);
+      setSyncPill('syncing', '⏳ Salvando...');
+      cloudPushTimer = setTimeout(() => pushCloudState(false), 1500);
+    }
+
+    async function pullCloudState(manual = false) {
+      const cfg = loadSyncCfg();
+      if (!cfg.url || !cfg.code) {
+        if (manual) showToast('Configure a URL e o Código da Família primeiro.');
+        return;
+      }
+      setSyncPill('syncing', '🔄 Sincronizando...');
+      try {
+        const sep = cfg.url.includes('?') ? '&' : '?';
+        const res = await fetch(`${cfg.url}${sep}code=${encodeURIComponent(cfg.code)}`);
+        const data = await res.json();
+        if (data && data.ok && data.state && data.state.profiles) {
+          const remoteTs = Number(data.updatedAt || data.state.updatedAt || 0);
+          const localTs = Number(state.updatedAt || 0);
+          if (remoteTs > localTs || manual) {
+            state = data.state;
+            state.updatedAt = remoteTs || Date.now();
+            saveState(state, true);
+            switchProfile(state.activeProfile || 'ester');
+            if (manual) showToast('☁️ Progresso atualizado da nuvem!');
+          }
+        }
+        setSyncPill('ok', '☁️ Sincronizado');
+      } catch (e) {
+        setSyncPill('error', '📴 Offline');
+        if (manual) showToast('Não foi possível conectar à nuvem agora.');
+      }
+    }
+
+    async function pushCloudState(showSuccessToast = false) {
+      const cfg = loadSyncCfg();
+      if (!cfg.url || !cfg.code) return;
+      setSyncPill('syncing', '⏳ Salvando...');
+      try {
+        const res = await fetch(cfg.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'push',
+            code: cfg.code,
+            updatedAt: state.updatedAt || Date.now(),
+            state
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.mergedFromCloud && data.state && data.state.profiles) {
+          state = data.state;
+          saveState(state, true);
+          renderHome();
+        }
+        setSyncPill('ok', '☁️ Sincronizado');
+        if (showSuccessToast) showToast('☁️ Sincronizado com sucesso!');
+      } catch (e) {
+        setSyncPill('error', '📴 Offline');
+      }
+    }
+
+    function copyAppsScriptGuide() {
+      const guide = 'Acesse o arquivo google-apps-script.gs em https://github.com/gleal895/think-and-play/blob/main/google-apps-script.gs — cole no Apps Script de uma planilha no seu Google Drive, defina FAMILY_CODE nas Propriedades do Script e publique como App da Web ("Executar como: Eu" / "Acesso: Qualquer pessoa").';
+      navigator.clipboard?.writeText(guide);
+      showToast('📋 Instruções do Apps Script copiadas!');
+    }
+
+    function factoryResetApp() {
+      if (!confirm('Atenção: isso vai apagar estrelas, histórico e temas criados neste aparelho. Deseja continuar?')) return;
+      if (!confirm('Confirmação final: restaurar o Think & Play para o padrão de fábrica?')) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      } catch (e) {}
+      state = getDefaultState();
+      saveState(state, true);
+      closeDadModal();
+      switchProfile('ester');
+      showToast('🔄 Think & Play restaurado para o padrão de fábrica!');
     }
 
     function saveRewardText() {
@@ -3450,7 +3912,7 @@
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Think & Play//v6.1//PT',
+        'PRODID:-//Think & Play//v7.0//PT',
         'CALSCALE:GREGORIAN',
         'BEGIN:VEVENT',
         `UID:think-and-play-${now.getTime()}@gleal895.github.io`,
@@ -3556,8 +4018,32 @@
       reader.readAsText(file);
     }
 
+    // PWA: Captura prompt de instalação + registra Service Worker
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('btn-install-pwa')?.classList.remove('hidden');
+    });
+
+    async function triggerPWAInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('btn-install-pwa')?.classList.add('hidden');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
+
     // Inicialização
     switchProfile(state.activeProfile || 'ester');
+    if (loadSyncCfg().url && loadSyncCfg().code) {
+      pullCloudState(false);
+    }
   </script>
 </body>
 </html>

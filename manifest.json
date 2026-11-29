@@ -1,0 +1,20 @@
+{
+  "name": "Think & Play — STEAM & Idiomas",
+  "short_name": "Think & Play",
+  "description": "Aplicativo caseiro de revisão ativa, inglês lexical (inFlux), STEAM e Oficina de Jogos para Ester e Liz.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FDF2F8",
+  "theme_color": "#DB2777",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
