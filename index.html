@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Think & Play — STEAM & Idiomas</title>
+  <title>Think &amp; Play</title>
   <style>
     :root {
       --primary: #DB2777;
@@ -52,7 +52,6 @@
       gap: 10px;
     }
 
-    /* Durante uma sessão ativa ou em telas muito estreitas, evita que o header cubra Voltar/topo da aula ao rolar */
     body.in-session header {
       position: relative;
       z-index: 20;
@@ -67,7 +66,7 @@
 
     .brand-title {
       font-weight: 900;
-      font-size: 1.05em;
+      font-size: 1.08em;
       color: var(--primary-dark);
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -154,7 +153,6 @@
       scroll-margin-top: 130px;
     }
 
-    /* Alertas de armazenamento */
     .storage-banner {
       background: #FEF2F2;
       border: 2px solid #EF4444;
@@ -221,6 +219,33 @@
       width: fit-content;
     }
 
+    /* Banner Oficina de Jogos na Home */
+    .games-entry-banner {
+      background: linear-gradient(135deg, #0F766E, var(--secondary));
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .games-entry-banner h3 { font-size: 1.15em; margin-bottom: 4px; }
+    .games-entry-banner p { font-size: 0.9em; opacity: 0.95; }
+    .games-entry-btn {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+
     /* Input Tema Livre & Chips de Ideias Rápidas */
     .custom-box {
       display: flex;
@@ -269,11 +294,7 @@
     }
     .dice-btn:hover { transform: scale(1.03); }
 
-    .idea-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .idea-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .idea-chip {
       background: #F8FAFC;
       color: var(--text-main);
@@ -408,7 +429,7 @@
     .status-yellow { background: #FEF9C3; color: #854D0E; border-color: #FDE047; }
     .status-red { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
 
-    /* Tela de Sessão */
+    /* Tela de Sessão e Navegação */
     .session-nav {
       display: flex;
       justify-content: space-between;
@@ -417,6 +438,7 @@
       margin-bottom: 14px;
       padding-top: 4px;
       scroll-margin-top: 130px;
+      flex-wrap: wrap;
     }
     .step-dots { display: flex; gap: 6px; }
     .step-dot {
@@ -553,6 +575,250 @@
     .lab-feedback.ok { background: #DCFCE7; color: #166534; }
     .lab-feedback.warn { background: #FEF9C3; color: #854D0E; }
     .lab-feedback.err { background: #FEE2E2; color: #991B1B; }
+
+    /* OFICINA DE JOGOS */
+    .games-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .game-tile {
+      background: var(--bg-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .game-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .game-tile-emoji { font-size: 2.2em; }
+    .game-tile-title { font-weight: 800; font-size: 1.05em; color: var(--primary-dark); }
+    .game-tile-desc { font-size: 0.86em; color: var(--text-muted); }
+
+    /* Listen & Point */
+    .lp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .lp-grid.liz-grid {
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+    .lp-card {
+      background: #FFFFFF;
+      border: 3px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 120px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    body.theme-liz .lp-card { min-height: 138px; padding: 20px 10px; }
+    .lp-card:hover { transform: scale(1.02); border-color: var(--primary); }
+    .lp-card.correct { background: #DCFCE7; border-color: #16A34A; }
+    .lp-card.wrong { background: #FEE2E2; border-color: #DC2626; }
+    .lp-emoji { font-size: 2.8em; line-height: 1.1; }
+    body.theme-liz .lp-emoji { font-size: 3.3em; }
+    .lp-label { font-weight: 800; font-size: 0.92em; color: var(--text-main); text-align: center; }
+
+    /* Memória com Áudio */
+    .memory-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .memory-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .memory-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .mem-card {
+      min-height: 92px;
+      border-radius: 14px;
+      border: 2.5px solid var(--card-border);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      transition: transform 0.15s;
+      font-size: 0.85em;
+      word-break: break-word;
+    }
+    body.theme-liz .mem-card { min-height: 106px; font-size: 0.95em; }
+    .mem-card.revealed {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--primary);
+    }
+    .mem-card.matched {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #16A34A;
+    }
+    .mem-emoji { font-size: 2em; line-height: 1.1; }
+
+    /* Flashcards Viráveis (Flip 3D) */
+    .flip-stage {
+      perspective: 1000px;
+      margin: 14px 0;
+    }
+    .flip-card {
+      width: 100%;
+      min-height: 210px;
+      position: relative;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      transition: transform 0.45s ease;
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      border: 3px solid var(--card-border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .flip-front {
+      background: linear-gradient(180deg, #FFFFFF, var(--bg-soft));
+    }
+    .flip-back {
+      background: linear-gradient(180deg, #ECFDF5, #FFFFFF);
+      border-color: #34D399;
+      transform: rotateY(180deg);
+    }
+
+    /* Ligar os Pontos / Associar Pares */
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 56px;
+      transition: all 0.15s;
+    }
+    .match-item.selected {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .match-item.wrong-flash {
+      border-color: #DC2626;
+      background: #FEE2E2;
+    }
+    .match-pair-1 { background: #FCE7F3; border-color: #DB2777; color: #831843; }
+    .match-pair-2 { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
+    .match-pair-3 { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .match-pair-4 { background: #EDE9FE; border-color: #7C3AED; color: #4C1D95; }
+    .pair-tag {
+      font-size: 0.78em;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      flex-shrink: 0;
+    }
+
+    /* Cruzadinha Infantil (Ester) */
+    .cw-grid-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .cw-grid {
+      display: grid;
+      gap: 4px;
+    }
+    .cw-cell {
+      width: 44px;
+      height: 44px;
+      position: relative;
+    }
+    .cw-cell.empty { background: transparent; }
+    .cw-num {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 0.62em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 1.2em;
+      font-weight: 900;
+      border: 2px solid #94A3B8;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+    .cw-input.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .cw-input.err { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+    .cw-input.hinted { background: #FEF9C3; border-color: #F59E0B; color: #854D0E; }
+
+    .cw-clues {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cw-clue-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.9em;
+      font-weight: 700;
+    }
 
     .audio-btn {
       background: var(--primary-dark);
@@ -701,6 +967,17 @@
       .step-dot {
         width: 18px;
       }
+      .memory-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cw-cell {
+        width: 40px;
+        height: 40px;
+      }
+      .match-item {
+        font-size: 0.82em;
+        padding: 8px 6px;
+      }
     }
   </style>
 </head>
@@ -722,7 +999,7 @@
 
   <main class="container">
     <div id="storage-warning" class="storage-banner">
-      ⚠️ O navegador bloqueou o salvamento automático neste iframe. Use o <strong>Modo Papai → Exportar Backup</strong> ao final ou abra o app em uma URL fixa (GitHub Pages/Vercel).
+      ⚠️ O navegador bloqueou o salvamento automático neste iframe. Use o <strong>Modo Papai → Exportar Backup</strong> ao final ou abra o app na URL oficial do GitHub Pages.
     </div>
 
     <!-- HOME VIEW -->
@@ -734,6 +1011,15 @@
           <p id="flash-subtitle">Nenhum tema vencido hoje!</p>
         </div>
         <button id="btn-start-flash" type="button" class="flash-btn" onclick="startFlashQueue()">Revisar Agora</button>
+      </div>
+
+      <!-- Entrada Limpa para a Oficina de Jogos (Sem Limite de Tempo) -->
+      <div class="games-entry-banner">
+        <div>
+          <h3>🎮 Oficina de Jogos</h3>
+          <p id="games-entry-desc">Brinque e aprenda sem limite de tempo — jogue quantas rodadas quiser!</p>
+        </div>
+        <button id="btn-open-games" type="button" class="games-entry-btn" onclick="openGamesHub()">🎮 Abrir Jogos</button>
       </div>
 
       <!-- Bloco 1: Missões -->
@@ -796,6 +1082,15 @@
       </div>
       <div id="session-content" class="card"></div>
     </section>
+
+    <!-- GAMES VIEW (OFICINA DE JOGOS) -->
+    <section id="games-view" class="hidden">
+      <div class="session-nav">
+        <button id="games-back-btn" type="button" class="btn-outline" onclick="gamesBack()">← Voltar</button>
+        <span id="games-nav-title" style="font-weight:800; font-size:0.95em; color:var(--primary-dark);">🎮 Oficina de Jogos</span>
+      </div>
+      <div id="games-content" class="card"></div>
+    </section>
   </main>
 
   <!-- MODAL MODO PAPAI -->
@@ -842,8 +1137,9 @@
         </div>
 
         <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0;">
-          <h4 style="margin-bottom:6px;">🧭 Guia Rápido da Metodologia</h4>
+          <h4 style="margin-bottom:6px;">🧭 Guia Rápido do Think &amp; Play</h4>
           <ul style="font-size:0.88em; padding-left:18px; color:var(--text-muted);">
+            <li><strong>Tempo Livre:</strong> Funciona para sessões rápidas ou para brincar e aprender o tempo todo que elas quiserem — rodadas ilimitadas na Oficina de Jogos!</li>
             <li><strong>inFlux (Lexical):</strong> Pratique o bloco inteiro (<em>chunk</em>) sem explicar regras gramaticais. Peça para repetir 3x em voz alta.</li>
             <li><strong>STEAM:</strong> Antes de mostrar a resposta, peça para ela <em>prever</em> o que vai acontecer, testar/planejar e explicar o porquê.</li>
             <li><strong>Active Recall:</strong> Deixe ela tentar lembrar antes de clicar em "Ver Resposta".</li>
@@ -919,8 +1215,8 @@
       ],
       english: [
         "Café da Manhã em Inglês (I'd like juice!)",
-        "Loja de Brinquedos (How much is it?)",
-        "Passeio no Zoológico (Look at the lion!)",
+        'Loja de Brinquedos (How much is it?)',
+        'Passeio no Zoológico (Look at the lion!)',
         "Mala de Viagem & Clima (It's raining!)"
       ],
       school: [
@@ -936,6 +1232,161 @@
         'Sombras & Movimento do Sol'
       ]
     };
+
+    /* ================= BANCO DOS 5 JOGOS DA OFICINA ================= */
+    const LISTEN_POINT_BANK = {
+      ester: [
+        { id: 'lp-e1', emoji: '🍎', en: 'I like apples!', pt: 'Eu gosto de maçãs!' },
+        { id: 'lp-e2', emoji: '🥦', en: "I don't like broccoli!", pt: 'Eu não gosto de brócolis!' },
+        { id: 'lp-e3', emoji: '🔺', en: "It's a triangle!", pt: 'Isto é um triângulo!' },
+        { id: 'lp-e4', emoji: '💰', en: 'How much is it?', pt: 'Quanto custa?' },
+        { id: 'lp-e5', emoji: '☀️', en: "It's sunny today!", pt: 'Está ensolarado hoje!' },
+        { id: 'lp-e6', emoji: '🌧️', en: "It's raining!", pt: 'Está chovendo!' },
+        { id: 'lp-e7', emoji: '🐶', en: "It's a cute dog!", pt: 'É um cachorro fofo!' },
+        { id: 'lp-e8', emoji: '🍌', en: 'I like bananas!', pt: 'Eu gosto de bananas!' }
+      ],
+      liz: [
+        { id: 'lp-l1', emoji: '🍇', en: 'Purple!', pt: 'Roxo (Uva)' },
+        { id: 'lp-l2', emoji: '🦩', en: 'Pink!', pt: 'Rosa (Flamingo)' },
+        { id: 'lp-l3', emoji: '🦆', en: 'Yellow duck!', pt: 'Pato amarelo!' },
+        { id: 'lp-l4', emoji: '⚽', en: "It's a ball!", pt: 'É uma bola!' },
+        { id: 'lp-l5', emoji: '🍎', en: 'Red apple!', pt: 'Maçã vermelha!' },
+        { id: 'lp-l6', emoji: '🐟', en: 'Blue fish!', pt: 'Peixe azul!' },
+        { id: 'lp-l7', emoji: '🍌', en: 'Yellow banana!', pt: 'Banana amarela!' },
+        { id: 'lp-l8', emoji: '🐶', en: 'Happy dog!', pt: 'Cachorro feliz!' }
+      ]
+    };
+
+    const MEMORY_BANK = {
+      liz: [
+        { pairId: 'm-purple', a: { emoji: '💜', label: 'Purple', speak: 'Purple!', lang: 'en-US' }, b: { emoji: '🍇', label: 'Uva', speak: 'Purple!', lang: 'en-US' } },
+        { pairId: 'm-pink', a: { emoji: '🩷', label: 'Pink', speak: 'Pink!', lang: 'en-US' }, b: { emoji: '🦩', label: 'Flamingo', speak: 'Pink!', lang: 'en-US' } },
+        { pairId: 'm-duck', a: { emoji: '🦆', label: 'Yellow duck', speak: 'Yellow duck!', lang: 'en-US' }, b: { emoji: '💛', label: 'Amarelo', speak: 'Yellow duck!', lang: 'en-US' } },
+        { pairId: 'm-ball', a: { emoji: '⚽', label: "It's a ball!", speak: "It's a ball!", lang: 'en-US' }, b: { emoji: '⚽', label: 'Bola', speak: "It's a ball!", lang: 'en-US' } },
+        { pairId: 'm-apple', a: { emoji: '🍎', label: 'Red apple', speak: 'Red apple!', lang: 'en-US' }, b: { emoji: '❤️', label: 'Vermelho', speak: 'Red apple!', lang: 'en-US' } },
+        { pairId: 'm-fish', a: { emoji: '🐟', label: 'Blue fish', speak: 'Blue fish!', lang: 'en-US' }, b: { emoji: '💙', label: 'Azul', speak: 'Blue fish!', lang: 'en-US' } }
+      ],
+      ester_english: [
+        { pairId: 'me-1', a: { emoji: '🍎', label: 'I like apples!', speak: 'I like apples!', lang: 'en-US' }, b: { emoji: '😋', label: 'Eu gosto de maçãs', speak: 'I like apples!', lang: 'en-US' } },
+        { pairId: 'me-2', a: { emoji: '🥦', label: "I don't like broccoli!", speak: "I don't like broccoli!", lang: 'en-US' }, b: { emoji: '🙅', label: 'Não gosto de brócolis', speak: "I don't like broccoli!", lang: 'en-US' } },
+        { pairId: 'me-3', a: { emoji: '💰', label: 'How much is it?', speak: 'How much is it?', lang: 'en-US' }, b: { emoji: '🏷️', label: 'Quanto custa?', speak: 'How much is it?', lang: 'en-US' } },
+        { pairId: 'me-4', a: { emoji: '🔺', label: "It's a triangle!", speak: "It's a triangle!", lang: 'en-US' }, b: { emoji: '🌉', label: 'É um triângulo!', speak: "It's a triangle!", lang: 'en-US' } },
+        { pairId: 'me-5', a: { emoji: '☀️', label: "It's sunny!", speak: "It's sunny!", lang: 'en-US' }, b: { emoji: '😎', label: 'Está ensolarado!', speak: "It's sunny!", lang: 'en-US' } },
+        { pairId: 'me-6', a: { emoji: '🧪', label: "Let's test it!", speak: "Let's test it!", lang: 'en-US' }, b: { emoji: '🔬', label: 'Vamos testar!', speak: "Let's test it!", lang: 'en-US' } }
+      ],
+      ester_school: [
+        { pairId: 'ms-1', a: { emoji: '🧮', label: '15 - 7' }, b: { emoji: '✅', label: '8' } },
+        { pairId: 'ms-2', a: { emoji: '🧮', label: '4 + 5' }, b: { emoji: '✅', label: '9' } },
+        { pairId: 'ms-3', a: { emoji: '👏', label: 'BO-NE-CA' }, b: { emoji: '3️⃣', label: '3 sílabas' } },
+        { pairId: 'ms-4', a: { emoji: '👏', label: 'PA-TO' }, b: { emoji: '2️⃣', label: '2 sílabas' } },
+        { pairId: 'ms-5', a: { emoji: '💵', label: 'R$ 20 - R$ 12' }, b: { emoji: '🪙', label: 'R$ 8' } },
+        { pairId: 'ms-6', a: { emoji: '👏', label: 'BO-LA' }, b: { emoji: '2️⃣', label: '2 sílabas' } }
+      ]
+    };
+
+    const MATCH_DECKS = {
+      ester: [
+        {
+          title: 'Inglês Lexical (Chunks inFlux)',
+          pairs: [
+            { id: 'p1', left: '🍎 I like apples!', leftSpeak: 'I like apples!', leftLang: 'en-US', right: 'Eu gosto de maçãs!' },
+            { id: 'p2', left: "🥦 I don't like broccoli!", leftSpeak: "I don't like broccoli!", leftLang: 'en-US', right: 'Não gosto de brócolis!' },
+            { id: 'p3', left: '💰 How much is it?', leftSpeak: 'How much is it?', leftLang: 'en-US', right: 'Quanto custa?' },
+            { id: 'p4', left: "🧪 Let's test it!", leftSpeak: "Let's test it!", leftLang: 'en-US', right: 'Vamos testar!' }
+          ]
+        },
+        {
+          title: 'Feira, Troco & Sílabas',
+          pairs: [
+            { id: 'm1', left: '💵 R$ 15 - R$ 7', right: '🪙 Troco R$ 8' },
+            { id: 'm2', left: '🍎 R$ 4 + 🍌 R$ 3', right: '🧾 Total R$ 7' },
+            { id: 'm3', left: '🗣️ BO-NE-CA', right: '👏 3 sílabas' },
+            { id: 'm4', left: '🗣️ PA-TO', right: '👏 2 sílabas' }
+          ]
+        }
+      ],
+      liz: [
+        {
+          title: 'Cores & Bichinhos em Inglês',
+          pairs: [
+            { id: 'l1', left: '💜 Purple', leftSpeak: 'Purple!', leftLang: 'en-US', right: '🍇 Uva', rightSpeak: 'Uva roxa', rightLang: 'pt-BR' },
+            { id: 'l2', left: '🩷 Pink', leftSpeak: 'Pink!', leftLang: 'en-US', right: '🦩 Flamingo', rightSpeak: 'Flamingo rosa', rightLang: 'pt-BR' },
+            { id: 'l3', left: '💛 Yellow', leftSpeak: 'Yellow!', leftLang: 'en-US', right: '🦆 Pato', rightSpeak: 'Pato amarelo', rightLang: 'pt-BR' }
+          ]
+        },
+        {
+          title: 'Objetos & Animais',
+          pairs: [
+            { id: 'l4', left: "⚽ It's a ball!", leftSpeak: "It's a ball!", leftLang: 'en-US', right: '⚽ Bola', rightSpeak: 'Bola', rightLang: 'pt-BR' },
+            { id: 'l5', left: '🐟 Blue fish!', leftSpeak: 'Blue fish!', leftLang: 'en-US', right: '🌊 Vive na água', rightSpeak: 'Peixe que vive na água', rightLang: 'pt-BR' },
+            { id: 'l6', left: '🍎 Red apple!', leftSpeak: 'Red apple!', leftLang: 'en-US', right: '🍎 Maçã', rightSpeak: 'Maçã vermelha', rightLang: 'pt-BR' }
+          ]
+        }
+      ]
+    };
+
+    const CROSSWORD_PUZZLES = [
+      {
+        id: 'cw-1',
+        title: 'Frutas, Cores & Brincadeiras (Inglês)',
+        rows: 4,
+        cols: 6,
+        words: [
+          { num: 1, dir: 'H', r: 0, c: 0, answer: 'APPLE', clue: '🍎 Maçã em inglês', speak: 'Apple!' },
+          { num: 2, dir: 'V', r: 0, c: 2, answer: 'PINK', clue: '🩷 Cor rosa em inglês', speak: 'Pink!' },
+          { num: 3, dir: 'H', r: 3, c: 2, answer: 'KITE', clue: '🪁 Pipa em inglês', speak: 'Kite!' }
+        ]
+      },
+      {
+        id: 'cw-2',
+        title: 'Animais & Céu (Inglês)',
+        rows: 4,
+        cols: 4,
+        words: [
+          { num: 1, dir: 'H', r: 0, c: 0, answer: 'FISH', clue: '🐟 Peixe em inglês', speak: 'Fish!' },
+          { num: 2, dir: 'V', r: 0, c: 2, answer: 'STAR', clue: '⭐ Estrela em inglês', speak: 'Star!' },
+          { num: 3, dir: 'H', r: 2, c: 1, answer: 'CAT', clue: '🐱 Gato em inglês', speak: 'Cat!' }
+        ]
+      },
+      {
+        id: 'cw-3',
+        title: 'Escola, Brinquedo & Animal (Inglês)',
+        rows: 4,
+        cols: 4,
+        words: [
+          { num: 1, dir: 'H', r: 0, c: 0, answer: 'BOOK', clue: '📚 Livro em inglês', speak: 'Book!' },
+          { num: 2, dir: 'V', r: 0, c: 0, answer: 'BALL', clue: '⚽ Bola em inglês', speak: 'Ball!' },
+          { num: 3, dir: 'H', r: 3, c: 0, answer: 'LION', clue: '🦁 Leão em inglês', speak: 'Lion!' }
+        ]
+      }
+    ];
+
+    const LIZ_VISUAL_SEQUENCES = [
+      {
+        title: 'Como cresce uma florzinha?',
+        steps: [
+          { id: 'vs1', order: 1, text: '🌱 Plantar a sementinha', speak: 'Primeiro, plantar a sementinha' },
+          { id: 'vs2', order: 2, text: '🌧️ Regar com aguinha', speak: 'Depois, regar com aguinha' },
+          { id: 'vs3', order: 3, text: '🌸 A florzinha nasce!', speak: 'Por último, a florzinha nasce!' }
+        ]
+      },
+      {
+        title: 'Como nasce o pintinho?',
+        steps: [
+          { id: 'vs4', order: 1, text: '🥚 Ovinho no ninho', speak: 'Ovinho no ninho' },
+          { id: 'vs5', order: 2, text: '🐣 Pintinho saindo do ovo', speak: 'Pintinho saindo do ovo' },
+          { id: 'vs6', order: 3, text: '🐔 Galinha crescida', speak: 'Galinha crescida' }
+        ]
+      },
+      {
+        title: 'Hora do Lanchinho Saudável!',
+        steps: [
+          { id: 'vs7', order: 1, text: '🧼 Lavar bem as mãozinhas', speak: 'Lavar bem as mãozinhas' },
+          { id: 'vs8', order: 2, text: '🍎 Comer a frutinha', speak: 'Comer a frutinha' },
+          { id: 'vs9', order: 3, text: '🪥 Escovar os dentinhos', speak: 'Escovar os dentinhos' }
+        ]
+      }
+    ];
 
     function escapeHTML(str) {
       if (typeof str !== 'string') return '';
@@ -1225,7 +1676,6 @@
         if (!parsed || !parsed.profiles || !parsed.profiles.ester || !parsed.profiles.liz) {
           throw new Error('Schema inválido');
         }
-        // Garante migração suave para nova chave
         if (!localStorage.getItem(STORAGE_KEY)) {
           saveState(parsed);
         }
@@ -1249,6 +1699,7 @@
 
     let state = loadState();
     let activeSession = null;
+    let gameState = null;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1263,6 +1714,13 @@
       document.getElementById('star-counter').textContent = `⭐ ${prof.stars} estrelas`;
     }
 
+    function addStars(amount) {
+      const prof = state.profiles[state.activeProfile];
+      prof.stars += amount;
+      saveState(state);
+      updateStarCounter();
+    }
+
     function restoreSpeechButton(btnEl) {
       if (!btnEl) return;
       btnEl.classList.remove('speaking');
@@ -1272,7 +1730,7 @@
       if (activeSpeechBtn === btnEl) activeSpeechBtn = null;
     }
 
-    // Ranqueamento de vozes naturais/neurais (prioriza vozes mais naturais em en-US e pt-BR)
+    // Ranqueamento de vozes naturais/neurais
     function pickBestVoice(lang) {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -1303,8 +1761,8 @@
       return scored[0].voice;
     }
 
-    // Áudio Resiliente (Web Speech API) via Event Delegation (sem risco de SyntaxError por apóstrofos)
-    function speakText(text, lang = 'en-US', btnEl = null) {
+    // Áudio Resiliente (Web Speech API) via Event Delegation
+    function speakText(text, lang = 'en-US', btnEl = null, customRate = null) {
       if (!text || !('speechSynthesis' in window)) {
         showToast('Áudio não suportado neste navegador.');
         return;
@@ -1317,7 +1775,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
-      utter.rate = state.activeProfile === 'liz' ? 0.80 : 0.90;
+      utter.rate = customRate || (state.activeProfile === 'liz' ? 0.80 : 0.90);
 
       const bestVoice = pickBestVoice(lang);
       if (bestVoice) utter.voice = bestVoice;
@@ -1337,7 +1795,6 @@
           clearTimeout(activeSpeechFallbackTimer);
           restoreSpeechButton(btnEl);
         };
-        // Fallback para navegadores sem evento onend confiável
         activeSpeechFallbackTimer = setTimeout(() => {
           if (!window.speechSynthesis.speaking) {
             restoreSpeechButton(btnEl);
@@ -1348,12 +1805,13 @@
       setTimeout(() => window.speechSynthesis.speak(utter), 40);
     }
 
-    // Event delegation global para qualquer botão com data-speak
+    // Event delegation global para botões com data-speak
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-speak]');
       if (!btn) return;
       e.stopPropagation();
-      speakText(btn.dataset.speak, btn.dataset.lang || 'en-US', btn);
+      const rate = btn.dataset.rate ? parseFloat(btn.dataset.rate) : null;
+      speakText(btn.dataset.speak, btn.dataset.lang || 'en-US', btn, rate);
     });
 
     if ('speechSynthesis' in window) {
@@ -1371,6 +1829,7 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       restoreSpeechButton(activeSpeechBtn);
       activeSession = null;
+      gameState = null;
       state.activeProfile = profileId;
       saveState(state);
 
@@ -1393,6 +1852,7 @@
     function showHomeView() {
       document.body.classList.remove('in-session');
       document.getElementById('session-view').classList.add('hidden');
+      document.getElementById('games-view').classList.add('hidden');
       document.getElementById('home-view').classList.remove('hidden');
       renderHome();
     }
@@ -1436,13 +1896,14 @@
       document.getElementById('welcome-title').textContent = isLiz
         ? '🌈 Toque em uma brincadeira!'
         : '🚀 Vamos Brincar e Aprender?';
+      document.getElementById('games-entry-desc').textContent = isLiz
+        ? 'Jogos coloridos com som para brincar o quanto quiser!'
+        : 'Brinque e aprenda sem limite de tempo — jogue quantas rodadas quiser!';
 
-      // Simplificar controles textuais na Home da Liz
       document.getElementById('mode-tabs-container').classList.toggle('hidden', isLiz);
       document.getElementById('custom-topic-section').classList.toggle('hidden', isLiz);
       if (!isLiz) renderQuickIdeas();
 
-      // Fila de Revisão Espaçada Temporal
       const due = getDueTopics(prof);
       const flashBox = document.getElementById('flash-review-box');
       const flashBtn = document.getElementById('btn-start-flash');
@@ -1454,11 +1915,10 @@
       } else {
         flashBox.style.opacity = '0.85';
         document.getElementById('flash-subtitle').textContent =
-          'Tudo revisado por hoje! Escolha uma missão abaixo.';
+          'Tudo revisado por hoje! Escolha uma missão ou brinque na Oficina de Jogos.';
         flashBtn.classList.add('hidden');
       }
 
-      // Renderizar Cartões de Missão
       const missionsEl = document.getElementById('missions-container');
       missionsEl.innerHTML = '';
       const filteredTopics = prof.topics.filter(t => isLiz || currentFilter === 'all' || t.mode === currentFilter);
@@ -1478,7 +1938,6 @@
         missionsEl.appendChild(card);
       });
 
-      // Meta Semanal
       const pct = Math.min(100, Math.round((prof.weeklyDone / prof.weeklyGoal) * 100));
       document.getElementById('weekly-progress-text').textContent =
         `${prof.weeklyDone} de ${prof.weeklyGoal} sessões concluídas`;
@@ -1492,7 +1951,6 @@
         rewardBanner.textContent = `🎁 Vale-Recompensa: ${prof.rewardText}`;
       }
 
-      // Mapa de Conquistas
       const masteryEl = document.getElementById('mastery-container');
       masteryEl.innerHTML = '';
       prof.topics.forEach(t => {
@@ -1505,7 +1963,6 @@
       });
     }
 
-    // Gerador Dinâmico Contextualizado
     function buildContextualLesson(rawTitle, mode, isLiz) {
       const cleanTitle = rawTitle.trim();
       const effectiveMode = mode === 'all' ? 'steam' : mode;
@@ -1535,7 +1992,7 @@
           enigma: {
             title: `Cena Real: ${cleanTitle}`,
             hypothesisPrompt: `Como você explicaria "${cleanTitle}" para um amigo que só fala inglês usando gestos e os blocos acima?`,
-            challenge: `Faça a dedução auditiva abaixo e depois crie uma mini-cena de 1 minuto sobre "${cleanTitle}" usando "What is this?" e "Look at this!".`,
+            challenge: `Faça a dedução auditiva abaixo e depois crie uma mini-cena sobre "${cleanTitle}" usando "What is this?" e "Look at this!".`,
             dadTip: 'Incentive a pronúncia do bloco inteiro sem traduzir palavra por palavra.'
           },
           interactive: {
@@ -1654,7 +2111,6 @@
         return { type: 'budget', selectedIds: [] };
       }
       if (cfg.type === 'sequence') {
-        // Garante ordem inicial embaralhada diferente de 1-2-3 quando possível
         let shuffled = shuffleArray(cfg.steps);
         if (shuffled.length > 1 && shuffled.every((st, i) => st.order === i + 1)) {
           [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
@@ -1667,7 +2123,6 @@
       return { type: 'none' };
     }
 
-    // Inicia Fila de Revisão Espaçada (encadeia todos os temas vencidos)
     function startFlashQueue() {
       const prof = state.profiles[state.activeProfile];
       const due = getDueTopics(prof);
@@ -1689,12 +2144,12 @@
 
       document.body.classList.add('in-session');
       document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('games-view').classList.add('hidden');
       document.getElementById('session-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       renderSessionStep();
     }
 
-    // Inicia Aula Completa em 4 Etapas (com intercalação no aquecimento)
     function startLesson(topicId) {
       const prof = state.profiles[state.activeProfile];
       const topic = prof.topics.find(t => t.id === topicId);
@@ -1729,6 +2184,7 @@
 
       document.body.classList.add('in-session');
       document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('games-view').classList.add('hidden');
       document.getElementById('session-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       renderSessionStep();
@@ -1951,7 +2407,6 @@
         return;
       }
 
-      // Fluxo de Aula Completa
       const s = activeSession.step;
       dotsEl.innerHTML = [1, 2, 3, 4].map(n =>
         `<div class="step-dot ${n <= Math.min(s, 4) ? 'active' : ''}"></div>`
@@ -2073,7 +2528,10 @@
             <div class="reward-pill" style="margin-bottom:18px;">
               Meta da Semana: ${prof.weeklyDone} / ${prof.weeklyGoal} (${escapeHTML(prof.rewardText)})
             </div>
-            <button type="button" class="btn-primary" onclick="showHomeView()">Voltar para o Início</button>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="showHomeView()">Voltar para o Início</button>
+              <button type="button" class="btn-secondary" onclick="openGamesHub()">🎮 Continuar na Oficina de Jogos</button>
+            </div>
           </div>
         `;
       }
@@ -2171,7 +2629,734 @@
       renderSessionStep();
     }
 
-    // Modo Papai
+    /* ==================== OFICINA DE JOGOS (5 JOGOS) ==================== */
+
+    function openGamesHub() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      restoreSpeechButton(activeSpeechBtn);
+      activeSession = null;
+      gameState = { mode: 'hub' };
+
+      document.body.classList.add('in-session');
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('session-view').classList.add('hidden');
+      document.getElementById('games-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderGamesView();
+    }
+
+    function gamesBack() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      restoreSpeechButton(activeSpeechBtn);
+      if (!gameState || gameState.mode === 'hub') {
+        gameState = null;
+        showHomeView();
+      } else {
+        gameState = { mode: 'hub' };
+        renderGamesView();
+      }
+    }
+
+    function renderGamesView() {
+      const content = document.getElementById('games-content');
+      const navTitle = document.getElementById('games-nav-title');
+      const backBtn = document.getElementById('games-back-btn');
+      const isLiz = state.activeProfile === 'liz';
+
+      if (!gameState || gameState.mode === 'hub') {
+        navTitle.textContent = '🎮 Oficina de Jogos';
+        backBtn.textContent = '← Início';
+
+        const fifthGameCard = isLiz
+          ? `
+            <button type="button" class="game-tile" onclick="startVisualSeqGame(0)">
+              <span class="game-tile-emoji">🧩</span>
+              <span class="game-tile-title">Monta-Sequência Visual</span>
+              <span class="game-tile-desc">Toque nas figuras na ordem certa com áudio de apoio!</span>
+            </button>
+          `
+          : `
+            <button type="button" class="game-tile" onclick="startCrosswordGame(0)">
+              <span class="game-tile-emoji">🔤</span>
+              <span class="game-tile-title">Cruzadinha Infantil</span>
+              <span class="game-tile-desc">Mini-cruzadinha estilo inFlux com áudio e botão Dica de Letra!</span>
+            </button>
+          `;
+
+        content.innerHTML = `
+          <div class="section-title">🎮 Escolha um Jogo (${isLiz ? 'Liz • 4 anos' : 'Ester • 7 anos'})</div>
+          <p style="font-size:0.92em; color:var(--text-muted); margin-bottom:14px;">
+            Sem limite de tempo! Jogue quantas rodadas quiser e ganhe estrelas aprendendo.
+          </p>
+          <div class="games-hub-grid">
+            <button type="button" class="game-tile" onclick="startListenPointGame()">
+              <span class="game-tile-emoji">👂</span>
+              <span class="game-tile-title">Listen &amp; Point</span>
+              <span class="game-tile-desc">Ouça em inglês (normal ou bem devagar) e toque na figura certa!</span>
+            </button>
+            <button type="button" class="game-tile" onclick="startMemoryGame('english')">
+              <span class="game-tile-emoji">🃏</span>
+              <span class="game-tile-title">Memória com Áudio</span>
+              <span class="game-tile-desc">${isLiz ? 'Grade 3×2 (3 pares) com pronúncia automática ao virar!' : 'Grade 4×2 (Inglês lexical ou Contas & Sílabas) com áudio!'}</span>
+            </button>
+            <button type="button" class="game-tile" onclick="startFlipCardsGame()">
+              <span class="game-tile-emoji">🔄</span>
+              <span class="game-tile-title">Flashcards Viráveis</span>
+              <span class="game-tile-desc">Vire os cartões das suas aulas, ouça o chunk e marque "Já sei!"</span>
+            </button>
+            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)">
+              <span class="game-tile-emoji">🔗</span>
+              <span class="game-tile-title">Ligar os Pontos</span>
+              <span class="game-tile-desc">Conecte os pares entre as duas colunas!</span>
+            </button>
+            ${fifthGameCard}
+          </div>
+        `;
+        return;
+      }
+
+      backBtn.textContent = '← Jogos';
+      if (gameState.mode === 'listenPoint') renderListenPoint(content, navTitle, isLiz);
+      else if (gameState.mode === 'memory') renderMemoryGame(content, navTitle, isLiz);
+      else if (gameState.mode === 'flipCards') renderFlipCards(content, navTitle, isLiz);
+      else if (gameState.mode === 'matchPairs') renderMatchPairs(content, navTitle, isLiz);
+      else if (gameState.mode === 'crossword') renderCrossword(content, navTitle);
+      else if (gameState.mode === 'visualSeq') renderVisualSeq(content, navTitle);
+    }
+
+    /* --- JOGO 1: LISTEN & POINT --- */
+    function startListenPointGame(roundNum = 1) {
+      const isLiz = state.activeProfile === 'liz';
+      const bank = isLiz ? LISTEN_POINT_BANK.liz : LISTEN_POINT_BANK.ester;
+      const count = isLiz ? 3 : 4;
+      const options = shuffleArray(bank).slice(0, count);
+      const target = options[Math.floor(Math.random() * options.length)];
+
+      gameState = {
+        mode: 'listenPoint',
+        round: roundNum,
+        options,
+        target,
+        pickedId: null,
+        solved: false
+      };
+      renderGamesView();
+      speakText(target.en, 'en-US');
+    }
+
+    function pickListenPoint(id) {
+      if (gameState.solved) return;
+      gameState.pickedId = id;
+      if (id === gameState.target.id) {
+        gameState.solved = true;
+        addStars(5);
+        showToast('🎉 Acertou! +5 estrelas');
+      }
+      renderGamesView();
+    }
+
+    function renderListenPoint(content, navTitle, isLiz) {
+      navTitle.textContent = `👂 Listen & Point • Rodada ${gameState.round}`;
+      const cardsHTML = gameState.options.map(opt => {
+        let cls = 'lp-card';
+        if (gameState.pickedId === opt.id) {
+          cls += opt.id === gameState.target.id ? ' correct' : ' wrong';
+        }
+        return `
+          <button type="button" class="${cls}" onclick="pickListenPoint('${escapeHTML(opt.id)}')">
+            <span class="lp-emoji">${escapeHTML(opt.emoji)}</span>
+            ${(!isLiz || gameState.solved) ? `<span class="lp-label">${escapeHTML(gameState.solved ? opt.en : opt.pt)}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHTML = '';
+      if (gameState.solved) {
+        feedbackHTML = `
+          <div class="lab-feedback ok" style="margin-top:14px;">
+            🎉 Muito bem! <strong>${escapeHTML(gameState.target.en)}</strong> (${escapeHTML(gameState.target.pt)}) • +5 ⭐
+          </div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-primary" onclick="startListenPointGame(${gameState.round + 1})">🔄 Jogar Nova Rodada →</button>
+          </div>
+        `;
+      } else if (gameState.pickedId) {
+        feedbackHTML = `<div class="lab-feedback err" style="margin-top:14px;">🤔 Quase! Ouça novamente e toque na figura certa!</div>`;
+      }
+
+      content.innerHTML = `
+        <div class="section-title">👂 Listen &amp; Point</div>
+        <p style="font-size:0.92em; color:var(--text-muted); margin-bottom:10px;">
+          Ouça a frase em inglês e toque na imagem correspondente!
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="audio-btn" data-speak="${escapeHTML(gameState.target.en)}" data-lang="en-US">🔊 Ouvir em Inglês</button>
+          <button type="button" class="audio-btn" style="background:var(--secondary);" data-speak="${escapeHTML(gameState.target.en)}" data-lang="en-US" data-rate="0.62">🐢 Ouvir Bem Devagar</button>
+        </div>
+        <div class="lp-grid ${isLiz ? 'liz-grid' : ''}">${cardsHTML}</div>
+        ${feedbackHTML}
+      `;
+    }
+
+    /* --- JOGO 2: MEMÓRIA COM ÁUDIO --- */
+    function startMemoryGame(variant = 'english') {
+      const isLiz = state.activeProfile === 'liz';
+      let pool;
+      let pairCount;
+      if (isLiz) {
+        pool = MEMORY_BANK.liz;
+        pairCount = 3; // 3x2 = 6 cartas
+      } else {
+        pool = variant === 'school' ? MEMORY_BANK.ester_school : MEMORY_BANK.ester_english;
+        pairCount = 4; // 4x2 = 8 cartas
+      }
+
+      const chosen = shuffleArray(pool).slice(0, pairCount);
+      const deck = [];
+      chosen.forEach((p, idx) => {
+        deck.push({ uid: `c-${idx}-a`, pairId: p.pairId, ...p.a, flipped: false, matched: false });
+        deck.push({ uid: `c-${idx}-b`, pairId: p.pairId, ...p.b, flipped: false, matched: false });
+      });
+
+      gameState = {
+        mode: 'memory',
+        variant,
+        cards: shuffleArray(deck),
+        openUids: [],
+        locked: false,
+        moves: 0,
+        completed: false
+      };
+      renderGamesView();
+    }
+
+    function flipMemoryCard(uid) {
+      if (gameState.locked || gameState.completed) return;
+      const card = gameState.cards.find(c => c.uid === uid);
+      if (!card || card.flipped || card.matched) return;
+
+      card.flipped = true;
+      gameState.openUids.push(uid);
+      if (card.speak) {
+        speakText(card.speak, card.lang || 'en-US');
+      }
+
+      if (gameState.openUids.length === 2) {
+        gameState.moves++;
+        const [u1, u2] = gameState.openUids;
+        const c1 = gameState.cards.find(c => c.uid === u1);
+        const c2 = gameState.cards.find(c => c.uid === u2);
+        if (c1.pairId === c2.pairId) {
+          c1.matched = true;
+          c2.matched = true;
+          gameState.openUids = [];
+          if (gameState.cards.every(c => c.matched)) {
+            gameState.completed = true;
+            addStars(10);
+            showToast('🎉 Memória completa! +10 estrelas');
+          }
+        } else {
+          gameState.locked = true;
+          renderGamesView();
+          setTimeout(() => {
+            if (!gameState || gameState.mode !== 'memory') return;
+            c1.flipped = false;
+            c2.flipped = false;
+            gameState.openUids = [];
+            gameState.locked = false;
+            renderGamesView();
+          }, 950);
+          return;
+        }
+      }
+      renderGamesView();
+    }
+
+    function renderMemoryGame(content, navTitle, isLiz) {
+      navTitle.textContent = '🃏 Memória com Áudio';
+      const colsCls = isLiz ? 'cols-3' : 'cols-4';
+      const variantTabs = !isLiz ? `
+        <div class="mode-tabs" style="margin-bottom:10px;">
+          <button type="button" class="mode-tab ${gameState.variant === 'english' ? 'active' : ''}" onclick="startMemoryGame('english')">🗣️ Inglês Lexical</button>
+          <button type="button" class="mode-tab ${gameState.variant === 'school' ? 'active' : ''}" onclick="startMemoryGame('school')">🔢 Contas &amp; Sílabas</button>
+        </div>
+      ` : '';
+
+      const cardsHTML = gameState.cards.map(c => {
+        const show = c.flipped || c.matched;
+        const cls = c.matched ? 'mem-card matched' : (show ? 'mem-card revealed' : 'mem-card');
+        return `
+          <button type="button" class="${cls}" onclick="flipMemoryCard('${escapeHTML(c.uid)}')">
+            ${show
+              ? `<span class="mem-emoji">${escapeHTML(c.emoji)}</span><span>${escapeHTML(c.label)}</span>`
+              : `<span style="font-size:1.8em;">❓</span>`
+            }
+          </button>
+        `;
+      }).join('');
+
+      const matchedPairs = gameState.cards.filter(c => c.matched).length / 2;
+      const totalPairs = gameState.cards.length / 2;
+
+      content.innerHTML = `
+        <div class="section-title">🃏 Jogo da Memória com Áudio</div>
+        ${variantTabs}
+        <p style="font-size:0.88em; color:var(--text-muted); margin-bottom:8px;">
+          Pares encontrados: <strong>${matchedPairs}/${totalPairs}</strong> • Tentativas: <strong>${gameState.moves}</strong>
+        </p>
+        <div class="memory-grid ${colsCls}">${cardsHTML}</div>
+        ${gameState.completed ? `
+          <div class="lab-feedback ok" style="margin-top:14px;">
+            🎉 Parabéns! Você encontrou todos os pares! +10 ⭐
+          </div>
+        ` : ''}
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-primary" onclick="startMemoryGame('${escapeHTML(gameState.variant)}')">🔄 Jogar Nova Rodada</button>
+        </div>
+      `;
+    }
+
+    /* --- JOGO 3: FLASHCARDS VIRÁVEIS (FLIP CARDS) --- */
+    function buildFlipDeckFromProfile() {
+      const prof = state.profiles[state.activeProfile];
+      const deck = [];
+      (prof.topics || []).forEach(t => {
+        (t.chunks || []).forEach((ch, idx) => {
+          deck.push({
+            id: `${t.id}-ch-${idx}`,
+            emoji: t.emoji || '✨',
+            topic: t.title,
+            frontPt: ch.pt,
+            backEn: ch.en
+          });
+        });
+      });
+      if (deck.length < 3) {
+        deck.push(
+          { id: 'fb-1', emoji: '🍎', topic: 'Inglês', frontPt: 'Eu gosto de maçãs!', backEn: 'I like apples!' },
+          { id: 'fb-2', emoji: '🥦', topic: 'Inglês', frontPt: 'Eu não gosto de brócolis!', backEn: "I don't like broccoli!" },
+          { id: 'fb-3', emoji: '💰', topic: 'Inglês', frontPt: 'Quanto custa?', backEn: 'How much is it?' }
+        );
+      }
+      return shuffleArray(deck);
+    }
+
+    function startFlipCardsGame() {
+      const deck = buildFlipDeckFromProfile();
+      gameState = {
+        mode: 'flipCards',
+        queue: deck,
+        totalInitial: deck.length,
+        mastered: 0,
+        flipped: false,
+        completed: false
+      };
+      renderGamesView();
+    }
+
+    function toggleFlipCard() {
+      if (gameState.completed || !gameState.queue.length) return;
+      gameState.flipped = !gameState.flipped;
+      const cur = gameState.queue[0];
+      if (gameState.flipped && cur) {
+        speakText(cur.backEn, 'en-US');
+      }
+      renderGamesView();
+    }
+
+    function rateFlipCard(knewIt) {
+      if (!gameState.queue.length) return;
+      const cur = gameState.queue.shift();
+      if (knewIt) {
+        gameState.mastered++;
+        addStars(3);
+      } else {
+        gameState.queue.push(cur);
+      }
+      gameState.flipped = false;
+      if (gameState.queue.length === 0) {
+        gameState.completed = true;
+        addStars(5);
+        showToast('🎉 Baralho completo! +5 estrelas bônus');
+      }
+      renderGamesView();
+    }
+
+    function renderFlipCards(content, navTitle, isLiz) {
+      navTitle.textContent = '🔄 Flashcards Viráveis';
+      if (gameState.completed) {
+        content.innerHTML = `
+          <div class="celebration-card">
+            <div class="celebration-icon">🔄⭐🎉</div>
+            <h3 style="color:var(--primary-dark); margin-bottom:8px;">Baralho Completo!</h3>
+            <p style="margin-bottom:16px;">Você praticou todos os ${gameState.totalInitial} cartões do seu perfil!</p>
+            <button type="button" class="btn-primary" onclick="startFlipCardsGame()">🔄 Jogar Nova Rodada</button>
+          </div>
+        `;
+        return;
+      }
+
+      const cur = gameState.queue[0];
+      content.innerHTML = `
+        <div class="section-title">🔄 Flashcards Viráveis</div>
+        <p style="font-size:0.88em; color:var(--text-muted);">
+          Dominados nesta rodada: <strong>${gameState.mastered}/${gameState.totalInitial}</strong> • Restam: <strong>${gameState.queue.length}</strong>
+        </p>
+        <div class="flip-stage">
+          <div class="flip-card" onclick="toggleFlipCard()">
+            <div class="flip-inner ${gameState.flipped ? 'flipped' : ''}">
+              <div class="flip-face flip-front">
+                <span style="font-size:2.6em;">${escapeHTML(cur.emoji)}</span>
+                <span style="font-size:0.8em; font-weight:700; color:var(--text-muted);">${escapeHTML(cur.topic)}</span>
+                <strong style="font-size:1.15em; color:var(--text-main);">Como dizer em inglês:<br>"${escapeHTML(cur.frontPt)}"</strong>
+                ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(cur.frontPt)}" data-lang="pt-BR">🔊 Ouvir em Português</button>` : ''}
+                <span style="font-size:0.82em; color:var(--primary-dark); font-weight:700;">👆 Toque para virar o cartão</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span style="font-size:2.2em;">${escapeHTML(cur.emoji)}</span>
+                <strong style="font-size:1.25em; color:#065F46;">${escapeHTML(cur.backEn)}</strong>
+                <span style="font-size:0.9em; color:var(--text-muted);">${escapeHTML(cur.frontPt)}</span>
+                <button type="button" class="audio-btn" data-speak="${escapeHTML(cur.backEn)}" data-lang="en-US">🔊 Ouvir Pronúncia</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        ${gameState.flipped ? `
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button type="button" class="btn-primary" onclick="rateFlipCard(true)">✅ Já sei! (+3 ⭐)</button>
+            <button type="button" class="btn-outline" onclick="rateFlipCard(false)">🔁 Treinar de novo</button>
+          </div>
+        ` : `
+          <div style="text-align:center;">
+            <button type="button" class="btn-secondary" onclick="toggleFlipCard()">🔄 Virar Cartão</button>
+          </div>
+        `}
+      `;
+    }
+
+    /* --- JOGO 4: LIGAR OS PONTOS / ASSOCIAR PARES --- */
+    function startMatchPairsGame(deckIndex = 0) {
+      const isLiz = state.activeProfile === 'liz';
+      const decks = isLiz ? MATCH_DECKS.liz : MATCH_DECKS.ester;
+      const idx = deckIndex % decks.length;
+      const deck = decks[idx];
+
+      gameState = {
+        mode: 'matchPairs',
+        deckIndex: idx,
+        title: deck.title,
+        leftItems: shuffleArray(deck.pairs.map(p => ({ id: p.id, label: p.left, speak: p.leftSpeak || '', lang: p.leftLang || 'en-US' }))),
+        rightItems: shuffleArray(deck.pairs.map(p => ({ id: p.id, label: p.right, speak: p.rightSpeak || '', lang: p.rightLang || 'pt-BR' }))),
+        selectedLeft: null,
+        matchedMap: {}, // id -> pairNumber (1..4)
+        wrongRight: null,
+        completed: false
+      };
+      renderGamesView();
+    }
+
+    function selectMatchLeft(id) {
+      if (gameState.matchedMap[id]) return;
+      gameState.selectedLeft = id;
+      gameState.wrongRight = null;
+      const item = gameState.leftItems.find(x => x.id === id);
+      if (item && item.speak) speakText(item.speak, item.lang);
+      renderGamesView();
+    }
+
+    function selectMatchRight(id) {
+      if (gameState.matchedMap[id] || !gameState.selectedLeft) return;
+      if (gameState.selectedLeft === id) {
+        const pairNum = Object.keys(gameState.matchedMap).length + 1;
+        gameState.matchedMap[id] = pairNum;
+        gameState.selectedLeft = null;
+        gameState.wrongRight = null;
+        if (Object.keys(gameState.matchedMap).length === gameState.leftItems.length) {
+          gameState.completed = true;
+          addStars(10);
+          showToast('🎉 Todos os pares conectados! +10 estrelas');
+        }
+      } else {
+        gameState.wrongRight = id;
+        showToast('🤔 Tente outro par!');
+      }
+      renderGamesView();
+    }
+
+    function renderMatchPairs(content, navTitle, isLiz) {
+      navTitle.textContent = '🔗 Ligar os Pontos';
+      const leftHTML = gameState.leftItems.map(it => {
+        const pNum = gameState.matchedMap[it.id];
+        const cls = pNum ? `match-item match-pair-${pNum}` : (gameState.selectedLeft === it.id ? 'match-item selected' : 'match-item');
+        return `
+          <button type="button" class="${cls}" onclick="selectMatchLeft('${escapeHTML(it.id)}')">
+            <span>${escapeHTML(it.label)}</span>
+            ${pNum ? `<span class="pair-tag">#${pNum}</span>` : (it.speak ? `<span class="audio-btn audio-btn-mini" data-speak="${escapeHTML(it.speak)}" data-lang="${escapeHTML(it.lang)}">🔊</span>` : '')}
+          </button>
+        `;
+      }).join('');
+
+      const rightHTML = gameState.rightItems.map(it => {
+        const pNum = gameState.matchedMap[it.id];
+        let cls = 'match-item';
+        if (pNum) cls += ` match-pair-${pNum}`;
+        else if (gameState.wrongRight === it.id) cls += ' wrong-flash';
+        return `
+          <button type="button" class="${cls}" onclick="selectMatchRight('${escapeHTML(it.id)}')">
+            <span>${escapeHTML(it.label)}</span>
+            ${pNum ? `<span class="pair-tag">#${pNum}</span>` : (isLiz && it.speak ? `<span class="audio-btn audio-btn-mini" data-speak="${escapeHTML(it.speak)}" data-lang="${escapeHTML(it.lang)}">🔊</span>` : '')}
+          </button>
+        `;
+      }).join('');
+
+      content.innerHTML = `
+        <div class="section-title">🔗 Ligar os Pontos • ${escapeHTML(gameState.title)}</div>
+        <p style="font-size:0.88em; color:var(--text-muted);">
+          Toque em um cartão da <strong>esquerda</strong> e depois no par correspondente da <strong>direita</strong>!
+        </p>
+        <div class="match-columns">
+          <div class="match-col">${leftHTML}</div>
+          <div class="match-col">${rightHTML}</div>
+        </div>
+        ${gameState.completed ? `
+          <div class="lab-feedback ok" style="margin-top:14px;">
+            🎉 Perfeito! Todos os pares foram ligados corretamente! +10 ⭐
+          </div>
+        ` : ''}
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-primary" onclick="startMatchPairsGame(${gameState.deckIndex + 1})">🔄 Jogar Nova Rodada</button>
+        </div>
+      `;
+    }
+
+    /* --- JOGO 5A: CRUZADINHA INFANTIL (ESTER, 7 ANOS) --- */
+    function startCrosswordGame(puzzleIndex = 0) {
+      const idx = puzzleIndex % CROSSWORD_PUZZLES.length;
+      const puz = CROSSWORD_PUZZLES[idx];
+      const solution = {};
+      const numbers = {};
+      const orderKeys = [];
+
+      puz.words.forEach(w => {
+        const startKey = `${w.r}-${w.c}`;
+        if (!numbers[startKey]) numbers[startKey] = w.num;
+        for (let i = 0; i < w.answer.length; i++) {
+          const rr = w.dir === 'H' ? w.r : w.r + i;
+          const cc = w.dir === 'H' ? w.c + i : w.c;
+          const key = `${rr}-${cc}`;
+          solution[key] = w.answer[i];
+          if (!orderKeys.includes(key)) orderKeys.push(key);
+        }
+      });
+
+      gameState = {
+        mode: 'crossword',
+        puzzleIndex: idx,
+        puzzle: puz,
+        solution,
+        numbers,
+        orderKeys,
+        values: {},
+        hintedKeys: {},
+        checked: false,
+        solved: false
+      };
+      renderGamesView();
+    }
+
+    function onCrosswordInput(key, inputEl) {
+      const val = (inputEl.value || '').replace(/[^a-zA-Z]/g, '').slice(-1).toUpperCase();
+      inputEl.value = val;
+      gameState.values[key] = val;
+      gameState.checked = false;
+
+      if (val) {
+        // Avança automaticamente para a próxima célula vazia
+        const curIdx = gameState.orderKeys.indexOf(key);
+        const nextKey = gameState.orderKeys.find((k, i) => i > curIdx && !gameState.values[k]);
+        if (nextKey) {
+          const nextEl = document.getElementById(`cw-${nextKey}`);
+          if (nextEl) nextEl.focus();
+        }
+      }
+      // Verifica se completou tudo corretamente
+      const allCorrect = gameState.orderKeys.every(k => (gameState.values[k] || '') === gameState.solution[k]);
+      if (allCorrect && !gameState.solved) {
+        gameState.solved = true;
+        gameState.checked = true;
+        addStars(10);
+        showToast('🎉 Cruzadinha completa! +10 estrelas');
+        renderGamesView();
+      }
+    }
+
+    function giveCrosswordHint() {
+      if (gameState.solved) return;
+      const targetKey = gameState.orderKeys.find(k => (gameState.values[k] || '') !== gameState.solution[k]);
+      if (!targetKey) return;
+      gameState.values[targetKey] = gameState.solution[targetKey];
+      gameState.hintedKeys[targetKey] = true;
+      showToast(`💡 Dica preenchida: letra "${gameState.solution[targetKey]}"!`);
+
+      const allCorrect = gameState.orderKeys.every(k => (gameState.values[k] || '') === gameState.solution[k]);
+      if (allCorrect) {
+        gameState.solved = true;
+        gameState.checked = true;
+        addStars(10);
+        showToast('🎉 Cruzadinha completa! +10 estrelas');
+      }
+      renderGamesView();
+    }
+
+    function checkCrossword() {
+      gameState.checked = true;
+      const allCorrect = gameState.orderKeys.every(k => (gameState.values[k] || '') === gameState.solution[k]);
+      if (allCorrect && !gameState.solved) {
+        gameState.solved = true;
+        addStars(10);
+        showToast('🎉 Cruzadinha completa! +10 estrelas');
+      } else if (!allCorrect) {
+        showToast('🔍 Veja as letrinhas em vermelho ou use 💡 Dica de Letra!');
+      }
+      renderGamesView();
+    }
+
+    function renderCrossword(content, navTitle) {
+      navTitle.textContent = '🔤 Cruzadinha Infantil';
+      const puz = gameState.puzzle;
+      let cellsHTML = '';
+      for (let r = 0; r < puz.rows; r++) {
+        for (let c = 0; c < puz.cols; c++) {
+          const key = `${r}-${c}`;
+          if (gameState.solution[key]) {
+            const val = gameState.values[key] || '';
+            let inputCls = 'cw-input';
+            if (gameState.solved || (gameState.checked && val === gameState.solution[key])) inputCls += ' ok';
+            else if (gameState.checked && val !== gameState.solution[key]) inputCls += ' err';
+            else if (gameState.hintedKeys[key]) inputCls += ' hinted';
+
+            cellsHTML += `
+              <div class="cw-cell">
+                ${gameState.numbers[key] ? `<span class="cw-num">${gameState.numbers[key]}</span>` : ''}
+                <input id="cw-${key}" class="${inputCls}" maxlength="1" inputmode="text" autocomplete="off"
+                  value="${escapeHTML(val)}" oninput="onCrosswordInput('${key}', this)" aria-label="Letra linha ${r + 1} coluna ${c + 1}" />
+              </div>
+            `;
+          } else {
+            cellsHTML += `<div class="cw-cell empty"></div>`;
+          }
+        }
+      }
+
+      const cluesHTML = puz.words.map(w => `
+        <div class="cw-clue-row">
+          <span>${w.num}. (${w.dir === 'H' ? '➡️ Horizontal' : '⬇️ Vertical'}) ${escapeHTML(w.clue)}</span>
+          <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(w.speak)}" data-lang="en-US">🔊 Ouvir</button>
+        </div>
+      `).join('');
+
+      content.innerHTML = `
+        <div class="section-title">🔤 Cruzadinha • ${escapeHTML(puz.title)}</div>
+        <p style="font-size:0.88em; color:var(--text-muted);">
+          Preencha letra por letra ouvindo as dicas em inglês. Se precisar, toque em <strong>💡 Dica de Letra</strong>!
+        </p>
+        <div class="cw-grid-wrap">
+          <div class="cw-grid" style="grid-template-columns: repeat(${puz.cols}, auto);">${cellsHTML}</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+          <button type="button" class="btn-outline" onclick="giveCrosswordHint()">💡 Dica de Letra</button>
+          <button type="button" class="btn-secondary" onclick="checkCrossword()">✅ Conferir</button>
+          <button type="button" class="btn-primary" onclick="startCrosswordGame(${gameState.puzzleIndex + 1})">🔄 Jogar Nova Rodada</button>
+        </div>
+        ${gameState.solved ? `
+          <div class="lab-feedback ok" style="margin-top:12px;">
+            🎉 Incrível! Você completou toda a cruzadinha! +10 ⭐
+          </div>
+        ` : ''}
+        <div class="cw-clues">${cluesHTML}</div>
+      `;
+    }
+
+    /* --- JOGO 5B: MONTA-SEQUÊNCIA VISUAL (LIZ, 4 ANOS) --- */
+    function startVisualSeqGame(seqIndex = 0) {
+      const idx = seqIndex % LIZ_VISUAL_SEQUENCES.length;
+      const item = LIZ_VISUAL_SEQUENCES[idx];
+      let shuffled = shuffleArray(item.steps);
+      if (shuffled.every((st, i) => st.order === i + 1)) {
+        [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+      }
+      gameState = {
+        mode: 'visualSeq',
+        seqIndex: idx,
+        title: item.title,
+        shuffledSteps: shuffled,
+        pickedIds: [],
+        status: 'idle'
+      };
+      renderGamesView();
+    }
+
+    function pickVisualSeq(stepId) {
+      if (gameState.status === 'ok') return;
+      const idx = gameState.pickedIds.indexOf(stepId);
+      if (idx >= 0) {
+        gameState.pickedIds.splice(idx, 1);
+        gameState.status = 'idle';
+      } else {
+        gameState.pickedIds.push(stepId);
+        if (gameState.pickedIds.length === gameState.shuffledSteps.length) {
+          const ordered = gameState.pickedIds.map(id => gameState.shuffledSteps.find(x => x.id === id).order);
+          const ok = ordered.every((ord, i) => ord === i + 1);
+          gameState.status = ok ? 'ok' : 'wrong';
+          if (ok) {
+            addStars(10);
+            showToast('🎉 História montada certinho! +10 estrelas');
+          }
+        }
+      }
+      renderGamesView();
+    }
+
+    function renderVisualSeq(content, navTitle) {
+      navTitle.textContent = '🧩 Monta-Sequência Visual';
+      const stepsHTML = gameState.shuffledSteps.map(step => {
+        const pos = gameState.pickedIds.indexOf(step.id);
+        let cls = 'lab-item-btn';
+        if (pos >= 0) {
+          cls += gameState.status === 'ok' ? ' correct' : (gameState.status === 'wrong' ? ' wrong' : ' selected');
+        }
+        return `
+          <div style="display:flex; gap:8px; align-items:stretch; margin-bottom:10px;">
+            <button type="button" class="${cls}" style="flex:1; min-height:60px;" onclick="pickVisualSeq('${escapeHTML(step.id)}')">
+              <span>${escapeHTML(step.text)}</span>
+              ${pos >= 0 ? `<span class="seq-order-badge">${pos + 1}º</span>` : '<span style="color:#94A3B8;">Tocar</span>'}
+            </button>
+            <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(step.speak)}" data-lang="pt-BR">🔊</button>
+          </div>
+        `;
+      }).join('');
+
+      let fb = '';
+      if (gameState.status === 'ok') {
+        fb = `<div class="lab-feedback ok">🎉 Muito bem, Liz! A ordem ficou perfeita! +10 ⭐</div>`;
+      } else if (gameState.status === 'wrong') {
+        fb = `<div class="lab-feedback err">🤔 Quase lá! O que acontece primeiro? <button type="button" class="btn-outline" style="margin-left:8px; padding:4px 10px;" onclick="gameState.pickedIds=[]; gameState.status='idle'; renderGamesView();">🔄 Tentar de novo</button></div>`;
+      }
+
+      content.innerHTML = `
+        <div class="section-title">🧩 ${escapeHTML(gameState.title)}</div>
+        <div style="margin-bottom:12px;">
+          <button type="button" class="audio-btn" data-speak="${escapeHTML(gameState.title + ' Toque nas figuras do primeiro até o último!')}" data-lang="pt-BR">🔊 Ouvir Desafio</button>
+        </div>
+        ${stepsHTML}
+        ${fb}
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-primary" onclick="startVisualSeqGame(${gameState.seqIndex + 1})">🔄 Jogar Nova Rodada</button>
+        </div>
+      `;
+    }
+
+    /* ==================== MODO PAPAI ==================== */
     function openDadGate() {
       const a = Math.floor(Math.random() * 8) + 4;
       const b = Math.floor(Math.random() * 8) + 3;
@@ -2233,8 +3418,8 @@
     }
 
     function openGoogleCalendar() {
-      const title = encodeURIComponent('Micro-sessão Think & Play (Ester e Liz)');
-      const details = encodeURIComponent('Sessão rápida de 15 minutos de revisão ativa, inglês lexical e STEAM.');
+      const title = encodeURIComponent('Sessão Think & Play (Ester e Liz)');
+      const details = encodeURIComponent('Hora de brincar e aprender juntos no Think & Play (revisão ativa, inglês lexical, STEAM e Oficina de Jogos — sem limite de tempo!).');
       window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}`, '_blank', 'noopener');
     }
 
@@ -2250,23 +3435,22 @@
       return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
     }
 
-    // RFC 5545 compliant .ics (com UID, DTSTAMP e DTSTART no próximo dia às 18h30)
     function downloadICS() {
       const now = new Date();
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 18, 30, 0);
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Think & Play//STEAM & Idiomas v6.1//PT',
+        'PRODID:-//Think & Play//v6.1//PT',
         'CALSCALE:GREGORIAN',
         'BEGIN:VEVENT',
         `UID:think-and-play-${now.getTime()}@gleal895.github.io`,
         `DTSTAMP:${formatICSUTC(now)}`,
         `DTSTART:${formatICSLocal(start)}`,
-        'DURATION:PT15M',
+        'DURATION:PT20M',
         'RRULE:FREQ=WEEKLY;BYDAY=TU,FR,SA',
-        'SUMMARY:Micro-sessão Think & Play (Ester e Liz)',
-        'DESCRIPTION:15 minutos de estudo lúdico com Ester e Liz (STEAM + Inglês Lexical).',
+        'SUMMARY:Sessão Think & Play (Ester e Liz)',
+        'DESCRIPTION:Hora de brincar e aprender no Think & Play (revisão ativa, inglês lexical, STEAM e Oficina de Jogos — sem limite de tempo!).',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
