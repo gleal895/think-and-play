@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copiloto STEAM & Idiomas</title>
+  <style>
+    :root {
+      --primary: #DB2777;
+      --primary-dark: #9D174D;
+      --secondary: #2563EB;
+      --bg-soft: #FDF2F8;
+      --card-border: #FBCFE8;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --scale: 1;
+    }
+
+    body.theme-liz {
+      --primary: #7C3AED;
+      --primary-dark: #5B21B6;
+      --secondary: #DB2777;
+      --bg-soft: #F5F3FF;
+      --card-border: #DDD6FE;
+      --scale: 1.12;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: calc(16px * var(--scale));
+      line-height: 1.5;
+      padding-bottom: 48px;
+      transition: background 0.25s ease;
+    }
+
+    /* Cabeçalho Fixo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--card-border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .profile-switcher { display: flex; gap: 8px; }
+
+    .profile-btn {
+      border: 2px solid transparent;
+      background: #F1F5F9;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .profile-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-stats { display: flex; align-items: center; gap: 10px; }
+
+    .star-badge {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95em;
+    }
+
+    .dad-gate-btn {
+      background: #E2E8F0;
+      color: #1E293B;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85em;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--secondary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.2em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Alertas de armazenamento */
+    .storage-banner {
+      background: #FEF2F2;
+      border: 2px solid #EF4444;
+      color: #991B1B;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88em;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Abas de Modo */
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .mode-tab {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: #F8FAFC;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .mode-tab.active {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+
+    /* Cards de Missão */
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mission-card {
+      background: var(--bg-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mission-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .mission-emoji { font-size: 2em; }
+    .mission-title { font-weight: 800; font-size: 1.02em; color: var(--text-main); }
+    .mission-tag {
+      display: inline-block;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      width: fit-content;
+    }
+
+    /* Input Tema Livre */
+    .custom-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .custom-box input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      font-size: 1em;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 2px solid #CBD5E1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9em;
+      cursor: pointer;
+    }
+
+    /* Desafio Relâmpago */
+    .flash-banner {
+      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .flash-banner h3 { font-size: 1.15em; margin-bottom: 4px; }
+    .flash-banner p { font-size: 0.9em; opacity: 0.95; }
+    .flash-btn {
+      background: #FBBF24;
+      color: #1E293B;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    /* Meta Semanal */
+    .progress-track {
+      background: #E2E8F0;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    .reward-pill {
+      background: #FEF3C7;
+      border: 2px dashed #F59E0B;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #78350F;
+      margin-top: 8px;
+    }
+
+    /* Mapa de Conquistas */
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .badges-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topic-badge {
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9em;
+      border: 2px solid transparent;
+    }
+    .status-green { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .status-yellow { background: #FEF9C3; color: #854D0E; border-color: #FDE047; }
+    .status-red { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+
+    /* Tela de Sessão */
+    .session-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-top: 6px;
+    }
+    .step-dots { display: flex; gap: 6px; }
+    .step-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: 999px;
+      background: #CBD5E1;
+    }
+    .step-dot.active { background: var(--primary); }
+
+    .prompt-box {
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .answer-box {
+      background: #ECFDF5;
+      border: 2px solid #6EE7B7;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .why-box {
+      background: #EFF6FF;
+      border-left: 4px solid var(--secondary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.95em;
+      color: #1E3A8A;
+    }
+    .dad-tip-box {
+      background: #F8FAFC;
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.92em;
+    }
+
+    .audio-btn {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-btn.speaking { background: #059669; }
+
+    .chunk-card {
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 1.02em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--bg-soft); }
+    .option-btn.correct { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .option-btn.wrong { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+
+    /* Celebração */
+    .celebration-card {
+      text-align: center;
+      padding: 28px 18px;
+      background: linear-gradient(180deg, #FFFFFF, var(--bg-soft));
+    }
+    .celebration-icon { font-size: 4em; margin-bottom: 10px; }
+
+    /* Modal Modo Papai */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .file-upload-wrap {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+    }
+    .file-upload-wrap input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92em;
+      z-index: 200;
+      display: none;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="profile-switcher">
+      <button id="btn-ester" class="profile-btn active" onclick="switchProfile('ester')">👧 Ester (7 anos)</button>
+      <button id="btn-liz" class="profile-btn" onclick="switchProfile('liz')">🧒 Liz (4 anos)</button>
+    </div>
+    <div class="header-stats">
+      <span id="star-counter" class="star-badge">⭐ 0 estrelas</span>
+      <button class="dad-gate-btn" onclick="openDadGate()">🔒 Modo Papai</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="storage-warning" class="storage-banner">
+      ⚠️ O navegador bloqueou o salvamento automático neste iframe. Use o <strong>Modo Papai → Exportar Backup</strong> ao final ou abra o app em uma URL fixa (GitHub Pages/Vercel).
+    </div>
+
+    <!-- HOME VIEW -->
+    <section id="home-view">
+      <!-- Desafio Relâmpago (Revisão Espaçada Temporal) -->
+      <div id="flash-review-box" class="flash-banner">
+        <div>
+          <h3 id="flash-title">⚡ Desafio Relâmpago da Memória</h3>
+          <p id="flash-subtitle">Nenhum tema vencido hoje!</p>
+        </div>
+        <button id="btn-start-flash" class="flash-btn" onclick="startFlashQueue()">Revisar Agora</button>
+      </div>
+
+      <!-- Bloco 1: Missões -->
+      <div class="card">
+        <div class="section-title" id="welcome-title">🚀 Vamos Brincar e Aprender?</div>
+        <div id="mode-tabs-container" class="mode-tabs">
+          <button class="mode-tab active" data-mode="all" onclick="setModeFilter('all')">✨ Todos</button>
+          <button class="mode-tab" data-mode="english" onclick="setModeFilter('english')">🗣️ Inglês</button>
+          <button class="mode-tab" data-mode="school" onclick="setModeFilter('school')">📚 Escola</button>
+          <button class="mode-tab" data-mode="steam" onclick="setModeFilter('steam')">🔬 Vida & STEAM</button>
+        </div>
+
+        <div id="missions-container" class="missions-grid"></div>
+
+        <div id="custom-topic-section">
+          <div class="custom-box">
+            <input type="text" id="custom-topic-input" placeholder="Digite um tema livre (ex: Vulcões, Dinheiro, Família)..." />
+            <button class="btn-primary" onclick="startCustomTopic()">Criar Aula</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloco 2: Meta Semanal & Mapa de Conquistas -->
+      <div class="card">
+        <div class="section-title">🏆 Meta da Semana</div>
+        <div style="display:flex; justify-content:space-between; font-weight:700;">
+          <span id="weekly-progress-text">0 de 3 sessões concluídas</span>
+          <span id="weekly-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="weekly-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="reward-banner" class="reward-pill">🎁 Vale-Recompensa: Escolher o filme da noite</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">🗺️ Mapa de Conquistas</div>
+        <div class="legend">
+          <span>🟢 Dominado (revisão longa)</span>
+          <span>🟡 Praticando (revisão média)</span>
+          <span>🔴 Reforçar (volta logo)</span>
+        </div>
+        <div id="mastery-container" class="badges-wrap"></div>
+      </div>
+    </section>
+
+    <!-- SESSION VIEW -->
+    <section id="session-view" class="hidden">
+      <div class="session-nav">
+        <button class="btn-outline" onclick="confirmExitSession()">← Voltar</button>
+        <div id="step-dots" class="step-dots"></div>
+        <span id="step-label" style="font-weight:800; font-size:0.9em; color:var(--primary-dark);">Etapa 1/4</span>
+      </div>
+      <div id="session-content" class="card"></div>
+    </section>
+  </main>
+
+  <!-- MODAL MODO PAPAI -->
+  <div id="dad-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 style="color:var(--primary-dark);">🛠️ Área do Papai</h2>
+        <button class="btn-outline" onclick="closeDadModal()">Fechar ✕</button>
+      </div>
+
+      <!-- Portão Matemático -->
+      <div id="dad-gate-step">
+        <p style="margin-bottom:10px; font-weight:600;">Confirme que você é um adulto resolvendo a conta:</p>
+        <p id="math-challenge-text" style="font-size:1.3em; font-weight:800; margin-bottom:10px;"></p>
+        <div style="display:flex; gap:8px;">
+          <input type="number" id="math-answer-input" style="padding:10px; border-radius:10px; border:2px solid #CBD5E1; width:120px; font-size:1.1em;" />
+          <button class="btn-primary" onclick="verifyDadGate()">Entrar</button>
+        </div>
+      </div>
+
+      <!-- Painel Desbloqueado -->
+      <div id="dad-panel-content" class="hidden">
+        <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0;">
+          <h4 style="margin-bottom:6px;">🎁 Vale-Recompensa da Semana (<span id="dad-profile-name"></span>)</h4>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="reward-input" style="flex:1; padding:10px; border-radius:10px; border:2px solid #CBD5E1;" />
+            <button class="btn-secondary" onclick="saveRewardText()">Salvar</button>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline" onclick="resetWeeklyGoal()">🔄 Iniciar Nova Semana</button>
+            <button class="btn-outline" onclick="openGoogleCalendar()">📅 Google Agenda</button>
+            <button class="btn-outline" onclick="downloadICS()">📥 Baixar Lembrete (.ics)</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0;">
+          <h4 style="margin-bottom:6px;">🤖 Importar Aula Personalizada via IA (JSON)</h4>
+          <p style="font-size:0.85em; color:var(--text-muted); margin-bottom:8px;">
+            Copie o prompt modelo, gere uma aula sobre qualquer tema no Gemini/ChatGPT e cole o JSON abaixo:
+          </p>
+          <button class="btn-outline" style="margin-bottom:8px;" onclick="copyAIPrompt()">📋 Copiar Prompt Gerador de Aula</button>
+          <textarea id="ai-json-input" rows="4" placeholder='Cole aqui o JSON gerado pela IA...' style="width:100%; padding:10px; border-radius:10px; border:2px solid #CBD5E1; font-family:monospace; font-size:0.85em;"></textarea>
+          <button class="btn-primary" style="margin-top:8px;" onclick="importAILesson()">▶️ Iniciar Aula Importada</button>
+        </div>
+
+        <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0;">
+          <h4 style="margin-bottom:6px;">🧭 Guia Rápido da Metodologia</h4>
+          <ul style="font-size:0.88em; padding-left:18px; color:var(--text-muted);">
+            <li><strong>inFlux (Lexical):</strong> Pratique o bloco inteiro (<em>chunk</em>) sem explicar regras gramaticais. Peça para repetir 3x em voz alta.</li>
+            <li><strong>STEAM:</strong> Antes de mostrar a resposta, peça para ela <em>prever</em> o que vai acontecer e explicar o porquê.</li>
+            <li><strong>Active Recall:</strong> Deixe ela tentar lembrar antes de clicar em "Ver Resposta".</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #E2E8F0;">
+          <h4 style="margin-bottom:6px;">💾 Backup & Sincronização</h4>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="exportBackup()">⬇️ Exportar Backup (.json)</button>
+            <div class="file-upload-wrap">
+              <button class="btn-outline">⬆️ Importar Backup (.json)</button>
+              <input type="file" accept=".json" onchange="importBackup(event)" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:6px;">📜 Histórico de Sessões</h4>
+          <div id="history-list" style="max-height:180px; overflow-y:auto; font-size:0.88em;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'copiloto_steam_v6';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    let storageAvailable = true;
+    let currentFilter = 'all';
+    let gateExpectedAnswer = 0;
+
+    function escapeHTML(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getDefaultState() {
+      const now = Date.now();
+      return {
+        version: 6,
+        activeProfile: 'ester',
+        profiles: {
+          ester: {
+            name: 'Ester',
+            age: 7,
+            stars: 0,
+            weeklyDone: 0,
+            weeklyGoal: 3,
+            rewardText: 'Escolher o filme da noite com pipoca',
+            history: [],
+            topics: [
+              {
+                id: 'est-1',
+                title: 'Feira em Inglês & Orçamento (Fruits & Dinheiro)',
+                mode: 'english',
+                emoji: '🍎',
+                status: 'yellow',
+                nextReviewAt: now - 3600000, // Vencido para teste imediato
+                warmups: [
+                  {
+                    q: 'Como dizemos "Eu gosto de maçãs" em inglês usando o bloco completo?',
+                    a: 'I like apples!',
+                    englishPhrase: 'I like apples!',
+                    why: 'Usamos o bloco pronto "I like..." seguido da fruta no plural para falar do que gostamos.'
+                  }
+                ],
+                chunks: [
+                  { en: 'I like apples and bananas.', pt: 'Eu gosto de maçãs e bananas.' },
+                  { en: "I don't like broccoli!", pt: 'Eu não gosto de brócolis!' },
+                  { en: 'How much is it?', pt: 'Quanto custa?' }
+                ],
+                enigma: {
+                  title: 'Desafio da Cesta de R$ 15,00',
+                  hypothesisPrompt: 'Se uma maçã custa R$ 4, uma banana R$ 3 e um suco R$ 9, você acha que dá para comprar os três com R$ 15? Por quê?',
+                  challenge: 'Monte no papel ou falando uma combinação de itens da feira que custe no máximo R$ 15 e diga em inglês quais você gosta ("I like...").',
+                  dadTip: 'Deixe a Ester somar primeiro antes de corrigir. Se passar de R$ 15, pergunte qual item ela trocaria.'
+                },
+                quiz: [
+                  {
+                    q: 'Você tem R$ 15 e compra maçãs (R$ 4) e bananas (R$ 3). Quanto sobra de troco?',
+                    options: ['R$ 8', 'R$ 7', 'R$ 10'],
+                    correctText: 'R$ 8',
+                    why: 'Somamos 4 + 3 = 7 reais gastos. Depois tiramos 7 de 15 (15 - 7 = 8 reais).'
+                  },
+                  {
+                    q: 'Qual frase você usa na feira para perguntar o preço de uma fruta?',
+                    options: ['How much is it?', 'Meet my family!', 'Ready for school!'],
+                    correctText: 'How much is it?',
+                    why: '"How much is it?" é a pergunta pronta usada para saber o valor de algo.'
+                  }
+                ]
+              },
+              {
+                id: 'est-2',
+                title: 'Engenharia de Pontes & Formas Geométricas',
+                mode: 'steam',
+                emoji: '🌉',
+                status: 'yellow',
+                nextReviewAt: now + 2 * DAY_MS,
+                warmups: [
+                  {
+                    q: 'Qual forma geométrica deixa uma ponte ou telhado mais firme: quadrado ou triângulo?',
+                    a: 'Triângulo!',
+                    englishPhrase: '',
+                    why: 'O triângulo distribui o peso pelos três lados sem entortar facilmente.'
+                  }
+                ],
+                chunks: [
+                  { en: 'It is a triangle.', pt: 'Isto é um triângulo.' },
+                  { en: 'Very strong!', pt: 'Muito forte!' }
+                ],
+                enigma: {
+                  title: 'Ponte de Papel Resistente',
+                  hypothesisPrompt: 'Uma folha de papel esticada entre dois livros aguenta um carrinho ou brinquedo? O que acontece se dobrarmos o papel em sanfona?',
+                  challenge: 'Dobre uma folha em sanfona (triângulos) entre dois apoios e teste quantos objetos leves ela aguenta!',
+                  dadTip: 'Peça para ela testar primeiro com a folha lisa e depois dobrada para comparar na prática.'
+                },
+                quiz: [
+                  {
+                    q: 'Por que dobrar o papel em sanfona deixou a ponte mais forte?',
+                    options: ['Criou triângulos que dividem o peso', 'Deixou o papel mais pesado', 'Mudou a cor do papel'],
+                    correctText: 'Criou triângulos que dividem o peso',
+                    why: 'As dobras criam pequenas estruturas triangulares que aumentam a resistência.'
+                  }
+                ]
+              },
+              {
+                id: 'est-3',
+                title: 'Código Secreto das Sílabas (B, P, LH, CH)',
+                mode: 'school',
+                emoji: '🔍',
+                status: 'green',
+                nextReviewAt: now + 7 * DAY_MS,
+                warmups: [
+                  {
+                    q: 'Qual palavra muda de sentido se trocarmos P por B: PATO vira o quê?',
+                    a: 'BATO (do verbo bater)!',
+                    englishPhrase: '',
+                    why: 'As letras P e B têm sons parecidos, mas trocar uma pela outra cria palavras diferentes.'
+                  }
+                ],
+                chunks: [
+                  { en: 'Spell your name!', pt: 'Soletre seu nome!' }
+                ],
+                enigma: {
+                  title: 'Detetive de Rótulos em Casa',
+                  hypothesisPrompt: 'Você acha mais fácil encontrar palavras com P ou com LH na cozinha? Vamos apostar!',
+                  challenge: 'Encontre 2 embalagens na casa que tenham a letra P ou B e separe as sílabas batendo palmas.',
+                  dadTip: 'Bater palmas a cada sílaba ajuda a perceber a divisão sonora das palavras.'
+                },
+                quiz: [
+                  {
+                    q: 'Quantas sílabas (palmas) tem a palavra BO-NE-CA?',
+                    options: ['3 sílabas', '2 sílabas', '4 sílabas'],
+                    correctText: '3 sílabas',
+                    why: 'Abrimos a boca 3 vezes para falar: BO - NE - CA.'
+                  }
+                ]
+              }
+            ]
+          },
+          liz: {
+            name: 'Liz',
+            age: 4,
+            stars: 0,
+            weeklyDone: 0,
+            weeklyGoal: 3,
+            rewardText: 'Escolher a brincadeira no parque',
+            history: [],
+            topics: [
+              {
+                id: 'liz-1',
+                title: 'Caça às Cores (Purple & Pink)',
+                mode: 'english',
+                emoji: '🎨',
+                status: 'yellow',
+                nextReviewAt: now - 3600000,
+                warmups: [
+                  {
+                    q: 'Como falamos ROXO e ROSA em inglês?',
+                    a: 'Purple (roxo) e Pink (rosa)!',
+                    englishPhrase: 'Purple and pink!',
+                    why: 'Purple é roxo e Pink é rosa.'
+                  }
+                ],
+                chunks: [
+                  { en: 'Purple and pink!', pt: 'Roxo e rosa!' },
+                  { en: 'I see purple!', pt: 'Eu vejo roxo!' }
+                ],
+                enigma: {
+                  title: 'Missão Detetive das Cores',
+                  hypothesisPrompt: 'Será que temos mais coisas ROSAS ou ROXAS aqui na sala?',
+                  challenge: 'Corra e toque em 1 objeto ROXO e 1 objeto ROSA e diga "Purple and pink!"',
+                  dadTip: 'Comemore cada objeto que ela encontrar e repita o som em inglês junto com ela.'
+                },
+                quiz: [
+                  {
+                    q: 'Qual dessas frutas é roxa (Purple)?',
+                    options: ['🍇 Uva', '🍌 Banana'],
+                    correctText: '🍇 Uva',
+                    why: 'A uva é roxa (purple) e a banana é amarela (yellow)!'
+                  }
+                ]
+              },
+              {
+                id: 'liz-2',
+                title: 'Quem Não Pertence? (Lógica & Formas)',
+                mode: 'steam',
+                emoji: '🧩',
+                status: 'yellow',
+                nextReviewAt: now + 2 * DAY_MS,
+                warmups: [
+                  {
+                    q: 'Entre 🍎 Maçã, 🍌 Banana e ⚽ Bola, qual NÃO é de comer?',
+                    a: '⚽ A Bola!',
+                    englishPhrase: 'It is a ball!',
+                    why: 'Maçã e banana são frutas de comer; a bola é um brinquedo!'
+                  }
+                ],
+                chunks: [
+                  { en: 'It is a ball!', pt: 'Isto é uma bola!' }
+                ],
+                enigma: {
+                  title: 'O Intruso dos Brinquedos',
+                  hypothesisPrompt: 'Se juntarmos 2 carrinhos e 1 colher, qual objeto não combina com o grupo?',
+                  challenge: 'Pegue 3 objetos na sala onde 2 sejam parecidos e 1 seja diferente para o papai adivinhar!',
+                  dadTip: 'Deixe a Liz criar o desafio dela para você; isso desenvolve classificação lógica.'
+                },
+                quiz: [
+                  {
+                    q: 'Qual desses animais vive na água?',
+                    options: ['🐟 Peixinho', '🐶 Cachorro'],
+                    correctText: '🐟 Peixinho',
+                    why: 'O peixinho nada na água e o cachorro anda na terra.'
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const def = getDefaultState();
+          saveState(def);
+          return def;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.profiles || !parsed.profiles.ester || !parsed.profiles.liz) {
+          throw new Error('Schema inválido');
+        }
+        return parsed;
+      } catch (e) {
+        storageAvailable = false;
+        document.getElementById('storage-warning').style.display = 'block';
+        return getDefaultState();
+      }
+    }
+
+    function saveState(st) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+        document.getElementById('storage-warning').style.display = 'block';
+      }
+    }
+
+    let state = loadState();
+    let activeSession = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    // Áudio Resiliente (Web Speech API)
+    function speakText(text, lang = 'en-US', btnEl = null) {
+      if (!text || !('speechSynthesis' in window)) {
+        showToast('Áudio não suportado neste navegador.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = state.activeProfile === 'liz' ? 0.82 : 0.9;
+
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase().slice(0, 2)));
+      if (match) utter.voice = match;
+
+      if (btnEl) {
+        const orig = btnEl.innerHTML;
+        btnEl.classList.add('speaking');
+        btnEl.textContent = '🔊 Falando...';
+        utter.onend = () => { btnEl.classList.remove('speaking'); btnEl.innerHTML = orig; };
+        utter.onerror = () => { btnEl.classList.remove('speaking'); btnEl.innerHTML = orig; };
+      }
+
+      setTimeout(() => window.speechSynthesis.speak(utter), 50);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function getDueTopics(profile) {
+      const now = Date.now();
+      return profile.topics
+        .filter(t => (t.nextReviewAt || 0) <= now)
+        .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0));
+    }
+
+    function switchProfile(profileId) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeSession = null;
+      state.activeProfile = profileId;
+      saveState(state);
+
+      document.body.classList.toggle('theme-liz', profileId === 'liz');
+      document.getElementById('btn-ester').classList.toggle('active', profileId === 'ester');
+      document.getElementById('btn-liz').classList.toggle('active', profileId === 'liz');
+      document.getElementById('custom-topic-input').value = '';
+
+      showHomeView();
+    }
+
+    function setModeFilter(mode) {
+      currentFilter = mode;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      renderHome();
+    }
+
+    function showHomeView() {
+      document.getElementById('session-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      renderHome();
+    }
+
+    function renderHome() {
+      const prof = state.profiles[state.activeProfile];
+      const isLiz = state.activeProfile === 'liz';
+
+      document.getElementById('star-counter').textContent = `⭐ ${prof.stars} estrelas`;
+      document.getElementById('welcome-title').textContent = isLiz
+        ? '🌈 Toque em uma brincadeira!'
+        : '🚀 Vamos Brincar e Aprender?';
+
+      // Simplificar controles textuais na Home da Liz
+      document.getElementById('mode-tabs-container').classList.toggle('hidden', isLiz);
+      document.getElementById('custom-topic-section').classList.toggle('hidden', isLiz);
+
+      // Fila de Revisão Espaçada Temporal
+      const due = getDueTopics(prof);
+      const flashBox = document.getElementById('flash-review-box');
+      const flashBtn = document.getElementById('btn-start-flash');
+      if (due.length > 0) {
+        flashBox.style.opacity = '1';
+        document.getElementById('flash-subtitle').textContent =
+          `${due.length} tema(s) na hora certa de revisar: ${due.map(d => d.title).join(' • ')}`;
+        flashBtn.classList.remove('hidden');
+      } else {
+        flashBox.style.opacity = '0.85';
+        document.getElementById('flash-subtitle').textContent =
+          'Tudo revisado por hoje! Escolha uma missão abaixo.';
+        flashBtn.classList.add('hidden');
+      }
+
+      // Renderizar Cartões de Missão
+      const missionsEl = document.getElementById('missions-container');
+      missionsEl.innerHTML = '';
+      const filteredTopics = prof.topics.filter(t => isLiz || currentFilter === 'all' || t.mode === currentFilter);
+
+      filteredTopics.forEach(topic => {
+        const card = document.createElement('button');
+        card.className = 'mission-card';
+        card.onclick = () => startLesson(topic.id);
+
+        const modeLabels = { english: '🗣️ Inglês', school: '📚 Escola', steam: '🔬 STEAM' };
+        card.innerHTML = `
+          <span class="mission-emoji">${escapeHTML(topic.emoji || '⭐')}</span>
+          <span class="mission-tag">${modeLabels[topic.mode] || '✨ Missão'}</span>
+          <span class="mission-title">${escapeHTML(topic.title)}</span>
+        `;
+        missionsEl.appendChild(card);
+      });
+
+      // Meta Semanal
+      const pct = Math.min(100, Math.round((prof.weeklyDone / prof.weeklyGoal) * 100));
+      document.getElementById('weekly-progress-text').textContent =
+        `${prof.weeklyDone} de ${prof.weeklyGoal} sessões concluídas`;
+      document.getElementById('weekly-percent').textContent = `${pct}%`;
+      document.getElementById('weekly-bar').style.width = `${pct}%`;
+
+      const rewardBanner = document.getElementById('reward-banner');
+      if (prof.weeklyDone >= prof.weeklyGoal) {
+        rewardBanner.textContent = `🎉 META BATIDA! Vale liberado: ${prof.rewardText}`;
+      } else {
+        rewardBanner.textContent = `🎁 Vale-Recompensa: ${prof.rewardText}`;
+      }
+
+      // Mapa de Conquistas
+      const masteryEl = document.getElementById('mastery-container');
+      masteryEl.innerHTML = '';
+      prof.topics.forEach(t => {
+        const badge = document.createElement('span');
+        const cls = t.status === 'green' ? 'status-green' : (t.status === 'red' ? 'status-red' : 'status-yellow');
+        const dot = t.status === 'green' ? '🟢' : (t.status === 'red' ? '🔴' : '🟡');
+        badge.className = `topic-badge ${cls}`;
+        badge.textContent = `${dot} ${t.title}`;
+        masteryEl.appendChild(badge);
+      });
+    }
+
+    // Gerador Dinâmico Contextualizado (evita copiar perguntas de outros temas)
+    function buildContextualLesson(rawTitle, mode, isLiz) {
+      const cleanTitle = rawTitle.trim();
+      const effectiveMode = mode === 'all' ? 'steam' : mode;
+      const id = 'custom-' + Date.now();
+
+      if (effectiveMode === 'english') {
+        return {
+          id,
+          title: cleanTitle,
+          mode: 'english',
+          emoji: '🗣️',
+          status: 'yellow',
+          nextReviewAt: Date.now(),
+          warmups: [
+            {
+              q: `Antes de começar "${cleanTitle}": qual palavra ou frase em inglês você já lembra sobre esse assunto?`,
+              a: `Ótimo começo! Vamos praticar blocos inteiros sobre ${cleanTitle}.`,
+              englishPhrase: `Let's talk about ${cleanTitle}!`,
+              why: 'Ativar o que já sabemos antes de ver conteúdo novo fortalece a memória.'
+            }
+          ],
+          chunks: [
+            { en: `Look at this!`, pt: 'Olhe para isto!' },
+            { en: `What is this?`, pt: 'O que é isto?' },
+            { en: `That is cool!`, pt: 'Isso é legal!' }
+          ],
+          enigma: {
+            title: `Cena Real: ${cleanTitle}`,
+            hypothesisPrompt: `Como você explicaria "${cleanTitle}" para um amigo que só fala inglês usando gestos e os blocos acima?`,
+            challenge: `Faça uma mini-cena de 1 minuto com o papai apontando objetos ou desenhos sobre "${cleanTitle}" e usando "What is this?" e "Look at this!".`,
+            dadTip: 'Incentive a pronúncia do bloco inteiro sem traduzir palavra por palavra.'
+          },
+          quiz: [
+            {
+              q: `Na cena sobre "${cleanTitle}", qual bloco você usa para apontar e perguntar o que algo é?`,
+              options: ['What is this?', 'Good night!', 'I am hungry!'],
+              correctText: 'What is this?',
+              why: '"What is this?" é o bloco comunicativo usado para perguntar sobre algo próximo.'
+            }
+          ]
+        };
+      }
+
+      return {
+        id,
+        title: cleanTitle,
+        mode: effectiveMode,
+        emoji: effectiveMode === 'school' ? '📚' : '🔬',
+        status: 'yellow',
+        nextReviewAt: Date.now(),
+        warmups: [
+          {
+            q: `O que você já sabe ou já viu no dia a dia sobre "${cleanTitle}"?`,
+            a: `Excelente observação! Agora vamos investigar como "${cleanTitle}" funciona na prática.`,
+            englishPhrase: '',
+            why: 'Conectar um assunto novo com experiências reais facilita o raciocínio.'
+          }
+        ],
+        chunks: [
+          { en: `Why does it happen?`, pt: 'Por que isso acontece?' },
+          { en: `Let's test it!`, pt: 'Vamos testar!' }
+        ],
+        enigma: {
+          title: `Investigação STEAM: ${cleanTitle}`,
+          hypothesisPrompt: `Pense como uma cientista: qual é a sua hipótese sobre como "${cleanTitle}" funciona ou para que serve?`,
+          challenge: `Desenhe no papel ou use objetos da casa para mostrar um exemplo real de "${cleanTitle}" e explique ao papai por que funciona assim.`,
+          dadTip: 'Faça perguntas abertas como "O que aconteceria se mudássemos isso?" em vez de dar a resposta pronta.'
+        },
+        quiz: [
+          {
+            q: `Qual é o primeiro passo de uma investigadora ao estudar "${cleanTitle}"?`,
+            options: [
+              'Observar, fazer uma previsão e testar',
+              'Decorar sem entender o porquê',
+              'Desistir na primeira dúvida'
+            ],
+            correctText: 'Observar, fazer uma previsão e testar',
+            why: 'No método STEAM, primeiro levantamos uma hipótese e depois testamos na prática.'
+          }
+        ]
+      };
+    }
+
+    function startCustomTopic() {
+      const input = document.getElementById('custom-topic-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Digite um tema primeiro!');
+        return;
+      }
+      const prof = state.profiles[state.activeProfile];
+      const newTopic = buildContextualLesson(val, currentFilter, state.activeProfile === 'liz');
+      prof.topics.unshift(newTopic);
+      saveState(state);
+      input.value = '';
+      startLesson(newTopic.id);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Inicia Fila de Revisão Espaçada (encadeia todos os temas vencidos)
+    function startFlashQueue() {
+      const prof = state.profiles[state.activeProfile];
+      const due = getDueTopics(prof);
+      if (due.length === 0) return;
+
+      const queueItems = due.map(t => ({
+        topicId: t.id,
+        topicTitle: t.title,
+        warmup: t.warmups[0]
+      }));
+
+      activeSession = {
+        type: 'flashQueue',
+        items: queueItems,
+        index: 0,
+        revealed: false,
+        needsHelpCount: 0
+      };
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('session-view').classList.remove('hidden');
+      renderSessionStep();
+    }
+
+    // Inicia Aula Completa em 4 Etapas (com intercalação no aquecimento)
+    function startLesson(topicId) {
+      const prof = state.profiles[state.activeProfile];
+      const topic = prof.topics.find(t => t.id === topicId);
+      if (!topic) return;
+
+      // Intercalação: puxa uma pergunta de outro tema anterior se existir
+      const otherTopics = prof.topics.filter(t => t.id !== topicId && t.warmups && t.warmups.length > 0);
+      const interleavedWarmup = otherTopics.length > 0
+        ? { ...otherTopics[0].warmups[0], fromTopic: otherTopics[0].title }
+        : { ...topic.warmups[0], fromTopic: topic.title };
+
+      const preparedQuiz = topic.quiz.map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options),
+        answered: false,
+        selectedOption: null
+      }));
+
+      activeSession = {
+        type: 'lesson',
+        topicId: topic.id,
+        topic,
+        step: 1, // 1: Aquecimento, 2: Prever & Testar STEAM, 3: Desafio Quiz, 4: Metacognição, 5: Celebração
+        warmupRevealed: false,
+        warmupUsedHint: false,
+        interleavedWarmup,
+        hypothesisConfirmed: false,
+        quizIndex: 0,
+        quizList: preparedQuiz,
+        correctAnswers: 0
+      };
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('session-view').classList.remove('hidden');
+      renderSessionStep();
+    }
+
+    function confirmExitSession() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeSession = null;
+      showHomeView();
+    }
+
+    function renderSessionStep() {
+      const container = document.getElementById('session-content');
+      const dotsEl = document.getElementById('step-dots');
+      const labelEl = document.getElementById('step-label');
+      const isLiz = state.activeProfile === 'liz';
+
+      if (activeSession.type === 'flashQueue') {
+        const total = activeSession.items.length;
+        const idx = activeSession.index;
+        const item = activeSession.items[idx];
+        dotsEl.innerHTML = activeSession.items.map((_, i) =>
+          `<div class="step-dot ${i <= idx ? 'active' : ''}"></div>`
+        ).join('');
+        labelEl.textContent = `Revisão ${idx + 1}/${total}`;
+
+        container.innerHTML = `
+          <div class="section-title">⚡ Revisando: ${escapeHTML(item.topicTitle)}</div>
+          <div class="prompt-box">
+            <p style="font-weight:800; font-size:1.1em; margin-bottom:10px;">${escapeHTML(item.warmup.q)}</p>
+            ${isLiz ? `<button class="audio-btn" onclick="speakText('${escapeHTML(item.warmup.q)}', 'pt-BR', this)">🔊 Ouvir Pergunta</button>` : ''}
+            <p style="font-size:0.88em; color:var(--text-muted); margin-top:8px;">💡 Tente responder em voz alta antes de revelar!</p>
+          </div>
+          ${!activeSession.revealed ? `
+            <button class="btn-primary" onclick="revealFlashItem()">👁️ Ver Resposta & Explicação</button>
+          ` : `
+            <div class="answer-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong style="font-size:1.1em; color:#065F46;">✅ ${escapeHTML(item.warmup.a)}</strong>
+                ${item.warmup.englishPhrase ? `<button class="audio-btn" onclick="speakText('${escapeHTML(item.warmup.englishPhrase)}', 'en-US', this)">🔊 Ouvir Pronúncia</button>` : ''}
+              </div>
+              <div class="why-box"><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(item.warmup.why)}</div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="rateFlashItem(false)">😄 Lembrou Fácil!</button>
+              <button class="btn-outline" onclick="rateFlashItem(true)">🤔 Precisou de Dica</button>
+            </div>
+          `}
+        `;
+        return;
+      }
+
+      // Fluxo de Aula Completa
+      const s = activeSession.step;
+      dotsEl.innerHTML = [1, 2, 3, 4].map(n =>
+        `<div class="step-dot ${n <= Math.min(s, 4) ? 'active' : ''}"></div>`
+      ).join('');
+      labelEl.textContent = s <= 4 ? `Etapa ${s}/4` : 'Concluído!';
+
+      const t = activeSession.topic;
+
+      if (s === 1) {
+        const w = activeSession.interleavedWarmup;
+        container.innerHTML = `
+          <div class="section-title">⚡ Etapa 1: Aquecimento da Memória</div>
+          <p style="font-size:0.88em; color:var(--text-muted); margin-bottom:10px;">Relembrando: <strong>${escapeHTML(w.fromTopic)}</strong></p>
+          <div class="prompt-box">
+            <p style="font-weight:800; font-size:1.1em; margin-bottom:10px;">${escapeHTML(w.q)}</p>
+            ${isLiz ? `<button class="audio-btn" onclick="speakText('${escapeHTML(w.q)}', 'pt-BR', this)">🔊 Ouvir Pergunta</button>` : ''}
+          </div>
+          ${!activeSession.warmupRevealed ? `
+            <button class="btn-primary" onclick="activeSession.warmupRevealed=true; renderSessionStep();">👁️ Ver Resposta & Explicação</button>
+          ` : `
+            <div class="answer-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong style="font-size:1.1em; color:#065F46;">✅ ${escapeHTML(w.a)}</strong>
+                ${w.englishPhrase ? `<button class="audio-btn" onclick="speakText('${escapeHTML(w.englishPhrase)}', 'en-US', this)">🔊 Ouvir Pronúncia</button>` : ''}
+              </div>
+              <div class="why-box"><strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(w.why)}</div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="activeSession.warmupUsedHint=false; activeSession.step=2; renderSessionStep();">😄 Lembrou Fácil! →</button>
+              <button class="btn-outline" onclick="activeSession.warmupUsedHint=true; activeSession.step=2; renderSessionStep();">🤔 Precisou de Dica →</button>
+            </div>
+          `}
+        `;
+      } else if (s === 2) {
+        const chunksHTML = (t.chunks || []).map(c => `
+          <div class="chunk-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:1.1em; color:var(--primary-dark);">${escapeHTML(c.en)}</strong>
+                <div style="font-size:0.9em; color:var(--text-muted);">${escapeHTML(c.pt)}</div>
+              </div>
+              <button class="audio-btn" onclick="speakText('${escapeHTML(c.en)}', 'en-US', this)">🔊 Ouvir e Repetir 3x</button>
+            </div>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="section-title">🔬 Etapa 2: Descoberta & Prática Oral</div>
+          ${chunksHTML}
+          <div class="prompt-box" style="margin-top:12px;">
+            <h4 style="margin-bottom:6px;">🧩 ${escapeHTML(t.enigma.title)}</h4>
+            <p style="margin-bottom:10px;"><strong>1º Prever (Hipótese):</strong> ${escapeHTML(t.enigma.hypothesisPrompt)}</p>
+            ${isLiz ? `<button class="audio-btn" style="margin-bottom:10px;" onclick="speakText('${escapeHTML(t.enigma.hypothesisPrompt)}', 'pt-BR', this)">🔊 Ouvir Missão</button>` : ''}
+            ${!activeSession.hypothesisConfirmed ? `
+              <div>
+                <button class="btn-secondary" onclick="activeSession.hypothesisConfirmed=true; renderSessionStep();">🗣️ Já demos nosso palpite! Ver Desafio</button>
+              </div>
+            ` : `
+              <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #F59E0B;">
+                <p style="margin-bottom:8px;"><strong>2º Testar na Prática:</strong> ${escapeHTML(t.enigma.challenge)}</p>
+                <div class="dad-tip-box"><strong>🧭 Guia do Papai:</strong> ${escapeHTML(t.enigma.dadTip)}</div>
+                <button class="btn-primary" style="margin-top:14px;" onclick="activeSession.step=3; renderSessionStep();">
+                  ${isLiz ? '👏 Liz Conseguiu! Ir para o Desafio →' : '✅ Desafio Feito! Ir para o Quiz →'}
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      } else if (s === 3) {
+        const qItem = activeSession.quizList[activeSession.quizIndex];
+        const optsHTML = qItem.shuffledOptions.map((opt, idx) => {
+          let cls = 'option-btn';
+          if (qItem.answered) {
+            if (opt === qItem.correctText) cls += ' correct';
+            else if (opt === qItem.selectedOption) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${qItem.answered ? 'disabled' : ''} onclick="answerQuiz(${idx})">${escapeHTML(opt)}</button>`;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="section-title">🎯 Etapa 3: Desafio (${activeSession.quizIndex + 1}/${activeSession.quizList.length})</div>
+          <p style="font-weight:800; font-size:1.12em; margin-bottom:12px;">${escapeHTML(qItem.q)}</p>
+          ${isLiz ? `<button class="audio-btn" style="margin-bottom:12px;" onclick="speakText('${escapeHTML(qItem.q)}', 'pt-BR', this)">🔊 Ouvir Pergunta</button>` : ''}
+          <div>${optsHTML}</div>
+          ${qItem.answered ? `
+            <div class="why-box">
+              <strong>🧠 Entenda o Motivo:</strong> ${escapeHTML(qItem.why)}
+            </div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="nextQuizOrFinish()">Continuar →</button>
+          ` : ''}
+        `;
+      } else if (s === 4) {
+        container.innerHTML = `
+          <div class="section-title">🌡️ Etapa 4: Como você se sentiu hoje?</div>
+          <p style="margin-bottom:14px;">Sua resposta ajusta quando vamos revisar <strong>${escapeHTML(t.title)}</strong> novamente!</p>
+          <div style="display:grid; gap:10px;">
+            <button class="option-btn" onclick="completeLesson('easy')">😄 Moleza! Já domino isso (revisar em 10 dias)</button>
+            <button class="option-btn" onclick="completeLesson('medium')">🙂 Mais ou menos, foi bom treinar (revisar em 4 dias)</button>
+            <button class="option-btn" onclick="completeLesson('hard')">🤔 Preciso treinar mais (revisar amanhã)</button>
+          </div>
+        `;
+      } else if (s === 5) {
+        const prof = state.profiles[state.activeProfile];
+        container.innerHTML = `
+          <div class="celebration-card">
+            <div class="celebration-icon">🎉⭐🏆</div>
+            <h2 style="color:var(--primary-dark); margin-bottom:8px;">Parabéns, ${escapeHTML(prof.name)}!</h2>
+            <p style="font-size:1.1em; margin-bottom:14px;">Missão concluída com sucesso! Você ganhou <strong>+15 estrelas</strong>.</p>
+            <div class="reward-pill" style="margin-bottom:18px;">
+              Meta da Semana: ${prof.weeklyDone} / ${prof.weeklyGoal} (${escapeHTML(prof.rewardText)})
+            </div>
+            <button class="btn-primary" onclick="showHomeView()">Voltar para o Início</button>
+          </div>
+        `;
+      }
+    }
+
+    function revealFlashItem() {
+      activeSession.revealed = true;
+      renderSessionStep();
+    }
+
+    function rateFlashItem(neededHint) {
+      const prof = state.profiles[state.activeProfile];
+      const item = activeSession.items[activeSession.index];
+      const topic = prof.topics.find(t => t.id === item.topicId);
+      if (topic) {
+        if (neededHint) {
+          topic.status = 'red';
+          topic.nextReviewAt = Date.now() + 1 * DAY_MS;
+        } else {
+          topic.status = topic.status === 'red' ? 'yellow' : 'green';
+          topic.nextReviewAt = Date.now() + 7 * DAY_MS;
+        }
+      }
+      prof.stars += 5;
+      saveState(state);
+
+      if (activeSession.index + 1 < activeSession.items.length) {
+        activeSession.index++;
+        activeSession.revealed = false;
+        renderSessionStep();
+      } else {
+        showToast('⚡ Revisão relâmpago concluída! +estrelas');
+        showHomeView();
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      const qItem = activeSession.quizList[activeSession.quizIndex];
+      if (qItem.answered) return;
+      const chosen = qItem.shuffledOptions[optIdx];
+      qItem.answered = true;
+      qItem.selectedOption = chosen;
+      if (chosen === qItem.correctText) activeSession.correctAnswers++;
+      renderSessionStep();
+    }
+
+    function nextQuizOrFinish() {
+      if (activeSession.quizIndex + 1 < activeSession.quizList.length) {
+        activeSession.quizIndex++;
+        renderSessionStep();
+      } else {
+        activeSession.step = 4;
+        renderSessionStep();
+      }
+    }
+
+    function completeLesson(feeling) {
+      const prof = state.profiles[state.activeProfile];
+      const t = activeSession.topic;
+      const usedHint = activeSession.warmupUsedHint;
+      const accuracy = activeSession.correctAnswers / activeSession.quizList.length;
+
+      // Combina autoavaliação com desempenho real e sinal do aquecimento
+      let days = 4;
+      let newStatus = 'yellow';
+
+      if (feeling === 'hard' || accuracy < 0.5) {
+        days = 1;
+        newStatus = 'red';
+      } else if (feeling === 'easy' && !usedHint && accuracy === 1) {
+        days = 10;
+        newStatus = 'green';
+      } else {
+        days = 4;
+        newStatus = 'yellow';
+      }
+
+      t.status = newStatus;
+      t.nextReviewAt = Date.now() + days * DAY_MS;
+
+      prof.stars += 15;
+      prof.weeklyDone += 1;
+      prof.history.unshift({
+        date: new Date().toLocaleDateString('pt-BR'),
+        topic: t.title,
+        feeling,
+        stars: 15
+      });
+
+      saveState(state);
+      activeSession.step = 5;
+      renderSessionStep();
+    }
+
+    // Modo Papai
+    function openDadGate() {
+      const a = Math.floor(Math.random() * 8) + 4;
+      const b = Math.floor(Math.random() * 8) + 3;
+      gateExpectedAnswer = a + b;
+      document.getElementById('math-challenge-text').textContent = `Quanto é ${a} + ${b}?`;
+      document.getElementById('math-answer-input').value = '';
+      document.getElementById('dad-gate-step').classList.remove('hidden');
+      document.getElementById('dad-panel-content').classList.add('hidden');
+      document.getElementById('dad-modal').classList.add('open');
+    }
+
+    function verifyDadGate() {
+      const val = parseInt(document.getElementById('math-answer-input').value, 10);
+      if (val !== gateExpectedAnswer) {
+        showToast('Resposta incorreta. Tente novamente.');
+        return;
+      }
+      document.getElementById('dad-gate-step').classList.add('hidden');
+      document.getElementById('dad-panel-content').classList.remove('hidden');
+      renderDadPanel();
+    }
+
+    function closeDadModal() {
+      document.getElementById('dad-modal').classList.remove('open');
+    }
+
+    function renderDadPanel() {
+      const prof = state.profiles[state.activeProfile];
+      document.getElementById('dad-profile-name').textContent = prof.name;
+      document.getElementById('reward-input').value = prof.rewardText;
+
+      const histEl = document.getElementById('history-list');
+      if (prof.history.length === 0) {
+        histEl.innerHTML = '<p style="color:var(--text-muted);">Nenhuma sessão registrada ainda.</p>';
+      } else {
+        histEl.innerHTML = prof.history.map(h =>
+          `<div style="padding:6px 0; border-bottom:1px solid #F1F5F9;">
+            <strong>${escapeHTML(h.date)}</strong> — ${escapeHTML(h.topic)} (+${h.stars}⭐)
+          </div>`
+        ).join('');
+      }
+    }
+
+    function saveRewardText() {
+      const val = document.getElementById('reward-input').value.trim();
+      if (!val) return;
+      state.profiles[state.activeProfile].rewardText = val;
+      saveState(state);
+      renderHome();
+      showToast('Vale-recompensa atualizado!');
+    }
+
+    function resetWeeklyGoal() {
+      if (!confirm('Tem certeza que deseja zerar a contagem da semana para iniciar uma nova?')) return;
+      state.profiles[state.activeProfile].weeklyDone = 0;
+      saveState(state);
+      renderHome();
+      showToast('Nova semana iniciada!');
+    }
+
+    function openGoogleCalendar() {
+      const title = encodeURIComponent('Micro-sessão Copiloto STEAM & Idiomas (Ester e Liz)');
+      const details = encodeURIComponent('Sessão rápida de 15 minutos de revisão ativa e inglês.');
+      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}`, '_blank', 'noopener');
+    }
+
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'SUMMARY:Micro-sessão Copiloto STEAM & Idiomas',
+        'DESCRIPTION:15 minutos de estudo lúdico com Ester e Liz.',
+        'RRULE:FREQ=WEEKLY;BYDAY=TU,FR,SA',
+        'DURATION:PT15M',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'lembrete-copiloto-steam.ics';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function copyAIPrompt() {
+      const promptText = `Crie uma aula infantil em JSON estrito para o tema "[INSIRA O TEMA]" (criança de ${state.profiles[state.activeProfile].age} anos, metodologia STEAM + abordagem lexical inFlux). Retorne APENAS o JSON válido neste formato exato:
+{
+  "title": "Título curto",
+  "mode": "english",
+  "emoji": "🚀",
+  "warmups": [{ "q": "Pergunta de memória", "a": "Resposta", "englishPhrase": "Frase em inglês ou vazio", "why": "Explicação do motivo" }],
+  "chunks": [{ "en": "Bloco em inglês", "pt": "Tradução comunicativa" }],
+  "enigma": { "title": "Desafio prático", "hypothesisPrompt": "Pergunta de previsão antes do teste", "challenge": "Missão prática em casa", "dadTip": "Dica rápida para o pai" },
+  "quiz": [{ "q": "Pergunta de raciocínio", "options": ["Certa", "Distrator 1", "Distrator 2"], "correctText": "Certa", "why": "Explicação do raciocínio" }]
+}`;
+      navigator.clipboard?.writeText(promptText);
+      showToast('Prompt copiado! Cole no Gemini/ChatGPT.');
+    }
+
+    function importAILesson() {
+      try {
+        const raw = document.getElementById('ai-json-input').value.trim();
+        const parsed = JSON.parse(raw);
+        if (!parsed.title || !Array.isArray(parsed.quiz) || !parsed.enigma) {
+          throw new Error('Campos obrigatórios ausentes');
+        }
+        const prof = state.profiles[state.activeProfile];
+        const topic = {
+          id: 'ai-' + Date.now(),
+          title: String(parsed.title),
+          mode: ['english', 'school', 'steam'].includes(parsed.mode) ? parsed.mode : 'steam',
+          emoji: String(parsed.emoji || '✨'),
+          status: 'yellow',
+          nextReviewAt: Date.now(),
+          warmups: Array.isArray(parsed.warmups) && parsed.warmups.length ? parsed.warmups : [{ q: 'O que você já sabe sobre isso?', a: 'Vamos descobrir juntos!', englishPhrase: '', why: 'Ativação inicial.' }],
+          chunks: Array.isArray(parsed.chunks) ? parsed.chunks : [],
+          enigma: parsed.enigma,
+          quiz: parsed.quiz
+        };
+        prof.topics.unshift(topic);
+        saveState(state);
+        document.getElementById('ai-json-input').value = '';
+        closeDadModal();
+        startLesson(topic.id);
+      } catch (e) {
+        showToast('JSON inválido. Verifique o formato colado.');
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `copiloto-steam-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup exportado!');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !parsed.profiles || !parsed.profiles.ester || !parsed.profiles.liz) {
+            throw new Error('Estrutura inválida');
+          }
+          if (!Array.isArray(parsed.profiles.ester.topics) || !Array.isArray(parsed.profiles.liz.topics)) {
+            throw new Error('Tópicos inválidos');
+          }
+          if (!confirm('Substituir os dados atuais pelo arquivo de backup?')) return;
+          state = parsed;
+          saveState(state);
+          closeDadModal();
+          switchProfile(state.activeProfile || 'ester');
+          showToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          showToast('Arquivo de backup inválido ou corrompido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Inicialização
+    switchProfile(state.activeProfile || 'ester');
+  </script>
+</body>
+</html>
