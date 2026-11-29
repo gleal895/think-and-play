@@ -1761,9 +1761,17 @@
       return scored[0].voice;
     }
 
+    function stripEmojisForSpeech(str) {
+      return String(str || '')
+        .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     // Áudio Resiliente (Web Speech API) via Event Delegation
     function speakText(text, lang = 'en-US', btnEl = null, customRate = null) {
-      if (!text || !('speechSynthesis' in window)) {
+      const cleanText = stripEmojisForSpeech(text);
+      if (!cleanText || !('speechSynthesis' in window)) {
         showToast('Áudio não suportado neste navegador.');
         return;
       }
@@ -1773,7 +1781,7 @@
       }
 
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
+      const utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = lang;
       utter.rate = customRate || (state.activeProfile === 'liz' ? 0.80 : 0.90);
 
@@ -1805,14 +1813,15 @@
       setTimeout(() => window.speechSynthesis.speak(utter), 40);
     }
 
-    // Event delegation global para botões com data-speak
+    // Event delegation global (fase de captura) para botões com data-speak
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-speak]');
       if (!btn) return;
       e.stopPropagation();
+      e.preventDefault();
       const rate = btn.dataset.rate ? parseFloat(btn.dataset.rate) : null;
       speakText(btn.dataset.speak, btn.dataset.lang || 'en-US', btn, rate);
-    });
+    }, true);
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
