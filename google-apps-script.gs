@@ -37,9 +37,13 @@ function isAuthorized(code) {
 
 function doGet(e) {
   try {
-    const code = (e && e.parameter && e.parameter.code) || '';
+    const params = (e && e.parameter) || {};
+    const code = params.code || '';
     if (!isAuthorized(code)) {
       return jsonResponse({ ok: false, error: 'Código da família inválido.' });
+    }
+    if (params.action === 'tts') {
+      return handleNeuralTTS({ text: params.text || '', lang: params.lang || 'en-US' });
     }
     const sheet = getOrCreateSheet('SyncState', ['familyCode', 'updatedAt', 'stateJson']);
     const rows = sheet.getDataRange().getValues();
@@ -101,11 +105,15 @@ function doPost(e) {
     }
 
     const serialized = JSON.stringify(incomingState);
+    if (serialized.length > 49000) {
+      return jsonResponse({ ok: false, error: 'Estado excedeu limite de célula (' + serialized.length + ' chars).' });
+    }
     if (rowIdx > 0) {
       sheet.getRange(rowIdx, 2, 1, 2).setValues([[incomingTs, serialized]]);
     } else {
       sheet.appendRow([String(code), incomingTs, serialized]);
     }
+    SpreadsheetApp.flush();
     return jsonResponse({ ok: true, updatedAt: incomingTs });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
@@ -130,15 +138,16 @@ function getAudioFromCacheSheet(cacheKey) {
 }
 
 function saveAudioToCacheSheet(cacheKey, mimeType, b64) {
-  // Limite de segurança por célula no Sheets é 50.000 chars; dividimos em blocos de 45.000 (até ~360KB base64 = ~5.5s de áudio)
+  // Limite de segurança por célula no Sheets é 50.000 chars; dividimos em blocos de 45.000 (até ~540KB base64)
   const CHUNK_SIZE = 45000;
-  if (!b64 || b64.length > CHUNK_SIZE * 8) return;
-  const sheet = getOrCreateSheet('AudioCache', ['cacheKey', 'mimeType', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']);
+  if (!b64 || b64.length > CHUNK_SIZE * 12) return;
+  const sheet = getOrCreateSheet('AudioCache', ['cacheKey', 'mimeType', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12']);
   const row = [cacheKey, mimeType];
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 12; i++) {
     row.push(b64.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE));
   }
   sheet.appendRow(row);
+  SpreadsheetApp.flush();
 }
 
 function handleNeuralTTS(body) {

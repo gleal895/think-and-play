@@ -1823,11 +1823,10 @@
       const normLang = String(lang || 'en-US').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US';
       if (cfg.url && cfg.code) {
         try {
-          const res = await fetch(cfg.url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'tts', code: cfg.code, text: cleanText, lang: normLang })
-          });
+          // Usa GET (evita problemas de CORS/redirect do POST no Apps Script)
+          const sep = cfg.url.includes('?') ? '&' : '?';
+          const ttsUrl = `${cfg.url}${sep}action=tts&code=${encodeURIComponent(cfg.code)}&lang=${encodeURIComponent(normLang)}&text=${encodeURIComponent(cleanText)}`;
+          const res = await fetch(ttsUrl);
           const data = await res.json();
           if (data && data.ok && data.audioBase64) {
             return { audioBase64: data.audioBase64, mimeType: data.mimeType || 'audio/L16;codec=pcm;rate=24000' };
@@ -1916,7 +1915,8 @@
         const remote = await fetchNeuralTTSClip(cleanText, normLang);
         if (mySeq !== speechRequestSeq) return;
         if (remote && remote.audioBase64) {
-          idbPutAudio(cacheKey, remote.audioBase64, remote.mimeType);
+          await idbPutAudio(cacheKey, remote.audioBase64, remote.mimeType);
+          refreshAudioCacheStats();
           const played = await playBase64AudioClip(remote.audioBase64, remote.mimeType, btnEl, playbackRate);
           if (played) return;
         }
@@ -3741,17 +3741,20 @@
       `;
     }
 
+    async function refreshAudioCacheStats() {
+      const statsEl = document.getElementById('audio-cache-stats');
+      if (!statsEl) return;
+      const cnt = await idbCountAudio();
+      statsEl.textContent = `📦 ${cnt} áudio(s) salvo(s) no cache offline deste aparelho (0 tokens nas repetições + cache compartilhado na nuvem).`;
+    }
+
     async function populateVoiceSelectors() {
       const selEn = document.getElementById('voice-select-en');
       const selPt = document.getElementById('voice-select-pt');
       const neuralToggle = document.getElementById('neural-tts-toggle');
-      const statsEl = document.getElementById('audio-cache-stats');
       const prefs = loadVoicePrefs();
       if (neuralToggle) neuralToggle.checked = prefs.neuralEnabled !== false;
-      if (statsEl) {
-        const cnt = await idbCountAudio();
-        statsEl.textContent = `📦 ${cnt} áudio(s) salvo(s) no cache offline deste aparelho (0 tokens nas repetições + cache compartilhado na nuvem).`;
-      }
+      await refreshAudioCacheStats();
       if (!selEn || !selPt || !('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices() || [];
       const fill = (sel, prefix, savedVal) => {
@@ -3847,15 +3850,49 @@
       }
     }
 
+    /* Compacta o estado para sincronizar na nuvem (~2-4 KB em vez de ~60 KB — nunca estoura o limite de 50k chars do Sheets!) */
+    function compactStateForSync(st) {
+      const out = {
+        version: 8.1,
+        updatedAt: st.updatedAt || Date.now(),
+        activeProfile: st.activeProfile || 'ester',
+        profiles: {}
+      };
+      ['ester', 'liz'].forEach(pid => {
+        const p = st.profiles[pid];
+        if (!p) return;
+        out.profiles[pid] = {
+          name: p.name,
+          age: p.age,
+          stars: p.stars,
+          gamesPlayed: p.gamesPlayed || 0,
+          weeklyDone: p.weeklyDone || 0,
+          weeklyGoal: p.weeklyGoal || 3,
+          rewardText: p.rewardText || '',
+          lastMissionDate: p.lastMissionDate || '',
+          weakItems: (p.weakItems || []).slice(0, 20),
+          checkedMilestones: p.checkedMilestones || {},
+          avatar: p.avatar || getDefaultAvatarState(pid),
+          history: (p.history || []).slice(0, 30),
+          topics: (p.topics || []).map(t => {
+            if (String(t.id).startsWith('ai-') || String(t.id).startsWith('custom-')) return t;
+            return { id: t.id, status: t.status, nextReviewAt: t.nextReviewAt };
+          })
+        };
+      });
+      return out;
+    }
+
     async function pushCloudState(showSuccessToast = false) {
       const cfg = loadSyncCfg();
       if (!cfg.url || !cfg.code) return;
       setSyncPill('syncing', '⏳ Salvando...');
       try {
+        const compact = compactStateForSync(state);
         const res = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'push', code: cfg.code, updatedAt: state.updatedAt || Date.now(), state })
+          body: JSON.stringify({ action: 'push', code: cfg.code, updatedAt: state.updatedAt || Date.now(), state: compact })
         });
         const data = await res.json();
         if (data && data.ok && data.mergedFromCloud && data.state && data.state.profiles) {
@@ -3863,8 +3900,12 @@
           saveState(state, true);
           renderHome();
         }
-        setSyncPill('ok', '☁️ Sincronizado');
-        if (showSuccessToast) showToast('☁️ Sincronizado com sucesso!');
+        if (data && data.ok) {
+          setSyncPill('ok', '☁️ Sincronizado');
+          if (showSuccessToast) showToast('☁️ Sincronizado com sucesso!');
+        } else {
+          setSyncPill('error', '📴 Offline');
+        }
       } catch (e) { setSyncPill('error', '📴 Offline'); }
     }
 
