@@ -152,7 +152,8 @@ function saveAudioToCacheSheet(cacheKey, mimeType, b64) {
 
 function handleNeuralTTS(body) {
   const rawText = String(body.text || '').trim().slice(0, 260);
-  const lang = String(body.lang || 'en-US').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US';
+  const rawLang = String(body.lang || 'en-US').toLowerCase();
+  const lang = rawLang.startsWith('pt') ? 'pt-BR' : (rawLang.startsWith('es') ? 'es-ES' : 'en-US');
   if (!rawText) return jsonResponse({ ok: false, error: 'Texto vazio.' });
 
   const cacheKey = lang + '|' + rawText.toLowerCase();
@@ -174,15 +175,17 @@ function handleNeuralTTS(body) {
     return jsonResponse({ ok: true, cached: 'sheet', mimeType: sheetHit.mimeType, audioBase64: sheetHit.audioBase64 });
   }
 
-  // 3) Gera apenas na 1ª vez usando Gemini 2.5 Flash TTS (prompt mínimo para máxima economia de tokens)
+  // 3) Gera apenas na 1ª vez usando Gemini 2.5 Flash TTS com separação rigorosa de idioma
   const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   if (!apiKey) {
     return jsonResponse({ ok: false, error: 'GEMINI_API_KEY não configurada.' });
   }
 
   const promptPrefix = lang === 'pt-BR'
-    ? 'Fale em português do Brasil de forma alegre e carinhosa para crianças: '
-    : 'Speak in American English warmly and clearly for a child: ';
+    ? 'Fale APENAS em português do Brasil natural, alegre e carinhoso para crianças: '
+    : (lang === 'es-ES'
+      ? 'Habla ÚNICAMENTE en español claro, alegre y cariñoso para niños: '
+      : 'Speak ONLY in native American English warmly and clearly for a child: ');
 
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=' + encodeURIComponent(apiKey);
   const payload = {

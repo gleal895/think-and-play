@@ -1,11 +1,15 @@
-const CACHE_NAME = 'think-and-play-v8.1';
+const CACHE_NAME = 'think-and-play-v9.0';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './curriculum-v8.js',
+  './curriculum-languages.js',
+  './curriculum-core.js',
+  './games-shop-data.js',
   './manifest.json',
   './icon.svg',
-  './family-art.jpg'
+  './family-art.jpg',
+  './avatar-ester.jpg',
+  './avatar-liz.jpg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +33,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first para HTML e JS (garante receber atualizações imediatas do GitHub Pages)
   if (
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
@@ -48,7 +51,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first com atualização em segundo plano para imagens e manifest
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request).then((res) => {
