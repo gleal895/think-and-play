@@ -4,12 +4,15 @@
    E ESPANHOL DELE ESCOLAR (PRIMEROS PASOS → A1 INICIAL → A1+ → A2)
    ========================================================================== */
 
+const LIZ_PIN_EMOJIS = ['🦋', '🌈', '⭐', '🌸', '🐶', '🍓'];
+
 const PROFILE_META = {
   ester: {
     id: 'ester',
     name: 'Ester',
     birthDate: '2019-08-04', // 04/08/2019
-    defaultPin: '0408',
+    defaultPin: '04082019',
+    pinType: 'numeric',
     avatarImg: './avatar-ester.jpg',
     fallbackEmoji: '👧🏽',
     roomTitle: 'Casinha dos Sonhos da Ester'
@@ -18,10 +21,33 @@ const PROFILE_META = {
     id: 'liz',
     name: 'Liz',
     birthDate: '2022-03-28', // 28/03/2022
-    defaultPin: '2803',
+    defaultPin: '🦋🌈⭐',
+    pinType: 'emoji',
     avatarImg: './avatar-liz.jpg',
     fallbackEmoji: '🧒🏽',
     roomTitle: 'Casinha Mágica da Liz'
+  },
+  demo7: {
+    id: 'demo7',
+    name: 'Visitante (7 anos)',
+    birthDate: '2019-06-15',
+    defaultPin: '',
+    pinType: 'none',
+    avatarImg: './avatar-demo.jpg',
+    fallbackEmoji: '🦉',
+    roomTitle: 'Casinha Demo (7 anos)',
+    isDemo: true
+  },
+  demo4: {
+    id: 'demo4',
+    name: 'Visitante (4 anos)',
+    birthDate: '2022-06-15',
+    defaultPin: '',
+    pinType: 'none',
+    avatarImg: './avatar-demo.jpg',
+    fallbackEmoji: '🦉',
+    roomTitle: 'Casinha Demo (4 anos)',
+    isDemo: true
   }
 };
 
@@ -119,15 +145,28 @@ const WORLDS_V9 = [
   },
   {
     id: 'futuro',
-    title: 'Mundo Digital & Emoções',
-    shortTitle: 'Futuro',
-    emoji: '🤖',
+    title: 'Mundo Digital & IA',
+    shortTitle: 'Digital & IA',
+    emoji: '💻',
     color: '#7C3AED',
     bg: '#F5F3FF',
     border: '#DDD6FE',
-    subtitleEster: 'IA & Dados, segurança digital, empatia e liderança',
-    subtitleLiz: 'Robozinho Bibi, calma e ajudar o amigo!',
-    wefTag: 'WEF 2030: IA, Cibersegurança & Empatia',
+    subtitleEster: 'Algoritmos, IA & Dados, Escudo Digital e checar fatos',
+    subtitleLiz: 'Robozinho Bibi, sequências e brincar seguro!',
+    wefTag: 'WEF 2030: IA, Algoritmos & Cibersegurança',
+    langCode: 'pt-BR'
+  },
+  {
+    id: 'emocoes',
+    title: 'Emoções & Mente Saudável',
+    shortTitle: 'Emoções',
+    emoji: '💛',
+    color: '#E11D48',
+    bg: '#FFF1F2',
+    border: '#FECDD3',
+    subtitleEster: 'Inteligência emocional, calma, empatia, autoestima e amizade',
+    subtitleLiz: 'Sentimentos, respiração da florzinha e abraço amigo!',
+    wefTag: 'Inteligência Emocional & Saúde Mental',
     langCode: 'pt-BR'
   }
 ];
@@ -143,7 +182,8 @@ const AGE_MILESTONES_V9 = {
       leitura: ['Perceber rimas (gato/pato, mão/pão) e sons iniciais', 'Recontar história curta com começo, meio e fim'],
       logica: ['Contar objetos reais até 10 apontando um por um', 'Classificar por cor/forma e descobrir quem não pertence'],
       ciencias: ['Observar plantas, água e sol com curiosidade', 'Fazer misturas simples de cores e dar palpites'],
-      futuro: ['Seguir sequência lógica de 3 comandos (pré-algoritmo)', 'Nomear emoções e praticar respiração da calma']
+      futuro: ['Seguir sequência lógica de 3 comandos (pré-algoritmo)', 'Reconhecer telas com tempo combinado pelos pais'],
+      emocoes: ['Nomear alegria, tristeza, raiva e medo', 'Praticar a respiração da florzinha para se acalmar']
     }
   },
   5: {
@@ -155,7 +195,8 @@ const AGE_MILESTONES_V9 = {
       leitura: ['Separar palavras em sílabas batendo palmas', 'Reconhecer vogais, consoantes e ler sílabas simples'],
       logica: ['Somar e tirar pequenas quantidades até 10', 'Completar padrões visuais e sequências lógicas'],
       ciencias: ['Explicar o porquê de um teste simples', 'Entender ciclos básicos da natureza (dia/noite, plantas)'],
-      futuro: ['Ordenar 4 passos de um algoritmo lúdico', 'Praticar empatia, esperar a vez e trabalhar em dupla']
+      futuro: ['Ordenar 4 passos de um algoritmo lúdico', 'Pedir ajuda a um adulto antes de clicar em telas'],
+      emocoes: ['Esperar a vez, compartilhar e pedir desculpas com sinceridade', 'Identificar o que deixa o coração calmo e seguro']
     }
   },
   6: {
@@ -167,19 +208,21 @@ const AGE_MILESTONES_V9 = {
       leitura: ['Ler frases curtas com compreensão e fluência', 'Diferenciar sons parecidos (P/B, T/D, F/V)'],
       logica: ['Resolver somas e subtrações mentais até 20', 'Lidar com valores simples de dinheiro (R$ 1 a R$ 20)'],
       ciencias: ['Formular hipótese antes de experimentar', 'Entender propriedades simples (flutua/afunda, formas fortes)'],
-      futuro: ['Entender o que é algoritmo (passo a passo claro)', 'Regra do Escudo Digital: nunca passar dados a estranhos']
+      futuro: ['Entender o que é algoritmo (passo a passo claro)', 'Regra do Escudo Digital: nunca passar dados a estranhos'],
+      emocoes: ['Lidar com frustração sem explodir usando a pausa calma', 'Expressar sentimentos com palavras ("Eu fiquei triste porque...")']
     }
   },
   7: {
     stageLabel: '2º Ano Fundamental (Escola Particular Forte + Cambridge Starters + DELE A1 + WEF 2030)',
-    summary: 'Domínio completo de Cambridge Pre-A1 Starters (incl. inFlux: what, is, this/that/these/those, there is/are), DELE A1 Inicial, dígrafos/interpretação, dinheiro/multiplicação e IA/cibersegurança.',
+    summary: 'Domínio completo de Cambridge Pre-A1 Starters (incl. inFlux U1–U4), DELE A1 Inicial, alfabetização/interpretação, matemática escolar (até 110, medidas, R$), IA/cibersegurança e saúde emocional.',
     targets: {
-      ingles: ['Dominar What is/are, This/That/These/Those e There is/There are (Prova inFlux + Starters)', 'Usar preposições (in/on/under), Can, Present Continuous (-ing) e pedidos reais'],
+      ingles: ['Dominar Unit 3 (Fruits & Veggies, This/That/These/Those, It\'s/They\'re) e Unit 4 (Toys, 11–20, Do you have?)', 'Usar preposições, Can, Present Continuous e diálogos reais'],
       espanhol: ['Usar ¿Qué es esto/eso?, Estos/Esos e Hay uno/dos no dia a dia (DELE A1 Inicial)', 'Pedir comida/água, falar de escola, família e rotina simples em espanhol'],
-      leitura: ['Dominar sílabas, pares mínimos (P/B, F/V, T/D), dígrafos (CH, LH, NH) e pontuação (. ? !)', 'Interpretar ideia principal, personagem e desfecho de textos curtos'],
-      logica: ['Calcular troco e orçamentos até R$ 50 de cabeça', 'Entender multiplicação por grupos, metades/quartos e separar Fato vs. Opinião'],
+      leitura: ['Dominar sílabas, pares mínimos (P/B, F/V, T/D), dígrafos (CH, LH, NH), ordem alfabética e pontuação', 'Interpretar ideia principal, personagem e desfecho de textos curtos'],
+      logica: ['Dominar dezenas/unidades até 110, medidas (tempo, dinheiro R$, comprimento) e cálculo mental', 'Entender multiplicação por grupos, metades/quartos e separar Fato vs. Opinião'],
       ciencias: ['Explicar engenharia de triângulos, densidade (flutua/afunda) e ciclo da água', 'Propor melhorias criativas após testar uma hipótese'],
-      futuro: ['Entender como IA aprende por dados/padrões (e pode errar!)', 'Aplicar Escudo Digital, resiliência diante do erro e liderança empática']
+      futuro: ['Entender como IA aprende por dados/padrões (e pode errar!)', 'Aplicar o Escudo Digital e não clicar em armadilhas online'],
+      emocoes: ['Praticar resiliência diante de erros e desafios difíceis', 'Construir empatia, autoestima saudável e pedir ajuda aos pais']
     }
   },
   8: {
@@ -191,7 +234,8 @@ const AGE_MILESTONES_V9 = {
       leitura: ['Dominar ortografia (S/Z/SS/Ç, R/RR, G/J) e sinônimos/antônimos', 'Fazer inferências sobre informações implícitas no texto'],
       logica: ['Dominar tabuada, divisão exata e problemas de 2 etapas', 'Ler relógio, medidas e resolver desafios lógicos'],
       ciencias: ['Compreender Sistema Solar, energia e cadeias alimentares', 'Relacionar ciência, tecnologia e sustentabilidade'],
-      futuro: ['Criar algoritmos com decisão (Se... Então...)', 'Checar informações (combater fake news) e liderar em equipe']
+      futuro: ['Criar algoritmos com decisão (Se... Então...)', 'Checar informações e combater fake news'],
+      emocoes: ['Reconhecer ansiedade antes de provas e usar técnicas de calma', 'Resolver conflitos entre amigos com diálogo respeitoso']
     }
   },
   9: {
@@ -203,7 +247,8 @@ const AGE_MILESTONES_V9 = {
       leitura: ['Escrever parágrafos coesos com início, conflito e solução', 'Revisar a própria ortografia e pontuação'],
       logica: ['Resolver problemas com frações equivalentes, perímetro e gráficos', 'Tomar decisões usando dados de tabelas'],
       ciencias: ['Planejar experimentos mudando 1 variável por vez', 'Explicar fenômenos físicos (ímãs, alavancas, luz)'],
-      futuro: ['Usar ferramentas digitais com ética e pensamento crítico', 'Liderar projetos criativos com escuta ativa']
+      futuro: ['Usar ferramentas digitais com ética e pensamento crítico', 'Proteger privacidade e reputação digital'],
+      emocoes: ['Estabelecer limites saudáveis ("Não gostei, pare por favor")', 'Cultivar gratidão, autoconfiança e rotina equilibrada de sono']
     }
   },
   10: {
@@ -215,29 +260,43 @@ const AGE_MILESTONES_V9 = {
       leitura: ['Argumentar com clareza, resumir textos informativos e analisar fontes', 'Dominar classes gramaticais aplicadas à escrita'],
       logica: ['Calcular porcentagens do cotidiano e interpretar gráficos/estatísticas', 'Resolver problemas complexos de raciocínio dedutivo'],
       ciencias: ['Projetar protótipos iterativos (testar, falhar, aprimorar)', 'Conectar ciência, inovação e impacto no planeta'],
-      futuro: ['Criar bons prompts e auditar criticamente respostas de IA', 'Exercer cidadania digital, resiliência e liderança colaborativa']
+      futuro: ['Criar bons prompts e auditar criticamente respostas de IA', 'Exercer cidadania digital ética'],
+      emocoes: ['Liderar com escuta ativa, empatia e calma sob pressão', 'Cuidar da saúde mental equilibrando estudos, lazer e família']
     }
   }
 };
 
 /* ================= BANCO PROCEDURAL CAMBRIDGE / INFLUX (ZERO REPETIÇÃO, 0 TOKENS!) ================= */
 const INFLUX_OBJECTS = [
-  { sg: 'apple', pl: 'apples', art: 'an', ptSg: 'maçã', ptPl: 'maçãs', emoji: '🍎' },
-  { sg: 'book', pl: 'books', art: 'a', ptSg: 'livro', ptPl: 'livros', emoji: '📕' },
-  { sg: 'pencil', pl: 'pencils', art: 'a', ptSg: 'lápis', ptPl: 'lápis', emoji: '✏️' },
-  { sg: 'ball', pl: 'balls', art: 'a', ptSg: 'bola', ptPl: 'bolas', emoji: '⚽' },
-  { sg: 'cat', pl: 'cats', art: 'a', ptSg: 'gato', ptPl: 'gatos', emoji: '🐱' },
-  { sg: 'dog', pl: 'dogs', art: 'a', ptSg: 'cachorro', ptPl: 'cachorros', emoji: '🐶' },
-  { sg: 'star', pl: 'stars', art: 'a', ptSg: 'estrela', ptPl: 'estrelas', emoji: '⭐' },
-  { sg: 'flower', pl: 'flowers', art: 'a', ptSg: 'flor', ptPl: 'flores', emoji: '🌸' },
-  { sg: 'cupcake', pl: 'cupcakes', art: 'a', ptSg: 'bolinho', ptPl: 'bolinhos', emoji: '🧁' },
-  { sg: 'chair', pl: 'chairs', art: 'a', ptSg: 'cadeira', ptPl: 'cadeiras', emoji: '🪑' },
-  { sg: 'banana', pl: 'bananas', art: 'a', ptSg: 'banana', ptPl: 'bananas', emoji: '🍌' },
-  { sg: 'bird', pl: 'birds', art: 'a', ptSg: 'passarinho', ptPl: 'passarinhos', emoji: '🐦' },
-  { sg: 'car', pl: 'cars', art: 'a', ptSg: 'carrinho', ptPl: 'carrinhos', emoji: '🚗' },
-  { sg: 'teddy bear', pl: 'teddy bears', art: 'a', ptSg: 'ursinho', ptPl: 'ursinhos', emoji: '🧸' },
-  { sg: 'backpack', pl: 'backpacks', art: 'a', ptSg: 'mochila', ptPl: 'mochilas', emoji: '🎒' },
-  { sg: 'ruler', pl: 'rulers', art: 'a', ptSg: 'régua', ptPl: 'réguas', emoji: '📏' }
+  // Unit 3 — Fruits (8)
+  { sg: 'apple', pl: 'apples', art: 'an', ptSg: 'maçã', ptPl: 'maçãs', emoji: '🍎', group: 'fruit' },
+  { sg: 'banana', pl: 'bananas', art: 'a', ptSg: 'banana', ptPl: 'bananas', emoji: '🍌', group: 'fruit' },
+  { sg: 'pineapple', pl: 'pineapples', art: 'a', ptSg: 'abacaxi', ptPl: 'abacaxis', emoji: '🍍', group: 'fruit' },
+  { sg: 'orange', pl: 'oranges', art: 'an', ptSg: 'laranja', ptPl: 'laranjas', emoji: '🍊', group: 'fruit' },
+  { sg: 'grape', pl: 'grapes', art: 'a', ptSg: 'uva', ptPl: 'uvas', emoji: '🍇', group: 'fruit' },
+  { sg: 'watermelon', pl: 'watermelons', art: 'a', ptSg: 'melancia', ptPl: 'melancias', emoji: '🍉', group: 'fruit' },
+  { sg: 'strawberry', pl: 'strawberries', art: 'a', ptSg: 'morango', ptPl: 'morangos', emoji: '🍓', group: 'fruit' },
+  { sg: 'mango', pl: 'mangoes', art: 'a', ptSg: 'manga', ptPl: 'mangas', emoji: '🥭', group: 'fruit' },
+  // Unit 3 — Veggies (8)
+  { sg: 'tomato', pl: 'tomatoes', art: 'a', ptSg: 'tomate', ptPl: 'tomates', emoji: '🍅', group: 'veggie' },
+  { sg: 'broccoli', pl: 'broccoli', art: 'a', ptSg: 'brócolis', ptPl: 'brócolis', emoji: '🥦', group: 'veggie' },
+  { sg: 'potato', pl: 'potatoes', art: 'a', ptSg: 'batata', ptPl: 'batatas', emoji: '🥔', group: 'veggie' },
+  { sg: 'cucumber', pl: 'cucumbers', art: 'a', ptSg: 'pepino', ptPl: 'pepinos', emoji: '🥒', group: 'veggie' },
+  { sg: 'cabbage', pl: 'cabbages', art: 'a', ptSg: 'repolho', ptPl: 'repolhos', emoji: '🥬', group: 'veggie' },
+  { sg: 'lettuce', pl: 'lettuce', art: 'a', ptSg: 'alface', ptPl: 'alfaces', emoji: '🥗', group: 'veggie' },
+  { sg: 'eggplant', pl: 'eggplants', art: 'an', ptSg: 'berinjela', ptPl: 'berinjelas', emoji: '🍆', group: 'veggie' },
+  { sg: 'carrot', pl: 'carrots', art: 'a', ptSg: 'cenoura', ptPl: 'cenouras', emoji: '🥕', group: 'veggie' },
+  // Unit 4 — Toys (10)
+  { sg: 'bike', pl: 'bikes', art: 'a', ptSg: 'bicicleta', ptPl: 'bicicletas', emoji: '🚲', group: 'toy' },
+  { sg: 'stuffed animal', pl: 'stuffed animals', art: 'a', ptSg: 'bicho de pelúcia', ptPl: 'bichos de pelúcia', emoji: '🧸', group: 'toy' },
+  { sg: 'ball', pl: 'balls', art: 'a', ptSg: 'bola', ptPl: 'bolas', emoji: '⚽', group: 'toy' },
+  { sg: 'kite', pl: 'kites', art: 'a', ptSg: 'pipa', ptPl: 'pipas', emoji: '🪁', group: 'toy' },
+  { sg: 'puzzle', pl: 'puzzles', art: 'a', ptSg: 'quebra-cabeça', ptPl: 'quebra-cabeças', emoji: '🧩', group: 'toy' },
+  { sg: 'car', pl: 'cars', art: 'a', ptSg: 'carrinho', ptPl: 'carrinhos', emoji: '🚗', group: 'toy' },
+  { sg: 'doll', pl: 'dolls', art: 'a', ptSg: 'boneca', ptPl: 'bonecas', emoji: '🎎', group: 'toy' },
+  { sg: 'puppet', pl: 'puppets', art: 'a', ptSg: 'fantoche', ptPl: 'fantoches', emoji: '🦊', group: 'toy' },
+  { sg: 'skateboard', pl: 'skateboards', art: 'a', ptSg: 'skate', ptPl: 'skates', emoji: '🛹', group: 'toy' },
+  { sg: 'jump rope', pl: 'jump ropes', art: 'a', ptSg: 'corda de pular', ptPl: 'cordas de pular', emoji: '🪢', group: 'toy' }
 ];
 
 const SPANISH_OBJECTS = [

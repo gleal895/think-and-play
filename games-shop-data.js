@@ -4,8 +4,10 @@
    + ESTÚDIO AVATAR WORLD & LOJINHA DAS ESTRELINHAS (132 ITENS!)
    ========================================================================== */
 
-/* ================= 20 CRUZADINHAS PROGRESSIVAS (INGLÊS CAMBRIDGE, ESPANHOL, ESCOLA) ================= */
+/* ================= 22 CRUZADINHAS PROGRESSIVAS (INCL. BRINQUEDOS p. 91 & FRUTAS/VERDURAS U3!) ================= */
 const CROSSWORD_PUZZLES_V9 = [
+  { id: 'cw-u4-toys', cat: '🔥 Prova Sábado', title: 'Brinquedos da p. 91 (Unit 4!)', rows: 6, cols: 6, words: [{ num: 1, dir: 'H', r: 0, c: 0, answer: 'PUZZLE', clue: '🧩 Quebra-cabeça (p. 91, 6)', speak: 'Puzzle', lang: 'en-US' }, { num: 2, dir: 'V', r: 0, c: 0, answer: 'PUPPET', clue: '🦊 Fantoche (p. 91, 6)', speak: 'Puppet', lang: 'en-US' }, { num: 3, dir: 'H', r: 2, c: 0, answer: 'BIKE', clue: '🚲 Bicicleta (p. 91, 4)', speak: 'Bike', lang: 'en-US' }, { num: 4, dir: 'V', r: 2, c: 2, answer: 'KITE', clue: '🪁 Pipa (p. 91, 4)', speak: 'Kite', lang: 'en-US' }] },
+  { id: 'cw-u3-fv', cat: '🔥 Prova Sábado', title: 'Frutas & Verduras (Unit 3!)', rows: 6, cols: 6, words: [{ num: 1, dir: 'H', r: 0, c: 0, answer: 'TOMATO', clue: '🍅 Tomate (Unit 3, 6)', speak: 'Tomato', lang: 'en-US' }, { num: 2, dir: 'V', r: 0, c: 2, answer: 'MANGO', clue: '🥭 Manga (Unit 3, 5)', speak: 'Mango', lang: 'en-US' }, { num: 3, dir: 'H', r: 4, c: 0, answer: 'CARROT', clue: '🥕 Cenoura (Unit 3, 6)', speak: 'Carrot', lang: 'en-US' }] },
   { id: 'cw-1', cat: '🇺🇸 Inglês', title: 'Frutas, Cores & Brincadeiras', rows: 4, cols: 6, words: [{ num: 1, dir: 'H', r: 0, c: 0, answer: 'APPLE', clue: '🍎 Maçã em inglês (5)', speak: 'Apple', lang: 'en-US' }, { num: 2, dir: 'V', r: 0, c: 2, answer: 'PINK', clue: '🩷 Rosa em inglês (4)', speak: 'Pink', lang: 'en-US' }, { num: 3, dir: 'H', r: 3, c: 2, answer: 'KITE', clue: '🪁 Pipa em inglês (4)', speak: 'Kite', lang: 'en-US' }] },
   { id: 'cw-2', cat: '🇺🇸 Inglês', title: 'Animais & Céu', rows: 4, cols: 4, words: [{ num: 1, dir: 'H', r: 0, c: 0, answer: 'FISH', clue: '🐟 Peixe em inglês (4)', speak: 'Fish', lang: 'en-US' }, { num: 2, dir: 'V', r: 0, c: 2, answer: 'STAR', clue: '⭐ Estrela em inglês (4)', speak: 'Star', lang: 'en-US' }, { num: 3, dir: 'H', r: 2, c: 1, answer: 'CAT', clue: '🐱 Gato em inglês (3)', speak: 'Cat', lang: 'en-US' }] },
   { id: 'cw-3', cat: '🇺🇸 Inglês', title: 'Escola, Bola & Leão', rows: 4, cols: 4, words: [{ num: 1, dir: 'H', r: 0, c: 0, answer: 'BOOK', clue: '📚 Livro em inglês (4)', speak: 'Book', lang: 'en-US' }, { num: 2, dir: 'V', r: 0, c: 0, answer: 'BALL', clue: '⚽ Bola em inglês (4)', speak: 'Ball', lang: 'en-US' }, { num: 3, dir: 'H', r: 3, c: 0, answer: 'LION', clue: '🦁 Leão em inglês (4)', speak: 'Lion', lang: 'en-US' }] },
@@ -50,15 +52,19 @@ const LIZ_VISUAL_SEQUENCES_V9 = [
 /* ================= BANCO MULTILÍNGUE DE JOGOS (INGLÊS CAMBRIDGE + INFLUX + ESPANHOL DELE) ================= */
 const GAMES_VOCAB_BANK = {
   ester: [
-    // Prova inFlux (What / Is / This / That / These / Those / There is / There are)
-    { id: 'gv-inf-1', cat: 'influx', lang: 'en-US', emoji: '👆✏️', target: 'What is this?', pt: 'O que é isto? (1 perto)' },
-    { id: 'gv-inf-2', cat: 'influx', lang: 'en-US', emoji: '👉⭐', target: 'What is that?', pt: 'O que é aquilo? (1 longe)' },
-    { id: 'gv-inf-3', cat: 'influx', lang: 'en-US', emoji: '👆📚', target: 'What are these?', pt: 'O que são estes? (vários perto)' },
-    { id: 'gv-inf-4', cat: 'influx', lang: 'en-US', emoji: '👉🐦', target: 'What are those?', pt: 'O que são aqueles? (vários longe)' },
-    { id: 'gv-inf-5', cat: 'influx', lang: 'en-US', emoji: '🏠🐱', target: 'There is a cat.', pt: 'Há um gato. (1)' },
-    { id: 'gv-inf-6', cat: 'influx', lang: 'en-US', emoji: '🏠🐶🐶', target: 'There are two dogs.', pt: 'Há dois cachorros. (vários)' },
-    { id: 'gv-inf-7', cat: 'influx', lang: 'en-US', emoji: '📕', target: 'It is a book.', pt: 'É um livro. (1)' },
-    { id: 'gv-inf-8', cat: 'influx', lang: 'en-US', emoji: '🍎🍎🍎', target: 'They are apples.', pt: 'São maçãs. (várias)' },
+    // Prova inFlux Unit 3 & Unit 4 (Frutas, Verduras, Perto/Longe, Brinquedos, 11–20)
+    { id: 'gv-inf-1', cat: 'influx', lang: 'en-US', emoji: '👆🍆', target: 'This is an eggplant.', pt: 'Isto é uma berinjela. (1 perto)' },
+    { id: 'gv-inf-2', cat: 'influx', lang: 'en-US', emoji: '👉🍉', target: "That's a watermelon.", pt: 'Aquilo é uma melancia. (1 longe)' },
+    { id: 'gv-inf-3', cat: 'influx', lang: 'en-US', emoji: '👆🍇🍇', target: 'These are grapes.', pt: 'Estas são uvas. (várias perto)' },
+    { id: 'gv-inf-4', cat: 'influx', lang: 'en-US', emoji: '👉🍓🍓', target: 'Those are strawberries.', pt: 'Aqueles são morangos. (vários longe)' },
+    { id: 'gv-inf-5', cat: 'influx', lang: 'en-US', emoji: '👆🥔🥔', target: "What are these? They're potatoes.", pt: 'O que são estes? São batatas.' },
+    { id: 'gv-inf-6', cat: 'influx', lang: 'en-US', emoji: '🥦👎', target: "Do you like broccoli? No, I don't. Yuck!", pt: 'Você gosta de brócolis? Não! Eca!' },
+    { id: 'gv-inf-7', cat: 'influx', lang: 'en-US', emoji: '🎁🧸', target: "I have a present for you! It's a stuffed animal!", pt: 'Tenho um presente! É um bichinho de pelúcia!' },
+    { id: 'gv-inf-8', cat: 'influx', lang: 'en-US', emoji: '🦊2️⃣0️⃣', target: 'How many puppets do you have? I have twenty.', pt: 'Quantos fantoches você tem? Tenho vinte.' },
+    { id: 'gv-inf-9', cat: 'influx', lang: 'en-US', emoji: '🛹❓', target: 'Do you have a skateboard? Yes, I do.', pt: 'Você tem um skate? Sim, eu tenho.' },
+    { id: 'gv-inf-10', cat: 'influx', lang: 'en-US', emoji: '🪢', target: 'I have eleven jump ropes.', pt: 'Eu tenho onze cordas de pular.' },
+    { id: 'gv-inf-11', cat: 'influx', lang: 'en-US', emoji: '🧡🚗', target: 'I have an orange and yellow car.', pt: 'Eu tenho um carrinho laranja e amarelo.' },
+    { id: 'gv-inf-12', cat: 'influx', lang: 'en-US', emoji: '🎂7️⃣', target: "How old are you? I'm seven.", pt: 'Quantos anos você tem? Eu tenho sete.' },
     // Cambridge Starters / Conversa & Rotina
     { id: 'gv-en-1', cat: 'ingles', lang: 'en-US', emoji: '💧', target: 'Can I have water, please?', pt: 'Posso beber água, por favor?' },
     { id: 'gv-en-2', cat: 'ingles', lang: 'en-US', emoji: '🙏', target: 'Thank you so much!', pt: 'Muito obrigada!' },
@@ -110,13 +116,23 @@ const GAMES_VOCAB_BANK = {
 const MATCH_DECKS_V9 = {
   ester: [
     {
-      title: '🔥 Prova inFlux: Perto/Longe & Quantidades',
+      title: '🔥 Prova Sábado: Unit 3 (Perto/Longe & Frutas)',
       pairs: [
-        { id: 'mi1', left: '👆🍎 What is this?', leftSpeak: 'What is this?', leftLang: 'en-US', right: 'O que é isto? (1 perto)', rightSpeak: 'O que é isto? Uma coisa perto', rightLang: 'pt-BR' },
-        { id: 'mi2', left: '👉🌳 What is that?', leftSpeak: 'What is that?', leftLang: 'en-US', right: 'O que é aquilo? (1 longe)', rightSpeak: 'O que é aquilo? Uma coisa longe', rightLang: 'pt-BR' },
-        { id: 'mi3', left: '👆📚 What are these?', leftSpeak: 'What are these?', leftLang: 'en-US', right: 'O que são estes? (vários perto)', rightSpeak: 'O que são estes? Vários perto', rightLang: 'pt-BR' },
-        { id: 'mi4', left: '👉⭐ What are those?', leftSpeak: 'What are those?', leftLang: 'en-US', right: 'O que são aqueles? (vários longe)', rightSpeak: 'O que são aqueles? Vários longe', rightLang: 'pt-BR' },
-        { id: 'mi5', left: '🏠🐱🐱 There are two cats', leftSpeak: 'There are two cats', leftLang: 'en-US', right: 'Há dois gatos', rightSpeak: 'Há dois gatos', rightLang: 'pt-BR' }
+        { id: 'mi1', left: '👆🍆 This is an eggplant.', leftSpeak: 'This is an eggplant.', leftLang: 'en-US', right: 'Isto é uma berinjela (1 perto)', rightSpeak: 'Isto é uma berinjela, perto', rightLang: 'pt-BR' },
+        { id: 'mi2', left: "👉🍉 That's a watermelon.", leftSpeak: "That's a watermelon.", leftLang: 'en-US', right: 'Aquilo é uma melancia (1 longe)', rightSpeak: 'Aquilo é uma melancia, longe', rightLang: 'pt-BR' },
+        { id: 'mi3', left: '👆🍇 These are grapes.', leftSpeak: 'These are grapes.', leftLang: 'en-US', right: 'Estas são uvas (várias perto)', rightSpeak: 'Estas são uvas, perto', rightLang: 'pt-BR' },
+        { id: 'mi4', left: '👉🍓 Those are strawberries.', leftSpeak: 'Those are strawberries.', leftLang: 'en-US', right: 'Aqueles são morangos (longe)', rightSpeak: 'Aqueles são morangos, longe', rightLang: 'pt-BR' },
+        { id: 'mi5', left: "💬 They're carrots.", leftSpeak: "They're carrots.", leftLang: 'en-US', right: 'São cenouras (plural)', rightSpeak: 'São cenouras', rightLang: 'pt-BR' }
+      ]
+    },
+    {
+      title: '🎁 Prova Sábado: Unit 4 (Brinquedos & 11–20)',
+      pairs: [
+        { id: 'mu1', left: '🧸 A stuffed animal', leftSpeak: 'A stuffed animal', leftLang: 'en-US', right: 'Um bichinho de pelúcia', rightSpeak: 'Um bichinho de pelúcia', rightLang: 'pt-BR' },
+        { id: 'mu2', left: '🦊 A puppet', leftSpeak: 'A puppet', leftLang: 'en-US', right: 'Um fantoche', rightSpeak: 'Um fantoche', rightLang: 'pt-BR' },
+        { id: 'mu3', left: '🪢 A jump rope', leftSpeak: 'A jump rope', leftLang: 'en-US', right: 'Uma corda de pular', rightSpeak: 'Uma corda de pular', rightLang: 'pt-BR' },
+        { id: 'mu4', left: '🧩 A puzzle', leftSpeak: 'A puzzle', leftLang: 'en-US', right: 'Um quebra-cabeça', rightSpeak: 'Um quebra-cabeça', rightLang: 'pt-BR' },
+        { id: 'mu5', left: '🔢 Twelve / Twenty', leftSpeak: 'Twelve and twenty', leftLang: 'en-US', right: '12 (doze) / 20 (vinte)', rightSpeak: 'Doze e vinte', rightLang: 'pt-BR' }
       ]
     },
     {
@@ -203,7 +219,23 @@ const SHOP_CATEGORIES = [
 ];
 
 function buildShopCatalogV9() {
-  const mk = (id, cat, emoji, name, price, rarity, sound, extra = {}) => ({ id, cat, emoji, name, price, rarity, sound, ...extra });
+  /* Economia Reequilibrada v10.0:
+     - Comuns: 60–120 ⭐
+     - Raros: 200–380 ⭐
+     - Lendários: 500–850 ⭐
+     - Mundos Ilustrados Reais: 600–2.500 ⭐ (cenário real atrás do avatar!) */
+  const scalePrice = (rawPrice, rarity) => {
+    if (!rawPrice || rarity === 'starter') return 0;
+    if (rarity === 'comum') return Math.min(120, Math.max(60, Math.round(rawPrice * 3.5 / 10) * 10));
+    if (rarity === 'raro') return Math.min(380, Math.max(200, Math.round(rawPrice * 5.2 / 10) * 10));
+    if (rarity === 'lendario') return Math.min(850, Math.max(500, Math.round(rawPrice * 7.2 / 10) * 10));
+    return rawPrice;
+  };
+  const mk = (id, cat, emoji, name, price, rarity, sound, extra = {}) => ({
+    id, cat, emoji, name,
+    price: extra.exactPrice ? price : scalePrice(price, rarity),
+    rarity, sound, ...extra
+  });
 
   return [
     /* 1. 💇 PENTEADOS (18 itens) */
@@ -338,18 +370,13 @@ function buildShopCatalogV9() {
     mk('hs-26', 'house', '🚀', 'Mini Foguete', 80, 'lendario', 'Rumo à Lua e Marte!'),
     mk('hs-27', 'house', '🎠', 'Carrossel Miniatura', 100, 'lendario', 'Uma relíquia mágica na sua casinha!'),
 
-    /* 7. 🌍 MUNDOS / CENÁRIOS DE FUNDO ÉPICOS (12 itens — MAIS DIFÍCEIS DE CONQUISTAR!) */
-    mk('wd-1', 'world', '🏠', 'Quarto Aconchegante', 0, 'starter', 'Seu quartinho clássico e quentinho!', { starter: true, bgCss: 'linear-gradient(180deg, #E0F2FE 0%, #FDF2F8 58%, #FEF3C7 58%, #FDE68A 100%)' }),
-    mk('wd-2', 'world', '🌷', 'Jardim das Flores', 120, 'raro', 'Bem-vinda ao Jardim das Flores!', { bgCss: 'linear-gradient(180deg, #BAE6FD 0%, #DCFCE7 58%, #86EFAC 58%, #4ADE80 100%)' }),
-    mk('wd-3', 'world', '🧁', 'Confeitaria Mágica', 150, 'raro', 'Cheirinho de bolo na Confeitaria Mágica!', { bgCss: 'linear-gradient(180deg, #FCE7F3 0%, #FBCFE8 58%, #FED7AA 58%, #FDBA74 100%)' }),
-    mk('wd-4', 'world', '🏖️', 'Praia Tropical', 180, 'raro', 'Sol, mar e castelo de areia!', { bgCss: 'linear-gradient(180deg, #7DD3FC 0%, #38BDF8 54%, #FDE68A 54%, #FCD34D 100%)' }),
-    mk('wd-5', 'world', '📚', 'Biblioteca Secreta', 200, 'raro', 'Milhares de livros mágicos esperando por você!', { bgCss: 'linear-gradient(180deg, #FEF3C7 0%, #FDE68A 58%, #D6D3D1 58%, #A8A29E 100%)' }),
-    mk('wd-6', 'world', '🔬', 'Laboratório dos Inventores', 220, 'raro', 'Onde nascem as maiores invenções!', { bgCss: 'linear-gradient(180deg, #DBEAFE 0%, #E0E7FF 58%, #CBD5E1 58%, #94A3B8 100%)' }),
-    mk('wd-7', 'world', '🌲', 'Floresta Encantada', 250, 'lendario', 'Você desbloqueou a Floresta Encantada!', { bgCss: 'linear-gradient(180deg, #A7F3D0 0%, #6EE7B7 55%, #059669 55%, #065F46 100%)' }),
-    mk('wd-8', 'world', '🧜‍♀️', 'Reino do Fundo do Mar', 280, 'lendario', 'Corais brilhantes no Fundo do Mar!', { bgCss: 'linear-gradient(180deg, #67E8F9 0%, #06B6D4 58%, #0284C7 58%, #0369A1 100%)' }),
-    mk('wd-9', 'world', '❄️', 'Palácio de Gelo', 300, 'lendario', 'Cristais de neve no Palácio de Gelo!', { bgCss: 'linear-gradient(180deg, #F0F9FF 0%, #BAE6FD 58%, #E0E7FF 58%, #C7D2FE 100%)' }),
-    mk('wd-10', 'world', '☁️', 'Castelo nas Nuvens', 340, 'lendario', 'Acima do arco-íris no Castelo nas Nuvens!', { bgCss: 'linear-gradient(180deg, #DDD6FE 0%, #FBCFE8 55%, #FFFFFF 55%, #F1F5F9 100%)' }),
-    mk('wd-11', 'world', '🚀', 'Estação Espacial', 380, 'lendario', 'Conquista épica! Bem-vinda à Estação Espacial!', { bgCss: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 58%, #475569 58%, #334155 100%)', dark: true }),
-    mk('wd-12', 'world', '🌈', 'Mundo dos Sonhos Dourados', 420, 'lendario', 'O mundo mais raro de todo o Think and Play!', { bgCss: 'linear-gradient(180deg, #FEF08A 0%, #F9A8D4 50%, #C4B5FD 50%, #93C5FD 100%)' })
+    /* 7. 🌍 7 MUNDOS / CENÁRIOS ILUSTRADOS REAIS (FUNDO DO AVATAR NA HOME E NA CASINHA!) */
+    mk('wd-1', 'world', '🛏️', 'Quarto Mágico', 0, 'starter', 'Seu quarto mágico super aconchegante!', { starter: true, exactPrice: true, bgImg: './world-quarto.jpg', bgCss: 'linear-gradient(180deg, #E0F2FE 0%, #FDF2F8 100%)' }),
+    mk('wd-2', 'world', '🌻', 'Jardim Encantado', 600, 'raro', 'Bem-vinda ao Jardim Encantado cheio de flores e borboletas!', { exactPrice: true, bgImg: './world-jardim.jpg', bgCss: 'linear-gradient(180deg, #BAE6FD 0%, #DCFCE7 100%)' }),
+    mk('wd-3', 'world', '🧁', 'Confeitaria dos Sonhos', 900, 'raro', 'Cheirinho delicioso na Confeitaria dos Sonhos!', { exactPrice: true, bgImg: './world-confeitaria.jpg', bgCss: 'linear-gradient(180deg, #FCE7F3 0%, #FED7AA 100%)' }),
+    mk('wd-4', 'world', '🏖️', 'Praia Tropical', 1200, 'raro', 'Sol, mar azul e castelo de areia na Praia Tropical!', { exactPrice: true, bgImg: './world-praia.jpg', bgCss: 'linear-gradient(180deg, #7DD3FC 0%, #FDE68A 100%)' }),
+    mk('wd-5', 'world', '🌲', 'Floresta Mágica', 1500, 'lendario', 'Você desbloqueou a Floresta Mágica com vaga-lumes!', { exactPrice: true, bgImg: './world-floresta.jpg', bgCss: 'linear-gradient(180deg, #A7F3D0 0%, #059669 100%)' }),
+    mk('wd-6', 'world', '🏰', 'Castelo das Estrelas', 2000, 'lendario', 'Um castelo mágico acima das nuvens brilhantes!', { exactPrice: true, bgImg: './world-castelo.jpg', bgCss: 'linear-gradient(180deg, #DDD6FE 0%, #FBCFE8 100%)' }),
+    mk('wd-7', 'world', '🚀', 'Estação Espacial', 2500, 'lendario', 'Conquista épica! Bem-vinda à Estação Espacial!', { exactPrice: true, bgImg: './world-espaco.jpg', bgCss: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 100%)', dark: true })
   ];
 }

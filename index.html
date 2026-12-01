@@ -493,24 +493,231 @@
     }
     .hidden { display: none !important; }
 
+    /* ==================== v10.0: LOGIN SCREEN, KEYPADS, CENÁRIOS REAIS, NOVOS JOGOS ==================== */
+    .login-overlay {
+      position: fixed; inset: 0; z-index: 200; overflow-y: auto;
+      background: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 50%, #FEF3C7 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px 14px;
+    }
+    .login-card {
+      background: rgba(255,255,255,0.96); border: 3px solid #E2E8F0; border-radius: 28px;
+      max-width: 560px; width: 100%; padding: 26px 20px; text-align: center;
+      box-shadow: 0 24px 50px rgba(30,41,59,0.16);
+    }
+    .login-profiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 12px; }
+    .login-profile-btn {
+      background: #FFF; border: 3px solid #E2E8F0; border-radius: 22px; padding: 14px 10px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .login-profile-btn:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 22px rgba(79,70,229,0.16); }
+    .login-profile-btn img { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
+    .login-profile-btn.demo-card { border-color: #F59E0B; background: linear-gradient(180deg, #FFFBEB, #FFF); }
+    .login-profile-btn.demo-card img { border-color: #F59E0B; }
+    .pin-display-box {
+      background: #F8FAFC; border: 2.5px solid #CBD5E1; border-radius: 16px;
+      padding: 12px; margin: 10px auto 14px; font-size: 1.55em; font-weight: 900;
+      letter-spacing: 3px; color: var(--primary-dark); min-height: 58px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .numpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; max-width: 280px; margin: 0 auto 12px; }
+    .numpad-btn {
+      padding: 14px 8px; border-radius: 16px; border: 2px solid #CBD5E1; background: #FFF;
+      font-size: 1.3em; font-weight: 900; cursor: pointer; color: #0F172A;
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+    .numpad-btn:active { transform: translateY(2px); box-shadow: none; }
+    .numpad-btn.action-btn { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; font-size: 1.05em; }
+    .numpad-btn.ok-btn { background: #16A34A; color: #FFF; border-color: #15803D; font-size: 1.05em; box-shadow: 0 3px 0 #15803D; }
+    .emoji-pad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 0 auto 14px; }
+    .emoji-pad-btn {
+      padding: 16px 8px; border-radius: 20px; border: 3px solid #FBCFE8; background: #FFF;
+      font-size: 2.3em; cursor: pointer; box-shadow: 0 4px 0 #F9A8D4; transition: transform 0.12s;
+    }
+    .emoji-pad-btn:active { transform: scale(0.94); }
+
+    /* Cenários Ilustrados Reais atrás do Avatar (Home & Casinha!) */
+    .cantinho-banner.has-world-bg {
+      background-size: cover !important; background-position: center !important;
+      position: relative; overflow: hidden; border: 3px solid rgba(255,255,255,0.9);
+      min-height: 158px;
+    }
+    .cantinho-banner.has-world-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(15,23,42,0.58) 0%, rgba(15,23,42,0.28) 55%, rgba(15,23,42,0.45) 100%);
+      pointer-events: none;
+    }
+    .cantinho-banner.has-world-bg > * { position: relative; z-index: 2; }
+    .studio-stage.has-world-bg {
+      background-size: cover !important; background-position: center !important;
+      position: relative; overflow: hidden; min-height: 310px;
+    }
+    .studio-stage.has-world-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, rgba(15,23,42,0.22) 100%);
+      pointer-events: none;
+    }
+    .studio-stage.has-world-bg > * { position: relative; z-index: 2; }
+    .world-shop-thumb {
+      width: 100%; height: 64px; object-fit: cover; border-radius: 10px;
+      border: 2px solid rgba(15,23,42,0.12); margin-bottom: 2px;
+    }
+
+    /* Card Destaque Prova de Sábado */
+    .exam-hero-banner {
+      background: linear-gradient(135deg, #1D4ED8 0%, #7C3AED 55%, #DB2777 100%);
+      color: #FFF; border-radius: 22px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(79,70,229,0.26); border: 2.5px solid #FDE047;
+    }
+    .exam-progress-bar { background: rgba(255,255,255,0.28); height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .exam-progress-fill { background: #FDE047; height: 100%; transition: width 0.3s ease; }
+
+    /* Trimestres (12 Meses) */
+    .trimester-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .trimester-tab {
+      padding: 8px 6px; border-radius: 12px; border: 2px solid var(--card-border);
+      background: #F8FAFC; font-weight: 800; font-size: 0.78em; cursor: pointer; text-align: center;
+    }
+    .trimester-tab.active { background: var(--primary); color: #FFF; border-color: var(--primary-dark); }
+
+    /* Novos Jogos: Unscramble, Caça-Palavras & Diálogo */
+    .unscramble-tray {
+      min-height: 62px; padding: 10px; border-radius: 16px; border: 2.5px dashed var(--primary);
+      background: #F8FAFC; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 12px 0;
+    }
+    .unscramble-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+    .word-chip-btn {
+      padding: 10px 14px; border-radius: 14px; border: 2px solid #CBD5E1; background: #FFF;
+      font-weight: 900; font-size: 0.96em; cursor: pointer; color: #0F172A; box-shadow: 0 3px 0 #CBD5E1;
+    }
+    .word-chip-btn.placed { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; box-shadow: 0 3px 0 #93C5FD; }
+    .word-chip-btn.used { opacity: 0.35; pointer-events: none; }
+    .ws-grid { display: grid; gap: 4px; justify-content: center; margin: 12px auto; user-select: none; }
+    .ws-cell {
+      width: 38px; height: 38px; border-radius: 9px; border: 2px solid #CBD5E1; background: #FFF;
+      font-weight: 900; font-size: 1.02em; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: #1E293B;
+    }
+    .ws-cell.selected { background: #FEF08A; border-color: #CA8A04; transform: scale(1.06); }
+    .ws-cell.found { background: #BBF7D0; border-color: #16A34A; color: #14532D; }
+    .dialog-line-box {
+      background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px; padding: 10px 12px;
+      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .dialog-line-box.active-line { border-color: var(--primary); background: #EFF6FF; }
+    .dialog-blank-slot {
+      display: inline-block; min-width: 82px; padding: 3px 10px; border-radius: 999px;
+      border: 2px dashed #6366F1; background: #FFF; font-weight: 900; color: #1D4ED8; text-align: center;
+    }
+    .dialog-blank-slot.ok { border-style: solid; border-color: #16A34A; background: #DCFCE7; color: #166534; }
+
     @media (max-width: 520px) {
       header { position: static; padding: 10px 12px; }
       .worlds-grid { grid-template-columns: repeat(2, 1fr); }
       .memory-grid { grid-template-columns: repeat(3, 1fr); }
       .cw-cell { width: 39px; height: 39px; }
+      .ws-cell { width: 34px; height: 34px; font-size: 0.92em; }
       .avatar-frame { width: 116px; height: 116px; }
+      .login-profiles-grid { grid-template-columns: 1fr; }
+      .trimester-tabs { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
 
+  <!-- ==================== TELA INICIAL DE LOGIN COM SENHA (ESTER / LIZ / VISITANTE DEMO) ==================== -->
+  <div id="login-screen" class="login-overlay">
+    <div class="login-card">
+      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;">
+        <img src="./family-art.jpg" alt="Think &amp; Play" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2.5px solid var(--primary);" />
+        <h1 style="font-size:1.5em; color:var(--primary-dark);">✨ Think &amp; Play</h1>
+      </div>
+      <p id="login-subtitle" style="font-size:0.95em; color:var(--text-muted); font-weight:700;">Quem vai brincar e aprender hoje?</p>
+
+      <div id="login-step-choose">
+        <div class="login-profiles-grid">
+          <button type="button" class="login-profile-btn" onclick="openLoginAuth('ester')">
+            <img src="./avatar-ester.jpg" alt="Ester" />
+            <strong style="font-size:1.05em; color:#1E293B;">👧 Ester</strong>
+            <span style="font-size:0.76em; color:var(--text-muted); font-weight:700;">🔐 Senha numérica</span>
+          </button>
+          <button type="button" class="login-profile-btn" onclick="openLoginAuth('liz')">
+            <img src="./avatar-liz.jpg" alt="Liz" />
+            <strong style="font-size:1.05em; color:#1E293B;">🧒 Liz</strong>
+            <span style="font-size:0.76em; color:var(--text-muted); font-weight:700;">🦋 Senha de emojis</span>
+          </button>
+          <button type="button" class="login-profile-btn demo-card" onclick="openDemoPicker()">
+            <img src="./avatar-demo.jpg" alt="Visitante Demo" />
+            <strong style="font-size:1.05em; color:#92400E;">✨ Visitante</strong>
+            <span style="font-size:0.76em; color:#B45309; font-weight:800;">Demo grátis (sem senha)</span>
+          </button>
+        </div>
+        <button type="button" class="audio-btn audio-btn-mini" data-speak="Bem-vindos ao Think and Play! Toque na sua fotinha para entrar!" data-lang="pt-BR">🔊 Ouvir boas-vindas</button>
+      </div>
+
+      <div id="login-step-ester" class="hidden">
+        <img src="./avatar-ester.jpg" alt="Ester" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid var(--primary); margin-top:8px;" />
+        <h3 style="color:var(--primary-dark); margin-top:6px;">🔐 Senha da Ester</h3>
+        <p style="font-size:0.84em; color:var(--text-muted);">Digite sua data de aniversário (8 números)</p>
+        <div id="ester-pin-display" class="pin-display-box">_ _ / _ _ / _ _ _ _</div>
+        <div class="numpad-grid">
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('1')">1</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('2')">2</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('3')">3</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('4')">4</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('5')">5</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('6')">6</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('7')">7</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('8')">8</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('9')">9</button>
+          <button type="button" class="numpad-btn action-btn" onclick="clearEsterPin()">⌫ Apagar</button>
+          <button type="button" class="numpad-btn" onclick="tapEsterDigit('0')">0</button>
+          <button type="button" class="numpad-btn ok-btn" onclick="submitEsterPin()">🔓 Entrar</button>
+        </div>
+        <button type="button" class="btn-outline" onclick="backToLoginChoose()">← Voltar</button>
+      </div>
+
+      <div id="login-step-liz" class="hidden">
+        <img src="./avatar-liz.jpg" alt="Liz" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid #EC4899; margin-top:8px;" />
+        <h3 style="color:#BE185D; margin-top:6px;">🦋 Senha Mágica da Liz</h3>
+        <p style="font-size:0.88em; color:var(--text-muted);">Toque nos <strong>3 desenhinhos secretos</strong> na ordem!</p>
+        <div id="liz-pin-display" class="pin-display-box" style="font-size:2em; letter-spacing:10px;">⬜ ⬜ ⬜</div>
+        <div id="liz-emoji-pad" class="emoji-pad-grid"></div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn-outline" onclick="clearLizPin()">🔄 Apagar</button>
+          <button type="button" class="audio-btn audio-btn-mini" data-speak="Oi Liz! Toque nos três desenhinhos secretos para entrar!" data-lang="pt-BR">🔊 Ouvir</button>
+          <button type="button" class="btn-outline" onclick="backToLoginChoose()">← Voltar</button>
+        </div>
+      </div>
+
+      <div id="login-step-demo" class="hidden">
+        <img src="./avatar-demo.jpg" alt="Demo" style="width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #F59E0B; margin-top:8px;" />
+        <h3 style="color:#92400E; margin-top:6px;">✨ Modo Visitante (Demo)</h3>
+        <p style="font-size:0.85em; color:var(--text-muted); margin-bottom:12px;">Escolha uma faixa etária para testar o Think &amp; Play com <strong>300 ⭐ de demonstração</strong> (100% isolado, sem alterar dados da família!):</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+          <button type="button" class="login-profile-btn demo-card" onclick="startDemoProfile('demo7')">
+            <span style="font-size:2.2em;">👧</span>
+            <strong>Demo 7 anos</strong>
+            <span style="font-size:0.75em; color:#78350F;">1º–2º ano • Inglês, Jogos &amp; Trilhas</span>
+          </button>
+          <button type="button" class="login-profile-btn demo-card" onclick="startDemoProfile('demo4')">
+            <span style="font-size:2.2em;">🧒</span>
+            <strong>Demo 4 anos</strong>
+            <span style="font-size:0.75em; color:#78350F;">Pré-escola • Áudio &amp; Tartaruga</span>
+          </button>
+        </div>
+        <button type="button" class="btn-outline" onclick="backToLoginChoose()">← Voltar</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="brand-row">
       <div class="brand-pill" onclick="showHomeView()">
-        <img src="./family-art.jpg" alt="Think &amp; Play" class="brand-avatar" />
+        <img id="brand-header-img" src="./family-art.jpg" alt="Think &amp; Play" class="brand-avatar" />
         <span class="brand-title">✨ Think &amp; Play</span>
       </div>
-      <div class="profile-switcher">
+      <div id="family-profile-switcher" class="profile-switcher">
         <button id="btn-ester" type="button" class="profile-btn active" onclick="requestProfileSwitch('ester')">
           <img src="./avatar-ester.jpg" alt="Ester" /> Ester (<span id="hdr-age-ester">7</span>a)
         </button>
@@ -518,12 +725,17 @@
           <img src="./avatar-liz.jpg" alt="Liz" /> Liz (<span id="hdr-age-liz">4</span>a)
         </button>
       </div>
+      <div id="demo-profile-switcher" class="profile-switcher hidden">
+        <button id="btn-demo7" type="button" class="profile-btn active" onclick="startDemoProfile('demo7')">👧 Demo 7a</button>
+        <button id="btn-demo4" type="button" class="profile-btn" onclick="startDemoProfile('demo4')">🧒 Demo 4a</button>
+      </div>
     </div>
     <div class="header-stats">
       <span id="sync-status-pill" class="sync-pill hidden">☁️ Sincronizado</span>
       <button id="btn-install-pwa" type="button" class="install-btn hidden" onclick="triggerPWAInstall()">📲 Instalar</button>
       <span id="star-counter" class="star-badge">⭐ 0 estrelas</span>
-      <button type="button" class="dad-gate-btn" onclick="openDadGate()">🔒 Modo Papai</button>
+      <button type="button" class="dad-gate-btn" style="background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE;" onclick="openLoginScreen()">🔄 Trocar</button>
+      <button id="btn-dad-gate" type="button" class="dad-gate-btn" onclick="openDadGate()">🔒 Papai</button>
     </div>
   </header>
 
@@ -568,34 +780,47 @@
         <div id="today-steps-grid" class="today-steps-grid"></div>
       </div>
 
-      <!-- Atalhos Especiais: Prova inFlux (Ester) + Simulado Semanal -->
+      <!-- Atalhos Especiais: Trilha Especial Prova de Sábado (Ester) + Simulado Semanal -->
+      <div id="exam-saturday-card" class="exam-hero-banner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:210px;">
+            <span style="font-size:0.74em; font-weight:900; background:#FDE047; color:#713F12; padding:3px 9px; border-radius:999px;">🔥 ESPECIAL PROVA DE SÁBADO • inFlux Book 1</span>
+            <h3 style="font-size:1.14em; margin-top:6px;">🏆 Missão Prova de Sábado (Unit 3 &amp; Unit 4)</h3>
+            <p id="exam-hero-sub" style="font-size:0.84em; opacity:0.95; margin-top:3px;">Frutas &amp; Verduras, Perto/Longe (This/That/These/Those), Brinquedos, 11–20 + Simulado Oficial!</p>
+          </div>
+          <button type="button" class="games-entry-btn btn-pulse" style="background:#FDE047; color:#713F12;" onclick="openExamTrackView()">🚀 Abrir Trilha da Prova</button>
+        </div>
+        <div class="exam-progress-bar"><div id="exam-progress-fill" class="exam-progress-fill" style="width:0%;"></div></div>
+        <div id="exam-progress-label" style="font-size:0.8em; font-weight:800; opacity:0.95;">0 de 8 etapas concluídas • Sem limite diário para revisar antes de sábado!</div>
+      </div>
+
       <div class="special-row">
         <div id="influx-quick-card" class="special-banner special-influx">
           <div>
-            <strong style="font-size:1.02em;">🔥 Revisão Prova inFlux</strong>
-            <p style="font-size:0.82em; opacity:0.95; margin-top:3px;">Treino visual de <strong>What / Is / This / That / These / Those / There is / There are</strong>!</p>
+            <strong style="font-size:1.02em;">🧩 Jogos da Prova inFlux</strong>
+            <p style="font-size:0.82em; opacity:0.95; margin-top:3px;">Desembaralhe Frases (p. 108), Caça-Palavras &amp; Diálogo Perto/Longe!</p>
           </div>
-          <button type="button" class="games-entry-btn" onclick="startInfluxExamTrainer()">🎯 Treinar Prova Agora</button>
+          <button type="button" class="games-entry-btn" onclick="openGamesHub(); startUnscrambleGame();">🧩 Treinar Agora</button>
         </div>
         <div id="simulado-card" class="special-banner special-simulado">
           <div>
             <strong style="font-size:1.02em;">📝 Simulado da Semana</strong>
-            <p id="simulado-desc" style="font-size:0.82em; opacity:0.95; margin-top:3px;">Todas as 6 matérias juntas valendo até +100 ⭐!</p>
+            <p id="simulado-desc" style="font-size:0.82em; opacity:0.95; margin-top:3px;">Todas as 7 matérias juntas valendo até +100 ⭐!</p>
           </div>
           <button id="btn-start-simulado" type="button" class="games-entry-btn" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
         </div>
       </div>
 
-      <!-- 4º 🏠 CASINHA & 🛍️ LOJINHA DAS ESTRELINHAS (AVATAR REAL DA LOGO!) -->
-      <div class="cantinho-banner">
+      <!-- 4º 🏠 CASINHA & 🛍️ LOJINHA DAS ESTRELINHAS (CENÁRIO ILUSTRADO REAL ATRÁS DO AVATAR!) -->
+      <div id="home-cantinho-banner" class="cantinho-banner has-world-bg">
         <div class="cantinho-preview">
           <div class="cantinho-avatar-thumb">
             <img id="home-avatar-img" src="./avatar-ester.jpg" alt="Meu Avatar" />
             <span id="home-avatar-hat" class="cantinho-mini-hat">🎀</span>
           </div>
           <div>
-            <h3 id="home-cantinho-title" style="font-size:1.06em; margin-bottom:2px;">🏠 Minha Casinha &amp; Lojinha</h3>
-            <p id="home-cantinho-sub" style="font-size:0.82em; opacity:0.95;">Roupas, penteados, maquiagem, pets, móveis e Mundos Raros!</p>
+            <h3 id="home-cantinho-title" style="font-size:1.06em; margin-bottom:2px; text-shadow:0 1px 4px rgba(0,0,0,0.45);">🏠 Minha Casinha &amp; Lojinha</h3>
+            <p id="home-cantinho-sub" style="font-size:0.82em; opacity:0.98; text-shadow:0 1px 3px rgba(0,0,0,0.45);">Roupas, penteados, maquiagem, pets, móveis e 7 Mundos Ilustrados!</p>
             <div id="home-mystery-pill" class="mystery-pill hidden">🎁 Caixa Surpresa pronta!</div>
           </div>
         </div>
@@ -605,11 +830,11 @@
         </div>
       </div>
 
-      <!-- 5º 🗺️ EXPLORAR POR TEMA — ESTUDO PARALELO (6 MUNDOS • 1 MISSÃO/DIA POR TEMA) -->
+      <!-- 5º 🗺️ EXPLORAR POR TEMA — 7 MUNDOS × 12 MESES! -->
       <div class="card">
-        <div class="section-title">🗺️ Explorar por Tema (Estudo Paralelo)</div>
+        <div class="section-title">🗺️ Explorar por Tema (7 Mundos • Trilha 12 Meses)</div>
         <p style="font-size:0.84em; color:var(--text-muted); margin-bottom:8px;">
-          Quer ganhar mais estrelinhas para a Lojinha? Faça <strong>1 missão por dia</strong> em cada um dos 6 mundos e acompanhe sua trilha!
+          Cada um dos <strong>7 mundos</strong> (incluindo <strong>💛 Emoções &amp; Mente Saudável</strong>) tem <strong>48 missões progressivas para o ano inteiro</strong>!
         </p>
         <div id="worlds-grid" class="worlds-grid"></div>
       </div>
@@ -618,10 +843,20 @@
       <div class="games-entry-banner">
         <div>
           <h3>🎮 Oficina de Jogos</h3>
-          <p style="font-size:0.86em; opacity:0.95;">20 Cruzadinhas, Listen &amp; Point, Memória, Flashcards e Ligar os Pontos — ganhe estrelas sem chutar!</p>
+          <p style="font-size:0.86em; opacity:0.95;">Caça-Palavras, Desembaralhe a Frase, Complete o Diálogo, 22 Cruzadinhas, Memória, Flashcards e mais!</p>
         </div>
         <button type="button" class="games-entry-btn" onclick="openGamesHub()">🎮 Abrir Jogos</button>
       </div>
+    </section>
+
+    <!-- ==================== 1B. EXAM TRACK VIEW (TRILHA ESPECIAL PROVA DE SÁBADO) ==================== -->
+    <section id="exam-view" class="hidden">
+      <div class="focus-top-bar">
+        <button type="button" class="focus-close-btn" onclick="showHomeView()">←</button>
+        <strong style="flex:1; color:var(--primary-dark);">🏆 Missão Prova de Sábado (inFlux)</strong>
+        <span id="exam-star-pill" class="star-badge">⭐ 0</span>
+      </div>
+      <div id="exam-content" class="card"></div>
     </section>
 
     <!-- ==================== 2. WORLD TRAIL VIEW (TRILHA VISUAL COM CADEADOS) ==================== -->
@@ -666,6 +901,19 @@
       <div id="games-content" class="card"></div>
     </section>
   </main>
+
+  <!-- ==================== MODAL CONFIRMAÇÃO DE COMPRA NA LOJINHA (v10.0) ==================== -->
+  <div id="buy-confirm-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:410px; text-align:center;">
+      <div id="buy-confirm-preview" style="font-size:3.2em; margin-bottom:6px;">🛍️</div>
+      <h3 id="buy-confirm-title" style="color:var(--primary-dark); margin-bottom:6px;">Confirmar Compra?</h3>
+      <p id="buy-confirm-desc" style="font-size:0.95em; color:#334155; font-weight:700; margin-bottom:14px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" style="background:#16A34A; flex:1; min-width:140px;" onclick="confirmBuyPendingItem()">✅ Sim, comprar!</button>
+        <button type="button" class="danger-btn" style="flex:1; min-width:120px; padding:12px 14px;" onclick="closeBuyConfirmModal()">❌ Cancelar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL PIN DE SEGURANÇA DO PERFIL ==================== -->
   <div id="pin-modal" class="modal-backdrop">
@@ -716,17 +964,22 @@
           </label>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div>
-              <label style="font-size:0.78em; font-weight:700;">PIN Ester (padrão 0408):</label>
-              <input type="text" id="pin-ester-input" class="dad-field" maxlength="6" />
+              <label style="font-size:0.78em; font-weight:700;">PIN Ester (padrão 04082019):</label>
+              <input type="text" id="pin-ester-input" class="dad-field" maxlength="10" />
             </div>
             <div>
-              <label style="font-size:0.78em; font-weight:700;">PIN Liz (padrão 2803):</label>
-              <input type="text" id="pin-liz-input" class="dad-field" maxlength="6" />
+              <label style="font-size:0.78em; font-weight:700;">Emojis Liz (padrão 🦋🌈⭐):</label>
+              <input type="text" id="pin-liz-input" class="dad-field" maxlength="12" />
             </div>
           </div>
+          <div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.8em; color:#78350F;">
+            <strong>✨ Link Visitante/Demo para compartilhar:</strong><br/>
+            <code>https://gleal895.github.io/think-and-play/?demo=1</code>
+          </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" onclick="savePinSettings()">💾 Salvar PINs</button>
-            <button type="button" class="btn-outline" onclick="lockProfilesNow()">🔒 Trancar Perfis Agora</button>
+            <button type="button" class="btn-secondary" onclick="savePinSettings()">💾 Salvar Senhas</button>
+            <button type="button" class="btn-outline" onclick="copyDemoLink()">📋 Copiar Link Demo</button>
+            <button type="button" class="btn-outline" onclick="lockProfilesNow()">🔒 Voltar p/ Tela Inicial</button>
           </div>
         </div>
 
@@ -795,23 +1048,32 @@
 
   <script src="./curriculum-languages.js"></script>
   <script src="./curriculum-core.js"></script>
+  <script src="./curriculum-v10-expansion.js"></script>
   <script src="./games-shop-data.js"></script>
   <script>
-    const STORAGE_KEY = 'think_and_play_v90';
-    const LEGACY_KEYS = ['think_and_play_v80', 'think_and_play_v76', 'think_and_play_v75'];
+    const STORAGE_KEY = 'think_and_play_v100';
+    const LEGACY_KEYS = ['think_and_play_v90', 'think_and_play_v80', 'think_and_play_v76', 'think_and_play_v75'];
     const SYNC_CFG_KEY = 'think_and_play_sync_cfg';
     const VOICE_PREF_KEY = 'think_and_play_voice_prefs';
+    const RESET_EPOCH = 10; // Reset limpo v10.0 para Ester e Liz (local + nuvem)!
+    const DAILY_GAME_STAR_CAP = 40;
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     const ALL_LESSONS = getAllLessonsV9();
     const SHOP_CATALOG = buildShopCatalogV9();
 
-    let unlockedSessionProfiles = { ester: true, liz: true }; // Destrava a sessão atual ao digitar PIN
+    let unlockedSessionProfiles = { ester: false, liz: false };
     let isGuestSession = false;
+    let demoAgeProfile = 'demo7'; // 'demo7' | 'demo4'
+    let demoProfilesMemory = null;
     let pendingPinProfile = null;
+    let pendingBuyItemId = null;
+    let esterPinBuffer = '';
+    let lizPinBuffer = [];
     let activeWorldId = null;
+    let activeTrimester = 1;
     let studioMode = 'casinha'; // 'casinha' | 'loja'
-    let studioCat = 'hair';
+    let studioCat = 'world';
     let lastRoomMessage = '';
     let gateExpectedAnswer = 0;
     let activeSpeechBtn = null;
@@ -851,6 +1113,10 @@
       return copy;
     }
 
+    function isYoungProfile(pid = state?.activeProfile) {
+      return pid === 'liz' || pid === 'demo4';
+    }
+
     function getDefaultAvatarV9() {
       const starters = SHOP_CATALOG.filter(i => i.starter);
       return {
@@ -862,32 +1128,34 @@
         pet: 'pt-1',
         house: ['hs-1'],
         world: 'wd-1',
-        mysteryBoxes: 1 // 1 caixa de boas-vindas; depois máx 1/dia ao bater Meta 2/2!
+        mysteryBoxes: 0
       };
     }
 
     function getDefaultProfileV9(pid) {
-      const meta = PROFILE_META[pid];
+      const meta = PROFILE_META[pid] || PROFILE_META.ester;
+      const isDemo = Boolean(meta.isDemo);
       return {
         name: meta.name,
         birthDate: meta.birthDate,
         pin: meta.defaultPin,
-        stars: 0,
+        stars: isDemo ? 300 : 0,
         gamesPlayed: 0,
+        dailyGameStars: {}, // { 'YYYY-MM-DD': number } — teto +40 ⭐/dia nos jogos livres!
         streak: 0,
         lastActiveDate: '',
         lastDailyMissionDate: '',
         lastDailyReviewDate: '',
         lastDailyBoxDate: '',
-        dailyWorldDone: {}, // { 'YYYY-MM-DD': { ingles: true, ... } }
-        weeklyDaysDone: [], // ['YYYY-MM-DD', ...] na semana atual
+        dailyWorldDone: {},
+        weeklyDaysDone: [],
         weeklyKey: getWeekKey(),
         weeklyMaxBonusClaimed: false,
         lastSimuladoWeek: '',
         simuladoHistory: [],
-        rewardText: pid === 'ester' ? 'Escolher o filme da noite com pipoca' : 'Escolher a brincadeira no parque',
-        completedLessonIds: [], // Trilha progressiva: começa no Nível 1 e vai desbloqueando!
-        lessonStatus: {}, // { [lessonId]: { status: 'green'|'yellow'|'red', nextReviewAt } }
+        rewardText: pid === 'ester' ? 'Escolher o filme da noite com pipoca' : (pid === 'liz' ? 'Escolher a brincadeira no parque' : 'Vale-recompensa de demonstração'),
+        completedLessonIds: [],
+        lessonStatus: {},
         seenQuestionIds: [],
         weakItems: [],
         checkedMilestones: {},
@@ -898,10 +1166,11 @@
 
     function getDefaultState() {
       return {
-        version: 9.0,
+        version: 10.0,
+        resetEpoch: RESET_EPOCH,
         updatedAt: Date.now(),
         activeProfile: 'ester',
-        pinLockEnabled: true, // Ativo por padrão para proteger Ester (0408) e Liz (2803) no link compartilhado!
+        pinLockEnabled: true,
         profiles: {
           ester: getDefaultProfileV9('ester'),
           liz: getDefaultProfileV9('liz')
@@ -912,8 +1181,15 @@
     function upgradeStateToV9(parsed) {
       const def = getDefaultState();
       if (!parsed || !parsed.profiles || !parsed.profiles.ester || !parsed.profiles.liz) return def;
+      // Reset limpo v10.0 solicitado para Ester e Liz (ignora estados antigos com resetEpoch < 10!)
+      if ((Number(parsed.resetEpoch) || 0) < RESET_EPOCH) {
+        def.profiles.ester.rewardText = parsed.profiles.ester.rewardText || def.profiles.ester.rewardText;
+        def.profiles.liz.rewardText = parsed.profiles.liz.rewardText || def.profiles.liz.rewardText;
+        return def;
+      }
       const out = {
-        version: 9.0,
+        version: 10.0,
+        resetEpoch: RESET_EPOCH,
         updatedAt: parsed.updatedAt || Date.now(),
         activeProfile: parsed.activeProfile === 'liz' ? 'liz' : 'ester',
         pinLockEnabled: typeof parsed.pinLockEnabled === 'boolean' ? parsed.pinLockEnabled : true,
@@ -932,6 +1208,7 @@
           pin: old.pin || base.pin,
           stars: Number(old.stars) || 0,
           gamesPlayed: Number(old.gamesPlayed) || 0,
+          dailyGameStars: old.dailyGameStars && typeof old.dailyGameStars === 'object' ? old.dailyGameStars : {},
           streak: Number(old.streak) || 0,
           lastActiveDate: old.lastActiveDate || '',
           lastDailyMissionDate: old.lastDailyMissionDate || '',
@@ -958,16 +1235,9 @@
 
     function loadState() {
       try {
-        let raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          for (const lk of LEGACY_KEYS) {
-            const lRaw = localStorage.getItem(lk);
-            if (lRaw) {
-              const upgraded = upgradeStateToV9(JSON.parse(lRaw));
-              saveState(upgraded, true);
-              return upgraded;
-            }
-          }
+          // v10.0: reset limpo para Ester e Liz (sem importar estrelas antigas da v9)
           const def = getDefaultState();
           saveState(def, true);
           return def;
@@ -979,10 +1249,20 @@
     }
 
     function saveState(st, skipCloudPush = false) {
+      if (isGuestSession) return; // Modo Visitante/Demo nunca altera localStorage nem nuvem!
       try {
-        st.version = 9.0;
-        st.updatedAt = Date.now();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        const clean = {
+          version: 10.0,
+          resetEpoch: RESET_EPOCH,
+          updatedAt: Date.now(),
+          activeProfile: st.activeProfile === 'liz' ? 'liz' : 'ester',
+          pinLockEnabled: Boolean(st.pinLockEnabled),
+          profiles: { ester: st.profiles.ester, liz: st.profiles.liz }
+        };
+        st.version = 10.0;
+        st.resetEpoch = RESET_EPOCH;
+        st.updatedAt = clean.updatedAt;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
         if (!skipCloudPush) scheduleCloudPush();
       } catch (e) {}
     }
@@ -990,11 +1270,6 @@
     let state = loadState();
     let activeSession = null;
     let gameState = null;
-
-    if (state.pinLockEnabled) {
-      unlockedSessionProfiles = { ester: false, liz: false };
-      unlockedSessionProfiles[state.activeProfile] = true;
-    }
 
     /* ==================== HUMOR & SAÚDE DO AVATAR POR STREAK ==================== */
     function getAvatarHealthInfo(prof) {
@@ -1219,7 +1494,7 @@
       if (!('speechSynthesis' in window)) { if (btnEl) restoreSpeechButton(btnEl); return; }
       const u = new SpeechSynthesisUtterance(cleanText);
       u.lang = normLang;
-      u.rate = customRate || (state.activeProfile === 'liz' ? 0.82 : 0.92);
+      u.rate = customRate || (isYoungProfile() ? 0.82 : 0.92);
       const v = pickBestVoice(normLang);
       if (v) u.voice = v;
       if (btnEl) {
@@ -1242,10 +1517,10 @@
 
       const normLang = normalizeLang(lang);
       const cacheKey = `${normLang}|${cleanText.toLowerCase()}`;
-      const playbackRate = customRate ? Math.max(0.65, Math.min(1.0, customRate)) : (state.activeProfile === 'liz' ? 0.90 : 1.0);
+      const playbackRate = customRate ? Math.max(0.65, Math.min(1.0, customRate)) : (isYoungProfile() ? 0.90 : 1.0);
       const prefs = loadVoicePrefs();
       const cfg = loadSyncCfg();
-      const useNeural = prefs.neuralEnabled !== false && Boolean(cfg.url && cfg.code);
+      const useNeural = !isGuestSession && prefs.neuralEnabled !== false && Boolean(cfg.url && cfg.code);
 
       if (useNeural && cleanText.length <= 260) {
         const cached = await idbGetAudio(cacheKey);
@@ -1269,7 +1544,7 @@
     }
 
     function renderAudioPair(speak, lang = 'pt-BR', label = '🔊 Ouvir', showTurtle = null) {
-      const isLiz = state.activeProfile === 'liz';
+      const isLiz = isYoungProfile();
       const turtleOn = showTurtle === null ? isLiz : showTurtle;
       return `
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center;">
@@ -1296,19 +1571,33 @@
 
     function updateStarCounter() {
       const prof = state.profiles[state.activeProfile];
+      if (!prof) return;
       const txt = `⭐ ${prof.stars} estrelas`;
       document.getElementById('star-counter').textContent = txt;
-      ['world-star-pill', 'room-star-pill', 'focus-star-pill', 'games-star-pill'].forEach(id => {
+      ['world-star-pill', 'exam-star-pill', 'room-star-pill', 'focus-star-pill', 'games-star-pill'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = `⭐ ${prof.stars}`;
       });
-      document.getElementById('hdr-age-ester').textContent = calcAgeFromDOB(state.profiles.ester.birthDate);
-      document.getElementById('hdr-age-liz').textContent = calcAgeFromDOB(state.profiles.liz.birthDate);
+      if (state.profiles.ester) document.getElementById('hdr-age-ester').textContent = calcAgeFromDOB(state.profiles.ester.birthDate);
+      if (state.profiles.liz) document.getElementById('hdr-age-liz').textContent = calcAgeFromDOB(state.profiles.liz.birthDate);
     }
 
-    function addStars(amount, countGame = false) {
+    function addStars(amount, countGame = false, fromGame = true) {
       const prof = state.profiles[state.activeProfile];
-      prof.stars = Math.max(0, (prof.stars || 0) + amount);
+      if (!prof) return;
+      let grant = amount;
+      if (fromGame && amount > 0) {
+        const today = getTodayStr();
+        if (!prof.dailyGameStars || typeof prof.dailyGameStars !== 'object') prof.dailyGameStars = {};
+        const earnedToday = Number(prof.dailyGameStars[today]) || 0;
+        const remaining = Math.max(0, DAILY_GAME_STAR_CAP - earnedToday);
+        grant = Math.min(amount, remaining);
+        prof.dailyGameStars[today] = earnedToday + grant;
+        if (remaining <= 0 && countGame) {
+          showToast(`🎉 Você já ganhou todas as ${DAILY_GAME_STAR_CAP} ⭐ de jogos hoje! Continue jogando por diversão ou faça missões nas Trilhas!`);
+        }
+      }
+      prof.stars = Math.max(0, (prof.stars || 0) + grant);
       if (countGame) prof.gamesPlayed = (prof.gamesPlayed || 0) + 1;
       saveState(state);
       updateStarCounter();
@@ -1335,58 +1624,172 @@
       }
     }
 
-    function requestProfileSwitch(pid) {
-      if (pid === state.activeProfile && unlockedSessionProfiles[pid]) return;
-      if (state.pinLockEnabled && !unlockedSessionProfiles[pid]) {
-        pendingPinProfile = pid;
-        const meta = PROFILE_META[pid];
-        document.getElementById('pin-avatar-img').src = meta.avatarImg;
-        document.getElementById('pin-modal-title').textContent = `🔐 Senha de ${meta.name}`;
-        document.getElementById('pin-input').value = '';
-        document.getElementById('pin-modal').classList.add('open');
-        setTimeout(() => document.getElementById('pin-input').focus(), 60);
+    /* ==================== TELA INICIAL DE LOGIN (PIN ESTER / EMOJIS LIZ / VISITANTE DEMO) ==================== */
+    function openLoginScreen() {
+      stopAllSpeech();
+      activeSession = null; gameState = null; activeWorldId = null;
+      backToLoginChoose();
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function backToLoginChoose() {
+      esterPinBuffer = '';
+      lizPinBuffer = [];
+      ['login-step-choose', 'login-step-ester', 'login-step-liz', 'login-step-demo'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      document.getElementById('login-step-choose').classList.remove('hidden');
+      document.getElementById('login-subtitle').textContent = 'Quem vai brincar e aprender hoje?';
+    }
+
+    function openLoginAuth(pid) {
+      if (!state.pinLockEnabled || unlockedSessionProfiles[pid]) {
+        isGuestSession = false;
+        document.getElementById('login-screen').classList.add('hidden');
+        switchProfile(pid);
         return;
       }
-      switchProfile(pid);
-    }
-
-    function submitProfilePin() {
-      if (!pendingPinProfile) return;
-      const entered = (document.getElementById('pin-input').value || '').trim();
-      const expected = state.profiles[pendingPinProfile].pin || PROFILE_META[pendingPinProfile].defaultPin;
-      if (entered === expected) {
-        unlockedSessionProfiles[pendingPinProfile] = true;
-        const target = pendingPinProfile;
-        closePinModal();
-        switchProfile(target);
+      ['login-step-choose', 'login-step-ester', 'login-step-liz', 'login-step-demo'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      if (pid === 'ester') {
+        esterPinBuffer = '';
+        renderEsterPinDisplay();
+        document.getElementById('login-step-ester').classList.remove('hidden');
       } else {
-        showToast('❌ Senha incorreta! Tente de novo.');
-        document.getElementById('pin-input').value = '';
+        lizPinBuffer = [];
+        renderLizEmojiPad();
+        document.getElementById('login-step-liz').classList.remove('hidden');
+        speakText('Oi Liz! Toque nos três desenhinhos secretos para entrar!', 'pt-BR');
       }
     }
 
-    function enterGuestMode() {
-      isGuestSession = true;
-      unlockedSessionProfiles = { ester: true, liz: true };
-      closePinModal();
-      showToast('👤 Modo Visitante local ativo (sem alterar a nuvem da família).');
+    function openDemoPicker() {
+      ['login-step-choose', 'login-step-ester', 'login-step-liz', 'login-step-demo'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      document.getElementById('login-step-demo').classList.remove('hidden');
     }
 
+    function renderEsterPinDisplay() {
+      const expectedLen = (state.profiles.ester.pin || '04082019').length;
+      const chars = esterPinBuffer.split('');
+      if (expectedLen === 8) {
+        const d = i => chars[i] || '_';
+        document.getElementById('ester-pin-display').textContent = `${d(0)}${d(1)} / ${d(2)}${d(3)} / ${d(4)}${d(5)}${d(6)}${d(7)}`;
+      } else {
+        document.getElementById('ester-pin-display').textContent = chars.map(() => '●').join(' ') || '• • • •';
+      }
+    }
+
+    function tapEsterDigit(d) {
+      const expected = state.profiles.ester.pin || PROFILE_META.ester.defaultPin;
+      if (esterPinBuffer.length >= expected.length) return;
+      esterPinBuffer += String(d);
+      renderEsterPinDisplay();
+      if (esterPinBuffer.length === expected.length) setTimeout(submitEsterPin, 120);
+    }
+
+    function clearEsterPin() {
+      esterPinBuffer = esterPinBuffer.slice(0, -1);
+      renderEsterPinDisplay();
+    }
+
+    function submitEsterPin() {
+      const expected = (state.profiles.ester.pin || PROFILE_META.ester.defaultPin).trim();
+      if (esterPinBuffer === expected) {
+        isGuestSession = false;
+        unlockedSessionProfiles.ester = true;
+        try { sessionStorage.setItem('tp_unlocked_profile', 'ester'); } catch (e) {}
+        document.getElementById('login-screen').classList.add('hidden');
+        switchProfile('ester');
+        showToast('🔓 Bem-vinda, Ester!');
+      } else {
+        showToast('❌ Senha incorreta! Dica: data de aniversário (DDMMAAAA).');
+        esterPinBuffer = '';
+        renderEsterPinDisplay();
+      }
+    }
+
+    function renderLizEmojiPad() {
+      const slots = [0, 1, 2].map(i => lizPinBuffer[i] || '⬜').join(' ');
+      document.getElementById('liz-pin-display').textContent = slots;
+      const pad = document.getElementById('liz-emoji-pad');
+      pad.innerHTML = LIZ_PIN_EMOJIS.map(em => `<button type="button" class="emoji-pad-btn" onclick="tapLizEmoji('${em}')">${em}</button>`).join('');
+    }
+
+    function tapLizEmoji(em) {
+      const expectedSeq = Array.from(state.profiles.liz.pin || PROFILE_META.liz.defaultPin);
+      if (lizPinBuffer.length >= expectedSeq.length) return;
+      lizPinBuffer.push(em);
+      renderLizEmojiPad();
+      if (lizPinBuffer.length === expectedSeq.length) {
+        setTimeout(() => {
+          if (lizPinBuffer.join('') === expectedSeq.join('')) {
+            isGuestSession = false;
+            unlockedSessionProfiles.liz = true;
+            try { sessionStorage.setItem('tp_unlocked_profile', 'liz'); } catch (e) {}
+            document.getElementById('login-screen').classList.add('hidden');
+            switchProfile('liz');
+            showToast('🦋 Bem-vinda, Liz!');
+          } else {
+            showToast('🤔 Ops! Tente a sequência mágica de novo!');
+            speakText('Ops! Vamos tentar os três desenhinhos de novo!', 'pt-BR');
+            lizPinBuffer = [];
+            renderLizEmojiPad();
+          }
+        }, 160);
+      }
+    }
+
+    function clearLizPin() {
+      lizPinBuffer = [];
+      renderLizEmojiPad();
+    }
+
+    function startDemoProfile(demoId = 'demo7') {
+      isGuestSession = true;
+      demoAgeProfile = demoId === 'demo4' ? 'demo4' : 'demo7';
+      if (!state.profiles.demo7) state.profiles.demo7 = getDefaultProfileV9('demo7');
+      if (!state.profiles.demo4) state.profiles.demo4 = getDefaultProfileV9('demo4');
+      document.getElementById('login-screen').classList.add('hidden');
+      switchProfile(demoAgeProfile);
+      showToast(`✨ Modo Visitante (${demoAgeProfile === 'demo4' ? '4 anos' : '7 anos'}) com 300 ⭐ de teste!`);
+    }
+
+    function copyDemoLink() {
+      const url = 'https://gleal895.github.io/think-and-play/?demo=1';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('📋 Link Demo copiado!')).catch(() => showToast(url));
+      } else showToast(url);
+    }
+
+    function requestProfileSwitch(pid) {
+      if (pid === state.activeProfile && unlockedSessionProfiles[pid]) return;
+      openLoginScreen();
+      openLoginAuth(pid);
+    }
+
+    function submitProfilePin() { submitEsterPin(); }
+    function enterGuestMode() { closePinModal(); openDemoPicker(); document.getElementById('login-screen').classList.remove('hidden'); }
     function closePinModal() { pendingPinProfile = null; document.getElementById('pin-modal').classList.remove('open'); }
 
     function switchProfile(pid) {
       stopAllSpeech();
       activeSession = null; gameState = null; activeWorldId = null;
       state.activeProfile = pid;
-      saveState(state);
-      document.body.classList.toggle('theme-liz', pid === 'liz');
-      document.getElementById('btn-ester').classList.toggle('active', pid === 'ester');
-      document.getElementById('btn-liz').classList.toggle('active', pid === 'liz');
+      if (!isGuestSession) saveState(state);
+      document.body.classList.toggle('theme-liz', isYoungProfile(pid));
+      document.getElementById('family-profile-switcher').classList.toggle('hidden', isGuestSession);
+      document.getElementById('demo-profile-switcher').classList.toggle('hidden', !isGuestSession);
+      document.getElementById('btn-dad-gate').classList.toggle('hidden', isGuestSession);
+      document.getElementById('brand-header-img').src = isGuestSession ? './avatar-demo.jpg' : './family-art.jpg';
+      if (isGuestSession) {
+        document.getElementById('btn-demo7').classList.toggle('active', pid === 'demo7');
+        document.getElementById('btn-demo4').classList.toggle('active', pid === 'demo4');
+      } else {
+        document.getElementById('btn-ester').classList.toggle('active', pid === 'ester');
+        document.getElementById('btn-liz').classList.toggle('active', pid === 'liz');
+      }
       showHomeView();
     }
 
     function hideAllViews() {
-      ['home-view', 'world-view', 'room-view', 'session-view', 'games-view'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      ['home-view', 'exam-view', 'world-view', 'room-view', 'session-view', 'games-view'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
     }
 
     function showHomeView() {
@@ -1399,17 +1802,21 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    /* ==================== RENDER HOME v9.0 ==================== */
+    /* ==================== RENDER HOME v10.0 ==================== */
     function renderHome() {
       const pid = state.activeProfile;
       const prof = state.profiles[pid];
-      const meta = PROFILE_META[pid];
-      const isLiz = pid === 'liz';
+      const meta = PROFILE_META[pid] || PROFILE_META.ester;
+      const isLiz = isYoungProfile(pid);
       const today = getTodayStr();
       const age = calcAgeFromDOB(prof.birthDate);
       const expectedLvl = getExpectedLevelForAge(age);
 
       updateStarCounter();
+
+      // Banner: em modo Demo usa avatar genérico (sem foto da família!)
+      const heroImg = document.querySelector('.family-hero-img');
+      if (heroImg) heroImg.src = isGuestSession ? './avatar-demo.jpg' : './family-art.jpg';
 
       // 1) Banner Família + Saúde/Humor do Avatar por Streak
       const health = getAvatarHealthInfo(prof);
@@ -1417,9 +1824,10 @@
       const reviewDone = prof.lastDailyReviewDate === today;
       const dailyCount = (missionDone ? 1 : 0) + (reviewDone ? 1 : 0);
 
+      const firstName = isGuestSession ? (isLiz ? 'Visitante (4a)' : 'Visitante (7a)') : prof.name;
       const greet = isLiz
-        ? (dailyCount < 2 ? 'Oi, Liz! Toque no botão grande brilhando!' : 'Parabéns, Liz! Você brilhou hoje!')
-        : (dailyCount < 2 ? 'Oi, Ester! Vamos cumprir a Meta de Hoje?' : 'Incrível, Ester! Meta de hoje concluída!');
+        ? (dailyCount < 2 ? `Oi, ${firstName}! Toque no botão grande brilhando!` : `Parabéns, ${firstName}! Você brilhou hoje!`)
+        : (dailyCount < 2 ? `Oi, ${firstName}! Vamos cumprir a Meta de Hoje?` : `Incrível, ${firstName}! Meta de hoje concluída!`);
       document.getElementById('hero-greeting').textContent = greet;
       document.getElementById('hero-mood-strip').innerHTML = `
         <span>🔥 ${prof.streak || 0} dia(s) seguidos</span>
@@ -1433,7 +1841,7 @@
       hTurtle.dataset.speak = heroSpeak;
       hTurtle.classList.toggle('hidden', !isLiz);
 
-      // 2) 🏆 META DA SEMANA NO TOPO (Mínima 5 / Máxima 7 + Bônus)
+      // 2) 🏆 META DA SEMANA NO TOPO
       const wk = getWeekKey();
       if (prof.weeklyKey !== wk) { prof.weeklyKey = wk; prof.weeklyDaysDone = []; prof.weeklyMaxBonusClaimed = false; }
       const doneDays = (prof.weeklyDaysDone || []).length;
@@ -1453,7 +1861,7 @@
       else if (doneDays >= 5) rewEl.textContent = `🎉 META MÍNIMA (5/7) BATIDA! Vale liberado: ${prof.rewardText} • Faça 7/7 para ganhar +50 ⭐ bônus!`;
       else rewEl.textContent = `🚩 Mínima (5 dias): ${prof.rewardText} • 🏆 Máxima (7 dias): +50 ⭐ + 🎁 Caixa Dourada!`;
 
-      // 3) ⭐ META DO DIA (2 PASSOS CLAROS — 1 ÚNICO BOTÃO PULSANTE!)
+      // 3) ⭐ META DO DIA
       const hubCard = document.getElementById('today-hub-card');
       hubCard.classList.toggle('all-done', dailyCount === 2);
       document.getElementById('today-hub-title').textContent = dailyCount === 2
@@ -1470,7 +1878,7 @@
           <div class="today-step-box done">
             <div>
               <strong style="color:#166534;">✅ 1. Missão do Dia Feita!</strong>
-              <p style="font-size:0.82em; color:#166534; margin-top:4px;">Missão de hoje cumprida! Para fazer mais lições, explore os 6 Mundos abaixo.</p>
+              <p style="font-size:0.82em; color:#166534; margin-top:4px;">Missão de hoje cumprida! Para fazer mais lições, explore os 7 Mundos abaixo.</p>
             </div>
             <span style="font-weight:900; color:#166534; font-size:0.86em;">⭐ Concluída hoje</span>
           </div>
@@ -1499,7 +1907,7 @@
           <div class="today-step-box done">
             <div>
               <strong style="color:#166534;">✅ 2. Revisão do Dia Feita!</strong>
-              <p style="font-size:0.82em; color:#166534; margin-top:4px;">Todas as 6 matérias revisadas hoje com sucesso!</p>
+              <p style="font-size:0.82em; color:#166534; margin-top:4px;">Todas as 7 matérias revisadas hoje com sucesso!</p>
             </div>
             <span style="font-weight:900; color:#166534; font-size:0.86em;">⚡ Revisão completa</span>
           </div>
@@ -1511,21 +1919,32 @@
               <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
                 <span style="font-size:2em;">⚡</span>
                 <div>
-                  <strong style="display:block; line-height:1.2;">Revisão das 6 Matérias</strong>
-                  <span style="font-size:0.78em; color:var(--text-muted);">${isLiz ? '12 desafios curtinhos com figuras e áudio!' : '3 questões variadas de cada área (sem repetir!)'}</span>
+                  <strong style="display:block; line-height:1.2;">Revisão das 7 Matérias</strong>
+                  <span style="font-size:0.78em; color:var(--text-muted);">${isLiz ? '14 desafios curtinhos com figuras e áudio!' : '3 questões variadas de cada área (incl. Emoções!)'}</span>
                 </div>
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="${missionDone ? 'btn-primary btn-pulse' : 'btn-secondary'}" style="flex:1;" onclick="startDailyReviewNow()">⚡ Fazer Revisão (+20 ⭐)</button>
-              ${renderAudioPair('Passo 2: Revisão do Dia com perguntas divertidas das seis matérias!', 'pt-BR', '🔊')}
+              ${renderAudioPair('Passo 2: Revisão do Dia com perguntas divertidas das sete matérias!', 'pt-BR', '🔊')}
             </div>
           </div>
         `;
       document.getElementById('today-steps-grid').innerHTML = step1HTML + step2HTML;
 
-      // Atalhos Especiais: Prova inFlux (destaque para Ester) + Simulado Semanal
+      // Trilha Especial Prova de Sábado (Ester & Demo 7a) + Simulado Semanal
+      const examCard = document.getElementById('exam-saturday-card');
+      examCard.classList.toggle('hidden', isLiz);
+      if (!isLiz && typeof EXAM_TRACK_V10 !== 'undefined') {
+        const examDone = EXAM_TRACK_V10.filter(l => isLessonCompleted(prof, l.id)).length;
+        const examPct = Math.round((examDone / EXAM_TRACK_V10.length) * 100);
+        document.getElementById('exam-progress-fill').style.width = `${examPct}%`;
+        document.getElementById('exam-progress-label').textContent = examDone >= EXAM_TRACK_V10.length
+          ? '🏅 TODAS AS 8 ETAPAS CONCLUÍDAS! Ester pronta para nota 10 no sábado!'
+          : `${examDone} de ${EXAM_TRACK_V10.length} etapas concluídas • Pode revisar quantas etapas quiser por dia!`;
+      }
       document.getElementById('influx-quick-card').classList.toggle('hidden', isLiz);
+
       const simDoneThisWeek = prof.lastSimuladoWeek === wk;
       const simBtn = document.getElementById('btn-start-simulado');
       if (simDoneThisWeek) {
@@ -1536,20 +1955,25 @@
         simBtn.style.opacity = '0.7';
       } else {
         document.getElementById('simulado-desc').textContent = isLiz
-          ? '6 desafios fofos de todas as áreas valendo +60 ⭐!'
-          : '12 questões de todas as 6 matérias valendo até +100 ⭐!';
+          ? '7 desafios fofos de todas as áreas valendo +60 ⭐!'
+          : '14 questões de todas as 7 matérias valendo até +100 ⭐!';
         simBtn.textContent = '📝 Fazer Simulado da Semana';
         simBtn.disabled = false;
         simBtn.style.opacity = '1';
       }
 
-      // 4) Casinha & Lojinha (Avatar oficial da logo!)
+      // 4) Casinha & Lojinha com CENÁRIO ILUSTRADO REAL ATRÁS DO AVATAR!
       const av = prof.avatar || getDefaultAvatarV9();
       const headObj = SHOP_CATALOG.find(i => i.id === av.head);
+      const worldObj = SHOP_CATALOG.find(i => i.id === av.world) || SHOP_CATALOG.find(i => i.id === 'wd-1');
+      const cantinhoEl = document.getElementById('home-cantinho-banner');
+      if (cantinhoEl && worldObj) {
+        cantinhoEl.style.backgroundImage = worldObj.bgImg ? `url('${worldObj.bgImg}')` : worldObj.bgCss;
+      }
       document.getElementById('home-avatar-img').src = meta.avatarImg;
       document.getElementById('home-avatar-hat').textContent = headObj ? headObj.emoji : '✨';
-      document.getElementById('home-cantinho-title').textContent = `🏠 ${meta.roomTitle}`;
-      document.getElementById('home-cantinho-sub').textContent = `${(av.ownedIds || []).length} de ${SHOP_CATALOG.length} itens • Compre roupas, maquiagem, penteados, pets e mundos!`;
+      document.getElementById('home-cantinho-title').textContent = `🏠 ${meta.roomTitle} (${worldObj ? worldObj.emoji + ' ' + worldObj.name : ''})`;
+      document.getElementById('home-cantinho-sub').textContent = `${(av.ownedIds || []).length} de ${SHOP_CATALOG.length} itens • Troque o cenário atrás do avatar na Lojinha!`;
       const boxPill = document.getElementById('home-mystery-pill');
       const studioBtn = document.getElementById('btn-open-studio');
       if ((av.mysteryBoxes || 0) > 0) {
@@ -1561,7 +1985,7 @@
         studioBtn.classList.remove('btn-pulse');
       }
 
-      // 5) 6 Mundos (Estudo Paralelo • 1 missão/dia por tema com barrinha didática!)
+      // 5) 7 Mundos (Trilhas de 12 Meses • 48 missões por mundo!)
       const worldsEl = document.getElementById('worlds-grid');
       worldsEl.innerHTML = '';
       WORLDS_V9.forEach(w => {
@@ -1581,17 +2005,76 @@
           <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
           <div class="world-big-title">${escapeHTML(w.title)}</div>
           <span class="world-level-pill" style="color:${w.color};">Nível ${curLvl} • ${lvlState}</span>
-          <div class="world-mini-bar"><div class="world-mini-fill" style="width:${doneTodayW ? 100 : 0}%; background:${doneTodayW ? '#16A34A' : w.color};"></div></div>
-          <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 missão hoje!' : '📌 0/1 missão hoje'} • ${doneCount}/${wLessons.length}</div>
+          <div class="world-mini-bar"><div class="world-mini-fill" style="width:${Math.max(doneTodayW ? 100 : 0, Math.round((doneCount / Math.max(1, wLessons.length)) * 100))}%; background:${doneTodayW ? '#16A34A' : w.color};"></div></div>
+          <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 hoje!' : '📌 0/1 hoje'} • ${doneCount}/${wLessons.length} (12m)</div>
         `;
         worldsEl.appendChild(btn);
       });
     }
 
-    /* ==================== TRILHA VISUAL DO MUNDO (CADEADO SEQUENCIAL & AVATAR NA FASE) ==================== */
+    /* ==================== TRILHA ESPECIAL PROVA DE SÁBADO (inFlux U3 + U4) ==================== */
+    function openExamTrackView() {
+      stopAllSpeech();
+      activeWorldId = 'exam';
+      document.body.classList.add('focus-mode');
+      hideAllViews();
+      document.getElementById('exam-view').classList.remove('hidden');
+      renderExamTrackView();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderExamTrackView() {
+      const pid = state.activeProfile;
+      const prof = state.profiles[pid];
+      const meta = PROFILE_META[pid] || PROFILE_META.ester;
+      updateStarCounter();
+
+      const list = typeof EXAM_TRACK_V10 !== 'undefined' ? EXAM_TRACK_V10 : [];
+      const doneCount = list.filter(l => isLessonCompleted(prof, l.id)).length;
+      const nextExam = list.find(l => !isLessonCompleted(prof, l.id)) || list[list.length - 1];
+
+      const nodesHTML = list.map((l, idx) => {
+        const done = isLessonCompleted(prof, l.id);
+        const isCurrent = nextExam && nextExam.id === l.id && !done;
+        const cls = done ? 'completed' : (isCurrent ? 'current' : '');
+        return `
+          <button type="button" class="trail-node ${cls}" style="border-color:${done ? '#22C55E' : (isCurrent ? '#4F46E5' : '#CBD5E1')};" onclick="startLesson('${escapeHTML(l.id)}', 'exam')">
+            ${isCurrent ? `<img src="${meta.avatarImg}" alt="Aqui" class="trail-avatar-marker" />` : `<span style="font-size:1.7em; width:42px; text-align:center;">${done ? '✅' : l.emoji}</span>`}
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.74em; font-weight:900; color:var(--primary-dark);">${escapeHTML(l.skillTag)} • ${escapeHTML(l.subtopic)}</div>
+              <strong style="display:block; font-size:0.98em;">${escapeHTML(l.title)}</strong>
+            </div>
+            <span style="font-weight:900; font-size:0.92em;">${isCurrent ? '▶️' : (done ? '🔁' : '▶️')}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('exam-content').innerHTML = `
+        <div style="background:linear-gradient(135deg,#EFF6FF,#FDF2F8); border:2px solid #BFDBFE; border-radius:16px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h2 style="font-size:1.15em; color:#1E3A8A;">🏆 Roteiro Completo da Prova de Sábado</h2>
+              <p style="font-size:0.84em; color:#334155; margin-top:2px;">Fluxie &amp; Friends Book 1 — <strong>Unit 3 (pp. 58–83)</strong> + <strong>Unit 4 (pp. 84–112)</strong> • <strong>${doneCount}/${list.length}</strong> concluídas!</p>
+            </div>
+            ${renderAudioPair('Trilha especial da prova de sábado! Faça cada etapa na ordem e treine nos jogos de desembaralhar, caça-palavras e diálogo!', 'pt-BR', '🔊')}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-secondary" style="font-size:0.82em; padding:8px 12px;" onclick="openGamesHub(); startUnscrambleGame();">🧩 Desembaralhe (p. 108)</button>
+            <button type="button" class="btn-secondary" style="font-size:0.82em; padding:8px 12px;" onclick="openGamesHub(); startWordSearchGame(0);">🔍 Caça-Palavras</button>
+            <button type="button" class="btn-secondary" style="font-size:0.82em; padding:8px 12px;" onclick="openGamesHub(); startDialogGame(0);">💬 Diálogo &amp; Perto/Longe</button>
+          </div>
+        </div>
+        ${nodesHTML}
+      `;
+    }
+
+    /* ==================== TRILHA VISUAL DO MUNDO (12 MESES / 4 TRIMESTRES • 48 MISSÕES!) ==================== */
     function openWorldView(worldId) {
       stopAllSpeech();
       activeWorldId = worldId;
+      const prof = state.profiles[state.activeProfile];
+      const nextL = getNextUnlockedLessonInWorld(prof, worldId);
+      activeTrimester = nextL && nextL.trimester ? nextL.trimester : 1;
       document.body.classList.add('focus-mode');
       hideAllViews();
       document.getElementById('world-view').classList.remove('hidden');
@@ -1602,7 +2085,7 @@
     function renderWorldView() {
       const pid = state.activeProfile;
       const prof = state.profiles[pid];
-      const meta = PROFILE_META[pid];
+      const meta = PROFILE_META[pid] || PROFILE_META.ester;
       const w = WORLDS_V9.find(x => x.id === activeWorldId) || WORLDS_V9[0];
       const age = calcAgeFromDOB(prof.birthDate);
       const expectedLvl = getExpectedLevelForAge(age);
@@ -1613,15 +2096,34 @@
       document.getElementById('world-nav-title').textContent = `${w.emoji} ${w.title}`;
       updateStarCounter();
 
-      let levelsHTML = '';
-      [1, 2, 3, 4].forEach(lvl => {
-        const list = wLessons.filter(l => l.level === lvl);
+      const triLabels = [
+        { t: 1, label: 'T1 • Meses 1–3', months: [1, 2, 3] },
+        { t: 2, label: 'T2 • Meses 4–6', months: [4, 5, 6] },
+        { t: 3, label: 'T3 • Meses 7–9', months: [7, 8, 9] },
+        { t: 4, label: 'T4 • Meses 10–12', months: [10, 11, 12] }
+      ];
+
+      const triTabsHTML = `
+        <div class="trimester-tabs">
+          ${triLabels.map(tr => {
+            const trLessons = wLessons.filter(l => (l.trimester || Math.ceil((l.month || 1) / 3)) === tr.t);
+            const trDone = trLessons.filter(l => isLessonCompleted(prof, l.id)).length;
+            return `<button type="button" class="trimester-tab ${activeTrimester === tr.t ? 'active' : ''}" onclick="activeTrimester=${tr.t}; renderWorldView();">${tr.label}<br/><span style="font-size:0.82em; opacity:0.88;">${trDone}/${trLessons.length}</span></button>`;
+          }).join('')}
+        </div>
+      `;
+
+      const curTri = triLabels.find(x => x.t === activeTrimester) || triLabels[0];
+      const isAgeGoal = curTri.t === expectedLvl;
+      const lvlInfo = LEVEL_NAMES[curTri.t];
+      const subLbl = w.id === 'ingles' ? lvlInfo.cambridge : (w.id === 'espanhol' ? lvlInfo.dele : lvlInfo.label);
+
+      let monthsHTML = '';
+      curTri.months.forEach(m => {
+        const list = wLessons.filter(l => (l.month || 1) === m);
         if (!list.length) return;
         const firstUnlocked = isLessonUnlocked(prof, list[0]);
-        const isAgeGoal = lvl === expectedLvl;
-        const lvlInfo = LEVEL_NAMES[lvl];
-        const subLbl = w.id === 'ingles' ? lvlInfo.cambridge : (w.id === 'espanhol' ? lvlInfo.dele : lvlInfo.label);
-
+        const mDone = list.filter(l => isLessonCompleted(prof, l.id)).length;
         const nodesHTML = list.map(l => {
           const done = isLessonCompleted(prof, l.id);
           const unlocked = isLessonUnlocked(prof, l);
@@ -1636,18 +2138,18 @@
               ${isCurrent ? `<img src="${meta.avatarImg}" alt="Você está aqui" class="trail-avatar-marker" />` : `<span style="font-size:1.7em; width:42px; text-align:center;">${done ? '✅' : (unlocked ? l.emoji : '🔒')}</span>`}
               <div style="flex:1; min-width:0;">
                 <div style="font-size:0.75em; font-weight:800; color:var(--primary-dark);">${escapeHTML(l.subtopic)}</div>
-                <strong style="display:block; font-size:0.98em;">${escapeHTML(l.title)}</strong>
+                <strong style="display:block; font-size:0.96em;">${escapeHTML(l.title)}</strong>
               </div>
               <span style="font-weight:900; font-size:0.9em;">${isCurrent ? '▶️' : (done ? '🔁' : '🔒')}</span>
             </button>
           `;
         }).join('');
 
-        levelsHTML += `
+        monthsHTML += `
           <div class="level-block ${isAgeGoal ? 'age-target' : ''} ${!firstUnlocked ? 'locked-lvl' : ''}">
             <div class="level-header">
-              <strong>${lvlInfo.badge} — ${escapeHTML(subLbl)}</strong>
-              ${isAgeGoal ? `<span style="font-size:0.76em; font-weight:900; background:#F59E0B; color:#FFF; padding:3px 9px; border-radius:999px;">🚩 Meta da Idade (${age} anos)</span>` : ''}
+              <strong>📅 Mês ${m}/12 — ${escapeHTML(subLbl)}</strong>
+              <span style="font-size:0.78em; font-weight:900; color:var(--primary-dark);">${mDone}/${list.length} ✅</span>
             </div>
             ${nodesHTML}
           </div>
@@ -1655,14 +2157,15 @@
       });
 
       document.getElementById('world-content').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div>
-            <h2 style="font-size:1.18em; color:var(--primary-dark);">${w.emoji} Trilha de ${escapeHTML(w.title)}</h2>
-            <p style="font-size:0.84em; color:var(--text-muted);">${doneTodayW ? '✅ Você já fez 1/1 missão deste mundo hoje! Pode revisar ou explorar outro mundo.' : '📌 Meta extra de hoje neste mundo: 0/1 missão (siga seu avatar na trilha!).'}</p>
+            <h2 style="font-size:1.15em; color:var(--primary-dark);">${w.emoji} Trilha Anual (12 Meses) — ${escapeHTML(w.title)}</h2>
+            <p style="font-size:0.84em; color:var(--text-muted);">${doneTodayW ? '✅ Você já fez 1/1 missão deste mundo hoje! Pode revisar ou explorar outro tema.' : '📌 Meta de hoje neste mundo: 0/1 missão (siga seu avatar na trilha!).'}</p>
           </div>
-          ${renderAudioPair(`Trilha de ${w.title}. Toque na missão onde está a sua fotinha para começar!`, 'pt-BR', '🔊')}
+          ${renderAudioPair(`Trilha anual de ${w.title}. Toque na missão onde está a sua fotinha para começar!`, 'pt-BR', '🔊')}
         </div>
-        ${levelsHTML}
+        ${triTabsHTML}
+        ${monthsHTML}
       `;
     }
 
@@ -1684,9 +2187,9 @@
       document.getElementById('room-view').classList.remove('hidden');
       renderRoomView();
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (state.activeProfile === 'liz') {
-        const boxes = state.profiles.liz.avatar.mysteryBoxes || 0;
-        speakText(boxes > 0 ? 'Oi Liz! Toque na caixinha brilhando para abrir seu presente!' : 'Bem-vinda à sua casinha, Liz! Toque nos itens para decorar ou fazer compras!', 'pt-BR');
+      if (isYoungProfile()) {
+        const boxes = (state.profiles[state.activeProfile]?.avatar?.mysteryBoxes) || 0;
+        speakText(boxes > 0 ? 'Oi! Toque na caixinha brilhando para abrir seu presente!' : 'Bem-vinda à sua casinha! Toque nos itens para decorar ou fazer compras!', 'pt-BR');
       }
     }
 
@@ -1729,9 +2232,38 @@
       if (prof.stars < item.price) {
         const faltam = item.price - prof.stars;
         showToast(`⭐ Faltam ${faltam} estrelas para comprar ${item.name}! Faça mais lições!`);
-        if (state.activeProfile === 'liz') speakText(`Faltam ${faltam} estrelinhas! Vamos fazer mais lições!`, 'pt-BR');
+        if (isYoungProfile()) speakText(`Faltam ${faltam} estrelinhas! Vamos fazer mais lições!`, 'pt-BR');
         return;
       }
+
+      // v10.0: CONFIRMAÇÃO OBRIGATÓRIA ANTES DE COMPRAR (evita gastar estrelas sem querer!)
+      pendingBuyItemId = item.id;
+      const prevEl = document.getElementById('buy-confirm-preview');
+      prevEl.innerHTML = item.bgImg
+        ? `<img src="${item.bgImg}" alt="${escapeHTML(item.name)}" style="width:100%; max-height:130px; object-fit:cover; border-radius:14px; border:2px solid var(--primary);" />`
+        : `<span style="font-size:1.15em;">${item.emoji}</span>`;
+      document.getElementById('buy-confirm-title').textContent = `Comprar ${item.name}?`;
+      const rest = prof.stars - item.price;
+      document.getElementById('buy-confirm-desc').innerHTML = `Preço: <strong>⭐ ${item.price}</strong><br/>Você tem <strong>⭐ ${prof.stars}</strong> e ficará com <strong>⭐ ${rest}</strong>.`;
+      document.getElementById('buy-confirm-modal').classList.add('open');
+      if (isYoungProfile()) {
+        speakText(`Você quer comprar ${item.name} por ${item.price} estrelinhas? Toque no botão verde para comprar, ou no vermelho para cancelar!`, 'pt-BR');
+      }
+    }
+
+    function closeBuyConfirmModal() {
+      pendingBuyItemId = null;
+      document.getElementById('buy-confirm-modal').classList.remove('open');
+    }
+
+    function confirmBuyPendingItem() {
+      if (!pendingBuyItemId) return;
+      const itemId = pendingBuyItemId;
+      closeBuyConfirmModal();
+      const prof = state.profiles[state.activeProfile];
+      const av = prof.avatar;
+      const item = SHOP_CATALOG.find(i => i.id === itemId);
+      if (!item || av.ownedIds.includes(itemId) || prof.stars < item.price) return;
 
       prof.stars -= item.price;
       av.ownedIds.push(item.id);
@@ -1810,7 +2342,7 @@
             return `
               <button type="button" class="shop-item-card ${equipped ? 'equipped' : (owned ? 'owned' : '')} rarity-${it.rarity}" onclick="buyOrEquipItem('${it.id}')">
                 <span class="rarity-tag">${rarityLbl}</span>
-                <span style="font-size:2.1em;">${it.emoji}</span>
+                ${it.bgImg ? `<img src="${it.bgImg}" alt="${escapeHTML(it.name)}" class="world-shop-thumb" />` : `<span style="font-size:2.1em;">${it.emoji}</span>`}
                 <strong>${escapeHTML(it.name)}</strong>
                 ${equipped
                   ? `<span style="color:var(--primary-dark); font-weight:900;">✅ Usando</span>`
@@ -1822,8 +2354,9 @@
           }).join('')
         : `<p style="grid-column:1/-1; text-align:center; padding:16px; color:var(--text-muted); font-weight:700;">Nenhum item comprado nesta categoria ainda — clique em <strong>🛍️ Lojinha</strong> para escolher!</p>`;
 
+      const stageBgStyle = worldObj?.bgImg ? `background-image:url('${worldObj.bgImg}');` : `background:${worldObj?.bgCss || '#FDF2F8'};`;
       document.getElementById('room-content').innerHTML = `
-        <div class="studio-stage ${worldObj?.dark ? 'dark-world' : ''}" style="background:${worldObj?.bgCss || '#FDF2F8'};">
+        <div class="studio-stage has-world-bg ${worldObj?.dark ? 'dark-world' : ''}" style="${stageBgStyle}">
           <div style="display:flex; justify-content:space-between; width:100%; font-size:0.8em; font-weight:900; background:rgba(255,255,255,0.88); color:#1E293B; padding:5px 10px; border-radius:999px;">
             <span>${worldObj ? worldObj.emoji + ' ' + escapeHTML(worldObj.name) : '🏠 Quarto'}</span>
             <span>${health.hearts} ${health.mood}</span>
@@ -1876,15 +2409,15 @@
     function startDailyReviewNow() {
       const prof = state.profiles[state.activeProfile];
       if (prof.lastDailyReviewDate === getTodayStr()) { showToast('✅ Revisão do Dia já concluída!'); return; }
-      const qs = buildDailyReviewQueue(prof, state.activeProfile === 'liz');
-      launchQuizMode('dailyReview', '⚡ Revisão do Dia (6 Áreas)', qs, 20);
+      const qs = buildDailyReviewQueue(prof, isYoungProfile());
+      launchQuizMode('dailyReview', '⚡ Revisão do Dia (7 Áreas)', qs, 20);
     }
 
     function startWeeklySimulado() {
       const prof = state.profiles[state.activeProfile];
       if (prof.lastSimuladoWeek === getWeekKey()) { showToast('🏅 Simulado desta semana já concluído!'); return; }
-      const qs = buildWeeklySimuladoQueue(prof, state.activeProfile === 'liz');
-      launchQuizMode('simulado', '📝 Simulado da Semana', qs, state.activeProfile === 'liz' ? 60 : 100);
+      const qs = buildWeeklySimuladoQueue(prof, isYoungProfile());
+      launchQuizMode('simulado', '📝 Simulado da Semana', qs, isYoungProfile() ? 60 : 100);
     }
 
     function launchQuizMode(modeType, title, rawQs, maxReward) {
@@ -1920,7 +2453,8 @@
 
     function startLesson(lessonId, source = 'world') {
       const prof = state.profiles[state.activeProfile];
-      const lesson = ALL_LESSONS.find(l => l.id === lessonId);
+      const examList = typeof EXAM_TRACK_V10 !== 'undefined' ? EXAM_TRACK_V10 : [];
+      const lesson = ALL_LESSONS.find(l => l.id === lessonId) || examList.find(l => l.id === lessonId);
       if (!lesson) return;
       const seenSet = new Set(prof.seenQuestionIds || []);
       const rawQs = resolveLessonQuestions(lesson, seenSet);
@@ -1970,7 +2504,8 @@
     function confirmExitSession() {
       stopAllSpeech();
       activeSession = null;
-      if (activeWorldId) openWorldView(activeWorldId);
+      if (activeWorldId === 'exam') openExamTrackView();
+      else if (activeWorldId) openWorldView(activeWorldId);
       else showHomeView();
     }
 
@@ -1995,7 +2530,7 @@
           activeSession.perWorldStats[q.worldId].tot++;
           if (q.wrongTries === 0) activeSession.perWorldStats[q.worldId].ok++;
         }
-        if (state.activeProfile === 'liz') speakText('Muito bem, Liz! Toque no botão grande para continuar!', 'pt-BR');
+        if (isYoungProfile()) speakText('Muito bem! Toque no botão grande para continuar!', 'pt-BR');
       } else {
         // Anti-chute: penaliza chute errado e registra para revisão!
         q.wrongTries++;
@@ -2071,7 +2606,7 @@
       const container = document.getElementById('session-content');
       const bar = document.getElementById('focus-progress-fill');
       const helpBox = document.getElementById('focus-help-drawer');
-      const isLiz = state.activeProfile === 'liz';
+      const isLiz = isYoungProfile();
       updateStarCounter();
 
       /* --- MODO QUIZ UNIFICADO (REVISÃO DO DIA / PROVA INFLUX / SIMULADO SEMANAL) --- */
@@ -2375,7 +2910,7 @@
 
       if (!prof.completedLessonIds.includes(l.id)) prof.completedLessonIds.push(l.id);
       if (activeSession.source === 'dailyMission') prof.lastDailyMissionDate = today;
-      else {
+      else if (l.world !== 'exam') {
         if (!prof.dailyWorldDone[today]) prof.dailyWorldDone[today] = {};
         prof.dailyWorldDone[today][l.world] = true;
       }
@@ -2411,23 +2946,34 @@
     function renderGamesView() {
       const content = document.getElementById('games-content');
       const navTitle = document.getElementById('games-nav-title');
-      const isLiz = state.activeProfile === 'liz';
+      const isLiz = isYoungProfile();
+      const prof = state.profiles[state.activeProfile];
+      const today = getTodayStr();
+      const gStarsToday = Number((prof.dailyGameStars || {})[today]) || 0;
       updateStarCounter();
 
       if (!gameState || gameState.mode === 'hub') {
         navTitle.textContent = '🎮 Oficina de Jogos';
-        const fifth = isLiz
+        const extraTiles = isLiz
           ? `<button type="button" class="game-tile" onclick="startVisualSeqGame()"><span style="font-size:2.2em;">🧩</span><strong>Monta-Sequência (15 Histórias!)</strong><span style="font-size:0.82em; color:var(--text-muted);">Com áudio + Modo Tartaruga!</span></button>`
-          : `<button type="button" class="game-tile" onclick="startCrosswordGame(0)"><span style="font-size:2.2em;">🔤</span><strong>20 Cruzadinhas Infantis</strong><span style="font-size:0.82em; color:var(--text-muted);">Inglês, Prova inFlux, Espanhol &amp; Escola!</span></button>`;
+          : `
+            <button type="button" class="game-tile" style="border-color:#F59E0B; background:#FFFBEB;" onclick="startUnscrambleGame()"><span style="font-size:2.2em;">🧩</span><strong>Desembaralhe a Frase (inFlux!)</strong><span style="font-size:0.82em; color:#92400E;">Frases da p. 108, Unit 3 &amp; Unit 4!</span></button>
+            <button type="button" class="game-tile" style="border-color:#2563EB; background:#EFF6FF;" onclick="startWordSearchGame(0)"><span style="font-size:2.2em;">🔍</span><strong>Caça-Palavras (10 Tabuleiros!)</strong><span style="font-size:0.82em; color:#1E40AF;">Frutas, Verduras, Brinquedos, 11–20 &amp; Emoções!</span></button>
+            <button type="button" class="game-tile" style="border-color:#7C3AED; background:#F5F3FF;" onclick="startDialogGame(0)"><span style="font-size:2.2em;">💬</span><strong>Complete o Diálogo &amp; Perto/Longe</strong><span style="font-size:0.82em; color:#5B21B6;">pp. 68, 74, 76 e 108 do livro da Ester!</span></button>
+            <button type="button" class="game-tile" onclick="startCrosswordGame(0)"><span style="font-size:2.2em;">🔤</span><strong>22 Cruzadinhas (incl. Brinquedos p. 91)</strong><span style="font-size:0.82em; color:var(--text-muted);">Prova Sábado, Inglês, Espanhol &amp; Escola!</span></button>
+          `;
 
         content.innerHTML = `
-          <div class="section-title">🎮 Escolha um Jogo!</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div class="section-title" style="margin:0;">🎮 Escolha um Jogo!</div>
+            <span style="font-size:0.8em; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px;">⭐ Jogos hoje: ${Math.min(DAILY_GAME_STAR_CAP, gStarsToday)}/${DAILY_GAME_STAR_CAP}</span>
+          </div>
           <div class="games-hub-grid">
+            ${extraTiles}
             <button type="button" class="game-tile" onclick="startListenPointGame('all')"><span style="font-size:2.2em;">👂</span><strong>Listen &amp; Point (EN + ES)</strong><span style="font-size:0.82em; color:var(--text-muted);">Ouça, use 🐢 Devagar e descubra!</span></button>
             <button type="button" class="game-tile" onclick="startMemoryGame('ingles')"><span style="font-size:2.2em;">🃏</span><strong>Memória Multidisciplinar</strong><span style="font-size:0.82em; color:var(--text-muted);">Inglês, Prova inFlux, Espanhol, Contas e Ciências!</span></button>
             <button type="button" class="game-tile" onclick="startFlipCardsGame('all')"><span style="font-size:2.2em;">🔄</span><strong>Flashcards Viráveis</strong><span style="font-size:0.82em; color:var(--text-muted);">Áudio nativo + significado em português!</span></button>
-            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.82em; color:var(--text-muted);">InFlux, Espanhol, Matemática &amp; Ciências!</span></button>
-            ${fifth}
+            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.82em; color:var(--text-muted);">Unit 3, Unit 4, Espanhol, Matemática &amp; Ciências!</span></button>
           </div>
         `;
         return;
@@ -2438,11 +2984,320 @@
       else if (gameState.mode === 'matchPairs') renderMatchPairs(content, navTitle, isLiz);
       else if (gameState.mode === 'crossword') renderCrossword(content, navTitle);
       else if (gameState.mode === 'visualSeq') renderVisualSeq(content, navTitle);
+      else if (gameState.mode === 'unscramble') renderUnscrambleGame(content, navTitle);
+      else if (gameState.mode === 'wordsearch') renderWordSearchGame(content, navTitle);
+      else if (gameState.mode === 'dialog') renderDialogGame(content, navTitle);
+    }
+
+    /* ==================== NOVO JOGO 1: 🧩 DESEMBARALHE A FRASE (UNSCRAMBLE — p. 108!) ==================== */
+    function startUnscrambleGame(cat = 'all') {
+      const bank = (typeof UNSCRAMBLE_PUZZLES_V10 !== 'undefined' ? UNSCRAMBLE_PUZZLES_V10 : []).filter(p => cat === 'all' || p.cat === cat);
+      const list = shuffleArray(bank).slice(0, 6);
+      const makePool = (words) => {
+        let sh = shuffleArray(words.map((w, i) => ({ idx: i, text: w })));
+        if (sh.length > 1 && sh.every((x, i) => x.idx === i)) [sh[0], sh[1]] = [sh[1], sh[0]];
+        return sh;
+      };
+      gameState = { mode: 'unscramble', cat, list, index: 0, pool: makePool(list[0].words), placed: [], solved: false, wrong: false, score: 0, completed: false };
+      renderGamesView();
+    }
+
+    function tapUnscrambleWord(poolIdx) {
+      if (gameState.solved) return;
+      if (gameState.placed.includes(poolIdx)) return;
+      gameState.placed.push(poolIdx);
+      gameState.wrong = false;
+      const cur = gameState.list[gameState.index];
+      if (gameState.placed.length === cur.words.length) {
+        const built = gameState.placed.map(pi => gameState.pool[pi].text).join(' ');
+        const target = cur.words.join(' ');
+        if (built === target) {
+          gameState.solved = true;
+          gameState.score++;
+          addStars(5, false, true);
+          speakText(target, cur.lang);
+        } else {
+          gameState.wrong = true;
+        }
+      }
+      renderGamesView();
+    }
+
+    function removeUnscrambleWord(pos) {
+      if (gameState.solved) return;
+      gameState.placed.splice(pos, 1);
+      gameState.wrong = false;
+      renderGamesView();
+    }
+
+    function nextUnscramblePuzzle() {
+      if (gameState.index + 1 < gameState.list.length) {
+        gameState.index++;
+        const cur = gameState.list[gameState.index];
+        let sh = shuffleArray(cur.words.map((w, i) => ({ idx: i, text: w })));
+        if (sh.length > 1 && sh.every((x, i) => x.idx === i)) [sh[0], sh[1]] = [sh[1], sh[0]];
+        gameState.pool = sh;
+        gameState.placed = [];
+        gameState.solved = false;
+        gameState.wrong = false;
+        renderGamesView();
+      } else {
+        gameState.completed = true;
+        addStars(10, true, true);
+        renderGamesView();
+      }
+    }
+
+    function renderUnscrambleGame(content, navTitle) {
+      const tot = gameState.list.length;
+      navTitle.textContent = `🧩 Desembaralhe (${gameState.index + 1}/${tot})`;
+      if (gameState.completed) {
+        content.innerHTML = `<div class="celebration-card"><div class="celebration-icon">🧩⭐🏆</div><h3>Frases Montadas!</h3><p style="margin:10px 0;">Você acertou <strong>${gameState.score}/${tot}</strong> frases perfeitamente!</p><button type="button" class="btn-primary btn-pulse" onclick="startUnscrambleGame('${gameState.cat}')">🔄 Nova Rodada</button></div>`;
+        return;
+      }
+      const cur = gameState.list[gameState.index];
+      const fullSentence = cur.words.join(' ');
+      content.innerHTML = `
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab ${gameState.cat === 'all' ? 'active' : ''}" onclick="startUnscrambleGame('all')">✨ Tudo</button>
+          <button type="button" class="mode-tab ${gameState.cat === 'influx' ? 'active' : ''}" onclick="startUnscrambleGame('influx')">🔥 Prova Sábado</button>
+          <button type="button" class="mode-tab ${gameState.cat === 'espanhol' ? 'active' : ''}" onclick="startUnscrambleGame('espanhol')">🇪🇸 Espanhol</button>
+          <button type="button" class="mode-tab ${gameState.cat === 'emocoes' ? 'active' : ''}" onclick="startUnscrambleGame('emocoes')">💛 Emoções</button>
+        </div>
+        <div style="text-align:center; background:#F8FAFC; border:2px solid var(--card-border); border-radius:16px; padding:14px;">
+          <div style="font-size:2.4em;">${cur.emoji}</div>
+          <p style="font-weight:900; color:var(--primary-dark); margin:6px 0;">Monte a frase na ordem certa!</p>
+          <p style="font-size:0.88em; color:#334155;">Dica: <strong>${escapeHTML(cur.hintPt)}</strong></p>
+          <div style="margin-top:8px;">${renderAudioPair(fullSentence, cur.lang, '🔊 Ouvir a frase pronta')}</div>
+        </div>
+        <div class="unscramble-tray">
+          ${gameState.placed.length
+            ? gameState.placed.map((pi, pos) => `<button type="button" class="word-chip-btn placed" onclick="removeUnscrambleWord(${pos})">${escapeHTML(gameState.pool[pi].text)}</button>`).join('')
+            : '<span style="color:var(--text-muted); font-size:0.86em; font-weight:700;">Toque nas palavras abaixo na ordem certa...</span>'}
+        </div>
+        <div class="unscramble-pool">
+          ${gameState.pool.map((item, pi) => `<button type="button" class="word-chip-btn ${gameState.placed.includes(pi) ? 'used' : ''}" onclick="tapUnscrambleWord(${pi})">${escapeHTML(item.text)}</button>`).join('')}
+        </div>
+        ${gameState.wrong ? `<div class="lab-feedback err">🤔 Quase! Toque em uma palavra azul para tirar ou <button type="button" class="btn-outline" style="padding:4px 10px;" onclick="gameState.placed=[]; gameState.wrong=false; renderGamesView();">🔄 Recomeçar</button></div>` : ''}
+        ${gameState.solved ? `<div class="lab-feedback ok">🎉 Perfeito! "${escapeHTML(fullSentence)}"</div><button type="button" class="btn-primary btn-pulse" style="width:100%; margin-top:10px;" onclick="nextUnscramblePuzzle()">Próxima Frase →</button>` : ''}
+      `;
+    }
+
+    /* ==================== NOVO JOGO 2: 🔍 CAÇA-PALAVRAS INTERATIVO (WORD SEARCH!) ==================== */
+    function generateWordSearchBoard(puzzle) {
+      const n = puzzle.size;
+      const grid = Array.from({ length: n }, () => Array(n).fill(''));
+      const placements = [];
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const dirs = [[0, 1], [1, 0]]; // Horizontal & Vertical (ideal para crianças 7 anos!)
+
+      puzzle.words.forEach((wObj, idx) => {
+        const word = wObj.word.toUpperCase();
+        let placed = false;
+        for (let tries = 0; tries < 120 && !placed; tries++) {
+          const [dr, dc] = dirs[(tries + idx) % dirs.length];
+          const maxR = dr === 1 ? n - word.length : n - 1;
+          const maxC = dc === 1 ? n - word.length : n - 1;
+          if (maxR < 0 || maxC < 0) continue;
+          const r0 = Math.floor(Math.random() * (maxR + 1));
+          const c0 = Math.floor(Math.random() * (maxC + 1));
+          let ok = true;
+          for (let k = 0; k < word.length; k++) {
+            const ch = grid[r0 + dr * k][c0 + dc * k];
+            if (ch && ch !== word[k]) { ok = false; break; }
+          }
+          if (ok) {
+            const cells = [];
+            for (let k = 0; k < word.length; k++) {
+              grid[r0 + dr * k][c0 + dc * k] = word[k];
+              cells.push(`${r0 + dr * k},${c0 + dc * k}`);
+            }
+            placements.push({ word, cells });
+            placed = true;
+          }
+        }
+      });
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+        }
+      }
+      return { grid, placements };
+    }
+
+    function startWordSearchGame(idx = 0) {
+      const list = typeof WORDSEARCH_PUZZLES_V10 !== 'undefined' ? WORDSEARCH_PUZZLES_V10 : [];
+      const safeIdx = ((idx % list.length) + list.length) % list.length;
+      const puzzle = list[safeIdx];
+      const board = generateWordSearchBoard(puzzle);
+      gameState = { mode: 'wordsearch', idx: safeIdx, puzzle, grid: board.grid, placements: board.placements, selected: [], foundWords: [], foundCells: new Set() };
+      renderGamesView();
+    }
+
+    function tapWordSearchCell(r, c) {
+      const key = `${r},${c}`;
+      const pos = gameState.selected.indexOf(key);
+      if (pos >= 0) {
+        gameState.selected.splice(pos, 1);
+        renderGamesView();
+        return;
+      }
+      gameState.selected.push(key);
+      // Checa se a sequência tocada (ou início+fim em linha reta!) forma uma palavra escondida
+      const checkMatch = (cellsArr) => {
+        const strA = cellsArr.join('|');
+        const strB = [...cellsArr].reverse().join('|');
+        return gameState.placements.find(p => !gameState.foundWords.includes(p.word) && (p.cells.join('|') === strA || p.cells.join('|') === strB));
+      };
+      let hit = checkMatch(gameState.selected);
+      if (!hit && gameState.selected.length === 2) {
+        const [r1, c1] = gameState.selected[0].split(',').map(Number);
+        const [r2, c2] = gameState.selected[1].split(',').map(Number);
+        if (r1 === r2 || c1 === c2) {
+          const line = [];
+          const dr = Math.sign(r2 - r1), dc = Math.sign(c2 - c1);
+          const steps = Math.max(Math.abs(r2 - r1), Math.abs(c2 - c1));
+          for (let k = 0; k <= steps; k++) line.push(`${r1 + dr * k},${c1 + dc * k}`);
+          hit = checkMatch(line);
+        }
+      }
+      if (hit) {
+        gameState.foundWords.push(hit.word);
+        hit.cells.forEach(k => gameState.foundCells.add(k));
+        gameState.selected = [];
+        const wMeta = gameState.puzzle.words.find(w => w.word === hit.word);
+        addStars(4, false, true);
+        showToast(`🔍 Encontrou: ${hit.word}! (+4 ⭐)`);
+        if (wMeta) speakText(wMeta.speak, gameState.puzzle.lang);
+        if (gameState.foundWords.length === gameState.placements.length) {
+          addStars(8, true, true);
+          showToast('🏆 Caça-Palavras Completo! (+8 ⭐ bônus!)');
+        }
+      } else if (gameState.selected.length >= 10) {
+        gameState.selected = [];
+      }
+      renderGamesView();
+    }
+
+    function renderWordSearchGame(content, navTitle) {
+      const list = typeof WORDSEARCH_PUZZLES_V10 !== 'undefined' ? WORDSEARCH_PUZZLES_V10 : [];
+      const p = gameState.puzzle;
+      const doneAll = gameState.foundWords.length === gameState.placements.length;
+      navTitle.textContent = `🔍 Caça-Palavras (${gameState.idx + 1}/${list.length})`;
+      let gridHTML = '';
+      for (let r = 0; r < p.size; r++) {
+        for (let c = 0; c < p.size; c++) {
+          const key = `${r},${c}`;
+          const isFound = gameState.foundCells.has(key);
+          const isSel = gameState.selected.includes(key);
+          gridHTML += `<button type="button" class="ws-cell ${isFound ? 'found' : ''} ${isSel ? 'selected' : ''}" onclick="tapWordSearchCell(${r},${c})">${gameState.grid[r][c]}</button>`;
+        }
+      }
+      const wordsHTML = p.words.map(w => {
+        const found = gameState.foundWords.includes(w.word);
+        return `<span style="padding:6px 10px; border-radius:999px; font-size:0.84em; font-weight:900; border:2px solid ${found ? '#16A34A' : '#CBD5E1'}; background:${found ? '#DCFCE7' : '#FFF'}; color:${found ? '#166534' : '#334155'}; text-decoration:${found ? 'line-through' : 'none'};">${found ? '✅ ' : ''}${escapeHTML(w.word)} (${escapeHTML(w.clue)})</span>`;
+      }).join('');
+
+      content.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <span style="font-size:0.78em; font-weight:900; color:var(--primary-dark);">${escapeHTML(p.cat)}</span>
+            <h3 style="font-size:1.08em;">${escapeHTML(p.title)}</h3>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
+          </div>
+        </div>
+        <p style="font-size:0.82em; color:var(--text-muted); margin-bottom:6px;">Toque na <strong>primeira</strong> e na <strong>última letra</strong> (ou em todas as letras) de cada palavra!</p>
+        <div class="ws-grid" style="grid-template-columns:repeat(${p.size}, auto);">${gridHTML}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:12px 0;">${wordsHTML}</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          ${gameState.selected.length ? `<button type="button" class="btn-outline" onclick="gameState.selected=[]; renderGamesView();">🧹 Limpar seleção</button>` : ''}
+          ${doneAll ? `<button type="button" class="btn-primary btn-pulse" onclick="startWordSearchGame(${gameState.idx + 1})">Próximo Caça-Palavras →</button>` : ''}
+        </div>
+      `;
+    }
+
+    /* ==================== NOVO JOGO 3: 💬 COMPLETE O DIÁLOGO & PERTO/LONGE (pp. 68, 74, 76, 108!) ==================== */
+    function startDialogGame(idx = 0) {
+      const list = typeof DIALOG_NEARFAR_V10 !== 'undefined' ? DIALOG_NEARFAR_V10 : [];
+      const safeIdx = ((idx % list.length) + list.length) % list.length;
+      const cur = list[safeIdx];
+      gameState = { mode: 'dialog', idx: safeIdx, cur, activeLine: 0, filled: cur.lines.map(() => ''), wrongMsg: '', done: false };
+      renderGamesView();
+    }
+
+    function pickDialogWord(word) {
+      if (gameState.done) return;
+      const line = gameState.cur.lines[gameState.activeLine];
+      if (!line) return;
+      if (word === line.blank) {
+        gameState.filled[gameState.activeLine] = word;
+        gameState.wrongMsg = '';
+        addStars(3, false, true);
+        const spokenLine = line.text.replace('____', word);
+        speakText(spokenLine, gameState.cur.lang);
+        const nextEmpty = gameState.filled.findIndex(v => !v);
+        if (nextEmpty >= 0) gameState.activeLine = nextEmpty;
+        else {
+          gameState.done = true;
+          addStars(8, true, true);
+          showToast('💬 Diálogo perfeito! (+8 ⭐ bônus!)');
+        }
+      } else {
+        gameState.wrongMsg = `🤔 Ops! "${word}" não encaixa aqui. Olhe se é PERTO/LONGE ou 1/VÁRIOS e tente de novo!`;
+      }
+      renderGamesView();
+    }
+
+    function renderDialogGame(content, navTitle) {
+      const list = typeof DIALOG_NEARFAR_V10 !== 'undefined' ? DIALOG_NEARFAR_V10 : [];
+      const d = gameState.cur;
+      navTitle.textContent = `💬 Diálogo & Perto/Longe (${gameState.idx + 1}/${list.length})`;
+      const linesHTML = d.lines.map((ln, i) => {
+        const val = gameState.filled[i];
+        const parts = ln.text.split('____');
+        return `
+          <div class="dialog-line-box ${!gameState.done && gameState.activeLine === i ? 'active-line' : ''}" onclick="if(!gameState.filled[${i}]){ gameState.activeLine=${i}; renderGamesView(); }">
+            <div style="font-size:0.94em; font-weight:800; color:#1E293B;">
+              <span style="color:var(--primary-dark);">${escapeHTML(ln.speaker)}:</span>
+              ${escapeHTML(parts[0])}<span class="dialog-blank-slot ${val ? 'ok' : ''}">${val ? escapeHTML(val) : '_____'}</span>${escapeHTML(parts[1] || '')}
+            </div>
+            ${val ? '<span>✅</span>' : (gameState.activeLine === i ? '<span style="font-size:0.78em; font-weight:900; color:var(--primary);">👈 Escolha abaixo</span>' : '')}
+          </div>
+        `;
+      }).join('');
+
+      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" onclick="pickDialogWord('${escapeHTML(w)}')">${escapeHTML(w)}</button>`).join('');
+
+      content.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <span style="font-size:0.8em; font-weight:900; color:var(--primary-dark);">${escapeHTML(d.tag)}</span>
+            <p style="font-size:0.88em; color:#334155; font-weight:700;">${escapeHTML(d.scene)}</p>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startDialogGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startDialogGame(${gameState.idx + 1})">▶️</button>
+          </div>
+        </div>
+        ${linesHTML}
+        ${!gameState.done ? `<div style="margin-top:12px; text-align:center;"><p style="font-size:0.84em; font-weight:800; color:var(--text-muted); margin-bottom:6px;">Banco de Palavras (toque na certa!):</p><div class="unscramble-pool">${bankHTML}</div></div>` : ''}
+        ${gameState.wrongMsg ? `<div class="lab-feedback err">${escapeHTML(gameState.wrongMsg)}</div>` : ''}
+        ${gameState.done ? `
+          <div class="lab-feedback ok">🎉 Excelente! Todas as falas estão certinhas!</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+            ${renderAudioPair(d.fullSpeak, d.lang, '🔊 Ouvir Diálogo Completo')}
+            <button type="button" class="btn-primary btn-pulse" onclick="startDialogGame(${gameState.idx + 1})">Próximo Desafio →</button>
+          </div>
+        ` : ''}
+      `;
     }
 
     /* JOGO 1: LISTEN & POINT (COM MODO TARTARUGA + "NÃO SEI" + SIGNIFICADO EM PORTUGUÊS!) */
     function startListenPointGame(cat = 'all') {
-      const isLiz = state.activeProfile === 'liz';
+      const isLiz = isYoungProfile();
       const rawBank = isLiz ? GAMES_VOCAB_BANK.liz : GAMES_VOCAB_BANK.ester;
       const bank = cat === 'all' ? rawBank : rawBank.filter(x => x.cat === cat);
       const targets = shuffleArray(bank).slice(0, isLiz ? 5 : 6);
@@ -2532,7 +3387,7 @@
 
     /* JOGO 2: MEMÓRIA MULTIDISCIPLINAR (EN + INFLUX + ES + CONTAS/SÍLABAS) */
     function startMemoryGame(variant = 'ingles') {
-      const isLiz = state.activeProfile === 'liz';
+      const isLiz = isYoungProfile();
       let pairs = [];
       if (isLiz) {
         const chosen = shuffleArray(GAMES_VOCAB_BANK.liz).slice(0, 4);
@@ -2605,7 +3460,7 @@
 
     /* JOGO 3: FLASHCARDS VIRÁVEIS (COM TRADUÇÃO EM ÁUDIO PT-BR + EN/ES NATIVO!) */
     function startFlipCardsGame(cat = 'all') {
-      const isLiz = state.activeProfile === 'liz';
+      const isLiz = isYoungProfile();
       const raw = isLiz ? GAMES_VOCAB_BANK.liz : GAMES_VOCAB_BANK.ester;
       const pool = cat === 'all' ? raw : raw.filter(x => x.cat === cat);
       const deck = shuffleArray(pool).slice(0, isLiz ? 8 : 10);
@@ -2673,7 +3528,7 @@
 
     /* JOGO 4: LIGAR OS PONTOS */
     function startMatchPairsGame(deckIdx = 0) {
-      const decks = state.activeProfile === 'liz' ? MATCH_DECKS_V9.liz : MATCH_DECKS_V9.ester;
+      const decks = isYoungProfile() ? MATCH_DECKS_V9.liz : MATCH_DECKS_V9.ester;
       const idx = deckIdx % decks.length;
       const deck = decks[idx];
       gameState = {
@@ -2900,8 +3755,8 @@
       document.getElementById('dad-stats-name').textContent = prof.name;
       document.getElementById('reward-input').value = prof.rewardText;
       document.getElementById('pin-enabled-toggle').checked = Boolean(state.pinLockEnabled);
-      document.getElementById('pin-ester-input').value = state.profiles.ester.pin || '0408';
-      document.getElementById('pin-liz-input').value = state.profiles.liz.pin || '2803';
+      document.getElementById('pin-ester-input').value = state.profiles.ester.pin || PROFILE_META.ester.defaultPin;
+      document.getElementById('pin-liz-input').value = state.profiles.liz.pin || PROFILE_META.liz.defaultPin;
       document.getElementById('neural-tts-toggle').checked = loadVoicePrefs().neuralEnabled !== false;
       renderDadAnalytics(prof);
       refreshAudioCacheStats();
@@ -2965,9 +3820,11 @@
     function lockProfilesNow() {
       state.pinLockEnabled = true;
       unlockedSessionProfiles = { ester: false, liz: false };
+      try { sessionStorage.removeItem('tp_unlocked_profile'); } catch (e) {}
       saveState(state);
       closeDadModal();
-      showToast('🔒 Perfis trancados por PIN!');
+      openLoginScreen();
+      showToast('🔒 Perfis trancados! Escolha quem vai entrar.');
     }
 
     async function refreshAudioCacheStats() {
@@ -3018,6 +3875,7 @@
     }
 
     async function pullCloudState(manual = false) {
+      if (isGuestSession) return;
       const cfg = loadSyncCfg();
       if (!cfg.url || !cfg.code) return;
       setSyncPill('syncing', '🔄 Sincronizando...');
@@ -3026,12 +3884,22 @@
         const res = await fetch(`${cfg.url}${sep}code=${encodeURIComponent(cfg.code)}`);
         const data = await res.json();
         if (data && data.ok && data.state && data.state.profiles) {
+          const remoteEpoch = Number(data.state.resetEpoch) || 0;
+          if (remoteEpoch < RESET_EPOCH) {
+            // Reset v10.0 solicitado: sobrescreve a nuvem antiga (v9) com o estado limpo zerado!
+            state = getDefaultState();
+            saveState(state, true);
+            await pushCloudState(false);
+            if (manual) showToast('🧹 Reset v10.0 sincronizado na nuvem (Ester e Liz zeradas)!');
+            setSyncPill('ok', '☁️ Sincronizado');
+            return;
+          }
           const rTs = Number(data.updatedAt || data.state.updatedAt || 0);
           if (rTs > (state.updatedAt || 0) || manual) {
             state = upgradeStateToV9(data.state);
             state.updatedAt = rTs || Date.now();
             saveState(state, true);
-            switchProfile(state.activeProfile || 'ester');
+            if (unlockedSessionProfiles[state.activeProfile]) switchProfile(state.activeProfile || 'ester');
             if (manual) showToast('☁️ Atualizado da nuvem!');
           }
         }
@@ -3040,14 +3908,23 @@
     }
 
     async function pushCloudState(showToastOk = false) {
+      if (isGuestSession) return;
       const cfg = loadSyncCfg();
       if (!cfg.url || !cfg.code) return;
       setSyncPill('syncing', '⏳ Salvando...');
       try {
+        const payloadState = {
+          version: 10.0,
+          resetEpoch: RESET_EPOCH,
+          updatedAt: state.updatedAt || Date.now(),
+          activeProfile: state.activeProfile === 'liz' ? 'liz' : 'ester',
+          pinLockEnabled: Boolean(state.pinLockEnabled),
+          profiles: { ester: state.profiles.ester, liz: state.profiles.liz }
+        };
         const res = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'push', code: cfg.code, updatedAt: state.updatedAt || Date.now(), state })
+          body: JSON.stringify({ action: 'push', code: cfg.code, updatedAt: payloadState.updatedAt, state: payloadState })
         });
         const data = await res.json();
         if (data && data.ok) {
@@ -3097,9 +3974,23 @@
     async function triggerPWAInstall() { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; document.getElementById('btn-install-pwa')?.classList.add('hidden'); }
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 
-    // Inicialização v9.0
-    switchProfile(state.activeProfile || 'ester');
-    if (loadSyncCfg().url && loadSyncCfg().code) pullCloudState(false);
+    // Inicialização v10.0: verifica ?demo=1 ou exibe Tela Inicial com Senha!
+    (function bootThinkAndPlayV10() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1' || params.get('demo') === 'true') {
+        startDemoProfile(params.get('age') === '4' ? 'demo4' : 'demo7');
+        return;
+      }
+      const sessUnlocked = (() => { try { return sessionStorage.getItem('tp_unlocked_profile'); } catch (e) { return null; } })();
+      if (sessUnlocked === 'ester' || sessUnlocked === 'liz') {
+        unlockedSessionProfiles[sessUnlocked] = true;
+        document.getElementById('login-screen').classList.add('hidden');
+        switchProfile(sessUnlocked);
+      } else {
+        openLoginScreen();
+      }
+      if (loadSyncCfg().url && loadSyncCfg().code) pullCloudState(false);
+    })();
   </script>
 </body>
 </html>

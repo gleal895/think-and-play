@@ -1,15 +1,24 @@
-const CACHE_NAME = 'think-and-play-v9.0';
+const CACHE_NAME = 'think-and-play-v10.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './curriculum-languages.js',
   './curriculum-core.js',
+  './curriculum-v10-expansion.js',
   './games-shop-data.js',
   './manifest.json',
   './icon.svg',
   './family-art.jpg',
   './avatar-ester.jpg',
-  './avatar-liz.jpg'
+  './avatar-liz.jpg',
+  './avatar-demo.jpg',
+  './world-quarto.jpg',
+  './world-jardim.jpg',
+  './world-confeitaria.jpg',
+  './world-praia.jpg',
+  './world-floresta.jpg',
+  './world-castelo.jpg',
+  './world-espaco.jpg'
 ];
 
 self.addEventListener('install', (event) => {

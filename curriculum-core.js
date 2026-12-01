@@ -590,7 +590,10 @@ function buildCoreLessonsV9() {
 
 /* ================= RESOLUTOR DE QUESTÕES SEM REPETIÇÃO (AULAS, REVISÃO DIÁRIA & SIMULADO SEMANAL) ================= */
 function getAllLessonsV9() {
-  return [...buildLanguageLessonsV9(), ...buildCoreLessonsV9()];
+  const base = [...buildLanguageLessonsV9(), ...buildCoreLessonsV9()];
+  return typeof buildYearExpansionLessonsV10 === 'function'
+    ? buildYearExpansionLessonsV10(base)
+    : base;
 }
 
 function resolveLessonQuestions(lesson, seenSet = new Set()) {
@@ -605,9 +608,10 @@ function resolveLessonQuestions(lesson, seenSet = new Set()) {
   if (lesson.proceduralType === 'math3') return generateMathQuizQuestions(3, 3);
   if (lesson.proceduralType === 'math4') return generateMathQuizQuestions(4, 3);
   const pool = lesson.quizPool || [];
+  const limit = lesson.id === 'exam-u4-4' ? 8 : (lesson.world === 'exam' ? Math.min(4, pool.length) : Math.min(3, pool.length));
   const fresh = pool.filter(q => !seenSet.has(q.qId));
   const ordered = [...fresh, ...pool.filter(q => seenSet.has(q.qId))];
-  return ordered.slice(0, Math.min(3, ordered.length));
+  return ordered.slice(0, limit);
 }
 
 /* Constrói a REVISÃO DO DIA: pelo menos 3 questões de cada área (ou 1 por área se Liz para ficar leve, mas com 3 no modo completo!) */
