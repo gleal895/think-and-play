@@ -287,7 +287,7 @@
     .avatar-frame img { width: 100%; height: 100%; border-radius: 24px; object-fit: cover; display: block; }
     .av-overlay-head { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 2.3em; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
     .av-overlay-hair { position: absolute; top: -8px; right: -12px; font-size: 1.55em; background: #FFF; border-radius: 50%; padding: 2px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); pointer-events: none; }
-    .av-overlay-makeup { position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%); font-size: 1.35em; pointer-events: none; opacity: 0.92; }
+    .av-overlay-makeup { position: absolute; bottom: -10px; right: -10px; font-size: 1.45em; background: #FFF; border-radius: 50%; padding: 2px 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); pointer-events: none; }
     .av-overlay-outfit { position: absolute; bottom: -10px; left: -10px; font-size: 1.65em; background: #FFF; border-radius: 12px; padding: 2px 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.16); pointer-events: none; }
     .avatar-pet-btn {
       font-size: 3em; background: rgba(255,255,255,0.85); border: 2px solid #FFF; border-radius: 20px;
@@ -298,14 +298,18 @@
       border-radius: 14px; padding: 7px 14px; font-weight: 800; font-size: 0.86em; text-align: center;
     }
 
-    .icon-cat-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .icon-cat-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
     .icon-cat-btn {
-      flex: 0 0 auto; min-width: 78px; padding: 8px 10px; border-radius: 14px;
+      min-height: 58px; padding: 6px 4px; border-radius: 14px;
       border: 2px solid var(--card-border); background: #F8FAFC; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; font-size: 0.76em; color: var(--text-main);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-weight: 800; font-size: 0.72em; color: var(--text-main); text-align: center;
     }
-    .icon-cat-btn span.big-ic { font-size: 1.8em; line-height: 1.1; }
+    .icon-cat-btn span.big-ic { font-size: 1.65em; line-height: 1.1; }
     .icon-cat-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary-dark); }
+    @media (max-width: 620px) {
+      .icon-cat-bar { grid-template-columns: repeat(4, 1fr); }
+    }
 
     .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
     .shop-item-card {
@@ -611,15 +615,101 @@
     }
     .dialog-blank-slot.ok { border-style: solid; border-color: #16A34A; background: #DCFCE7; color: #166534; }
 
+    /* ==================== v11.0 UX MOBILE-FIRST, CARROSSEL, TARTARUGA GLOBAL & TOUCH >=44PX ==================== */
+    body.login-open { overflow: hidden; height: 100vh; }
+    .audio-btn { min-height: 44px; min-width: 44px; padding: 9px 14px; justify-content: center; }
+    .audio-btn-mini { min-height: 44px; min-width: 44px; padding: 8px 12px; font-size: 0.84em; }
+    .focus-close-btn, .focus-help-btn { min-width: 44px; min-height: 44px; width: 44px; height: 44px; }
+    .dad-gate-btn { min-height: 44px; min-width: 44px; padding: 8px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+
+    /* Compact Header (1 linha limpa no mobile ~58px!) */
+    header { padding: 8px 12px; flex-wrap: nowrap; gap: 8px; min-height: 58px; }
+    .brand-row { flex-wrap: nowrap; gap: 8px; min-width: 0; }
+    .header-stats { flex-wrap: nowrap; gap: 6px; flex-shrink: 0; }
+    .active-profile-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px;
+      border-radius: 999px; background: var(--bg-soft); border: 2px solid var(--primary);
+      font-weight: 800; font-size: 14px; color: var(--primary-dark); white-space: nowrap;
+    }
+    .active-profile-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+    /* Hero Compacto (Above-the-Fold Mobile!) */
+    .family-hero {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      margin-bottom: 12px; border-radius: 20px;
+    }
+    .family-hero-img { width: 62px; height: 62px; border-radius: 16px; aspect-ratio: 1/1; flex-shrink: 0; border: 2.5px solid var(--card-border); }
+    .family-hero-body { padding: 0; flex: 1; min-width: 0; gap: 4px; }
+    .family-hero-body h2 { font-size: 1.04em; line-height: 1.2; }
+    .mood-strip { padding: 4px 8px; font-size: 0.78em; gap: 6px; }
+
+    /* Demo 5-Second Welcome Strip */
+    .demo-welcome-card {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+      border: 2.5px solid #F59E0B; border-radius: 18px; padding: 12px 14px; margin-bottom: 12px;
+    }
+
+    /* Liz Giant Primary Play Card (Above the Fold!) */
+    .liz-play-hero {
+      background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+      color: #FFFFFF; border-radius: 24px; padding: 20px 16px; margin-bottom: 14px;
+      text-align: center; box-shadow: 0 12px 28px rgba(124,58,237,0.3);
+      border: 3px solid #FDE047;
+    }
+    .liz-giant-btn {
+      width: 100%; min-height: 68px; border-radius: 20px; border: none;
+      background: #FDE047; color: #581C87; font-size: 1.28em; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 6px 0 #CA8A04; margin-top: 12px;
+    }
+
+    /* Scrim forte de contraste sobre os 7 Mundos Ilustrados */
+    .cantinho-banner.has-world-bg::before {
+      background: linear-gradient(90deg, rgba(15,23,42,0.74) 0%, rgba(15,23,42,0.52) 55%, rgba(15,23,42,0.68) 100%);
+    }
+    .cantinho-text-glass {
+      background: rgba(15,23,42,0.58); backdrop-filter: blur(4px);
+      padding: 8px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    /* Carrossel Etapa 1 + Toggle Global Tartaruga */
+    .turtle-toggle-btn {
+      min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 2px solid #0F766E;
+      background: #F0FDFA; color: #0F766E; font-weight: 900; font-size: 0.82em; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+    }
+    .turtle-toggle-btn.active { background: #0F766E; color: #FFFFFF; }
+    .chunk-carousel-card {
+      background: linear-gradient(180deg, #FFFFFF, var(--bg-soft));
+      border: 3px solid var(--primary); border-radius: 22px; padding: 18px 14px;
+      text-align: center; margin: 10px 0 12px;
+    }
+    .carousel-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    .emoji-pad-btn.hint-glow { border-color: #F59E0B; background: #FEF9C3; box-shadow: 0 0 0 4px rgba(245,158,11,0.35); animation: ctaGlow 1.3s infinite; }
+    .shop-prog-bar { width: 100%; height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 2px; }
+    .shop-prog-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #16A34A); }
+    .liz-feel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .liz-feel-btn {
+      min-height: 96px; border-radius: 20px; border: 3px solid var(--card-border); background: #FFF;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-weight: 900; font-size: 0.88em; color: var(--text-main);
+    }
+    .ws-card-tight { padding: 12px 8px !important; }
+
     @media (max-width: 520px) {
-      header { position: static; padding: 10px 12px; }
+      header { position: sticky; top: 0; padding: 7px 10px; }
+      .brand-title { display: none; }
+      .brand-avatar { width: 38px; height: 34px; }
+      .dad-lbl-txt { display: none; }
+      .star-badge { padding: 5px 9px; font-size: 13px; }
       .worlds-grid { grid-template-columns: repeat(2, 1fr); }
       .memory-grid { grid-template-columns: repeat(3, 1fr); }
-      .cw-cell { width: 39px; height: 39px; }
-      .ws-cell { width: 34px; height: 34px; font-size: 0.92em; }
+      .cw-cell { width: 40px; height: 40px; }
+      .ws-cell { width: 39px; height: 39px; font-size: 0.96em; }
       .avatar-frame { width: 116px; height: 116px; }
       .login-profiles-grid { grid-template-columns: 1fr; }
       .trimester-tabs { grid-template-columns: repeat(2, 1fr); }
+      .profile-btn { padding: 6px 9px; font-size: 12.5px; min-height: 40px; }
     }
   </style>
 </head>
@@ -713,66 +803,65 @@
 
   <header>
     <div class="brand-row">
-      <div class="brand-pill" onclick="showHomeView()">
+      <div class="brand-pill" onclick="showHomeView()" title="Início">
         <img id="brand-header-img" src="./family-art.jpg" alt="Think &amp; Play" class="brand-avatar" />
         <span class="brand-title">✨ Think &amp; Play</span>
       </div>
-      <div id="family-profile-switcher" class="profile-switcher">
-        <button id="btn-ester" type="button" class="profile-btn active" onclick="requestProfileSwitch('ester')">
-          <img src="./avatar-ester.jpg" alt="Ester" /> Ester (<span id="hdr-age-ester">7</span>a)
-        </button>
-        <button id="btn-liz" type="button" class="profile-btn" onclick="requestProfileSwitch('liz')">
-          <img src="./avatar-liz.jpg" alt="Liz" /> Liz (<span id="hdr-age-liz">4</span>a)
-        </button>
+      <div id="family-profile-switcher" class="active-profile-chip">
+        <img id="hdr-active-avatar" src="./avatar-ester.jpg" alt="Perfil ativo" />
+        <span id="hdr-active-name">Ester (7a)</span>
       </div>
       <div id="demo-profile-switcher" class="profile-switcher hidden">
-        <button id="btn-demo7" type="button" class="profile-btn active" onclick="startDemoProfile('demo7')">👧 Demo 7a</button>
-        <button id="btn-demo4" type="button" class="profile-btn" onclick="startDemoProfile('demo4')">🧒 Demo 4a</button>
+        <button id="btn-demo7" type="button" class="profile-btn active" onclick="startDemoProfile('demo7')">👧 7a</button>
+        <button id="btn-demo4" type="button" class="profile-btn" onclick="startDemoProfile('demo4')">🧒 4a</button>
       </div>
     </div>
     <div class="header-stats">
-      <span id="sync-status-pill" class="sync-pill hidden">☁️ Sincronizado</span>
-      <button id="btn-install-pwa" type="button" class="install-btn hidden" onclick="triggerPWAInstall()">📲 Instalar</button>
-      <span id="star-counter" class="star-badge">⭐ 0 estrelas</span>
-      <button type="button" class="dad-gate-btn" style="background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE;" onclick="openLoginScreen()">🔄 Trocar</button>
-      <button id="btn-dad-gate" type="button" class="dad-gate-btn" onclick="openDadGate()">🔒 Papai</button>
+      <span id="sync-status-pill" class="sync-pill hidden">☁️</span>
+      <button id="btn-install-pwa" type="button" class="install-btn hidden" onclick="triggerPWAInstall()">📲</button>
+      <span id="star-counter" class="star-badge">⭐ 0</span>
+      <button type="button" class="dad-gate-btn" style="background:#EFF6FF; color:#1D4ED8;" title="Trocar Perfil" onclick="openLoginScreen()">🔄<span class="dad-lbl-txt"> Trocar</span></button>
+      <button id="btn-dad-gate" type="button" class="dad-gate-btn" title="Área do Papai" onclick="openDadGate()">🔒<span class="dad-lbl-txt"> Papai</span></button>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== 1. HOME VIEW v9.0 ==================== -->
+    <!-- ==================== 1. HOME VIEW v11.0 (MOBILE-FIRST ABOVE-THE-FOLD!) ==================== -->
     <section id="home-view">
-      <!-- 1º Banner da Família + Humor & Saúde do Avatar por Streak -->
+      <!-- 0º Card de Boas-Vindas do Modo Demo (?demo=1 — 5 segundos de clareza!) -->
+      <div id="demo-welcome-card" class="demo-welcome-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <strong style="color:#92400E; font-size:0.96em;">✨ Bem-vindo ao Think &amp; Play (Modo Demo)</strong>
+            <p style="font-size:0.82em; color:#78350F; margin-top:2px;">App educativo para 4 e 7 anos (7 mundos, voz nativa e lojinha). Você tem <strong>300 ⭐ grátis</strong> para testar sem salvar na nuvem — troque <strong>7a / 4a</strong> no topo!</p>
+          </div>
+          <button type="button" style="background:none; border:none; font-size:1.1em; font-weight:900; color:#92400E; cursor:pointer; min-width:36px; min-height:36px;" onclick="document.getElementById('demo-welcome-card').classList.add('hidden')">✕</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" class="btn-primary" style="padding:8px 12px; font-size:0.84em; min-height:44px;" onclick="startDailyMissionNow()">▶️ Testar Aula</button>
+          <button type="button" class="btn-secondary" style="padding:8px 12px; font-size:0.84em; min-height:44px;" onclick="openGamesHub()">🎮 Jogos</button>
+          <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.84em; min-height:44px; border-color:#F59E0B;" onclick="openRoomView('loja')">🛍️ Lojinha (300 ⭐)</button>
+        </div>
+      </div>
+
+      <!-- 1º Saudação Compacta + Humor (62px — deixa o CTA principal 100% acima da dobra!) -->
       <div class="family-hero">
-        <img src="./family-art.jpg" alt="Papai Gustavo, Ester e Liz" class="family-hero-img" />
+        <img id="hero-main-img" src="./family-art.jpg" alt="Think &amp; Play" class="family-hero-img" />
         <div class="family-hero-body">
           <h2 id="hero-greeting">Oi, Ester!</h2>
           <div id="hero-mood-strip" class="mood-strip"></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="hero-audio-btn" type="button" class="audio-btn audio-btn-mini" data-speak="Oi!" data-lang="pt-BR">🔊 Ouvir</button>
-            <button id="hero-turtle-btn" type="button" class="audio-btn audio-btn-mini turtle hidden" data-speak="Oi!" data-lang="pt-BR" data-rate="0.66">🐢 Devagar</button>
-          </div>
         </div>
+        <button id="hero-audio-btn" type="button" class="audio-btn audio-btn-mini" data-speak="Oi!" data-lang="pt-BR" title="Ouvir">🔊</button>
       </div>
 
-      <!-- 2º 🏆 META DA SEMANA NO TOPO (5 Mínima / 7 Máxima + Bônus!) -->
-      <div class="weekly-top-card">
-        <div class="weekly-header-row">
-          <strong style="color:#92400E; font-size:1.02em;">🏆 Meta da Semana (Mín. 5 • Máx. 7)</strong>
-          <span id="weekly-status-badge" style="font-size:0.82em; font-weight:800; color:var(--primary-dark);">0/7 dias</span>
-        </div>
-        <div class="progress-track" style="height:14px;">
-          <div id="weekly-bar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, #F59E0B, #16A34A);"></div>
-        </div>
-        <div id="weekly-dots" class="weekly-dots"></div>
-        <div id="reward-banner" style="font-size:0.84em; font-weight:800; color:#78350F;"></div>
-      </div>
+      <!-- 2Aº CARTÃO GIGANTE EXCLUSIVO DA LIZ (4 ANOS — ACIMA DA DOBRA, ZERO DÚVIDA!) -->
+      <div id="liz-primary-cta" class="liz-play-hero hidden"></div>
 
-      <!-- 3º ⭐ PAINEL SUPER VISÍVEL DA META DO DIA (2 PASSOS: MISSÃO + REVISÃO) -->
+      <!-- 2Bº ⭐ META DE HOJE (ESTER / DEMO 7a — ACIMA DA DOBRA!) -->
       <div id="today-hub-card" class="today-hub-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong id="today-hub-title" style="font-size:1.12em; color:var(--primary-dark);">⭐ Meta de Hoje (0 de 2)</strong>
-          <span id="today-box-reward-tag" style="font-size:0.8em; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px; border:1.5px solid #F59E0B;">🎁 Complete 2/2 para ganhar 1 Caixa Surpresa!</span>
+          <strong id="today-hub-title" style="font-size:1.08em; color:var(--primary-dark);">⭐ Meta de Hoje (0 de 2)</strong>
+          <span id="today-box-reward-tag" style="font-size:0.78em; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px; border:1.5px solid #F59E0B;">🎁 2/2 = 1 Caixa Surpresa!</span>
         </div>
         <div class="progress-track" style="height:10px; margin-top:8px;">
           <div id="today-progress-fill" class="progress-fill" style="width:0%;"></div>
@@ -780,72 +869,85 @@
         <div id="today-steps-grid" class="today-steps-grid"></div>
       </div>
 
-      <!-- Atalhos Especiais: Trilha Especial Prova de Sábado (Ester) + Simulado Semanal -->
+      <!-- 3º 🏆 TRILHA ESPECIAL PROVA DE SÁBADO (ESTER / EXEMPLO DEMO 7a) -->
       <div id="exam-saturday-card" class="exam-hero-banner">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
-          <div style="flex:1; min-width:210px;">
-            <span style="font-size:0.74em; font-weight:900; background:#FDE047; color:#713F12; padding:3px 9px; border-radius:999px;">🔥 ESPECIAL PROVA DE SÁBADO • inFlux Book 1</span>
-            <h3 style="font-size:1.14em; margin-top:6px;">🏆 Missão Prova de Sábado (Unit 3 &amp; Unit 4)</h3>
-            <p id="exam-hero-sub" style="font-size:0.84em; opacity:0.95; margin-top:3px;">Frutas &amp; Verduras, Perto/Longe (This/That/These/Those), Brinquedos, 11–20 + Simulado Oficial!</p>
+          <div style="flex:1; min-width:200px;">
+            <span id="exam-badge-tag" style="font-size:0.74em; font-weight:900; background:#FDE047; color:#713F12; padding:3px 9px; border-radius:999px;">🔥 ESPECIAL PROVA DE SÁBADO • inFlux Book 1</span>
+            <h3 id="exam-hero-title" style="font-size:1.1em; margin-top:6px;">🏆 Missão Prova de Sábado (Unit 3 &amp; Unit 4)</h3>
+            <p id="exam-hero-sub" style="font-size:0.83em; opacity:0.95; margin-top:3px;">Frutas &amp; Verduras, Perto/Longe, Brinquedos, 11–20 + Simulado!</p>
           </div>
-          <button type="button" class="games-entry-btn btn-pulse" style="background:#FDE047; color:#713F12;" onclick="openExamTrackView()">🚀 Abrir Trilha da Prova</button>
+          <button id="btn-open-exam-track" type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openExamTrackView()">🚀 Abrir Trilha</button>
         </div>
         <div class="exam-progress-bar"><div id="exam-progress-fill" class="exam-progress-fill" style="width:0%;"></div></div>
-        <div id="exam-progress-label" style="font-size:0.8em; font-weight:800; opacity:0.95;">0 de 8 etapas concluídas • Sem limite diário para revisar antes de sábado!</div>
+        <div id="exam-progress-label" style="font-size:0.8em; font-weight:800; opacity:0.95;">0 de 8 etapas concluídas</div>
       </div>
 
-      <div class="special-row">
-        <div id="influx-quick-card" class="special-banner special-influx">
-          <div>
-            <strong style="font-size:1.02em;">🧩 Jogos da Prova inFlux</strong>
-            <p style="font-size:0.82em; opacity:0.95; margin-top:3px;">Desembaralhe Frases (p. 108), Caça-Palavras &amp; Diálogo Perto/Longe!</p>
-          </div>
-          <button type="button" class="games-entry-btn" onclick="openGamesHub(); startUnscrambleGame();">🧩 Treinar Agora</button>
-        </div>
-        <div id="simulado-card" class="special-banner special-simulado">
-          <div>
-            <strong style="font-size:1.02em;">📝 Simulado da Semana</strong>
-            <p id="simulado-desc" style="font-size:0.82em; opacity:0.95; margin-top:3px;">Todas as 7 matérias juntas valendo até +100 ⭐!</p>
-          </div>
-          <button id="btn-start-simulado" type="button" class="games-entry-btn" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
-        </div>
-      </div>
-
-      <!-- 4º 🏠 CASINHA & 🛍️ LOJINHA DAS ESTRELINHAS (CENÁRIO ILUSTRADO REAL ATRÁS DO AVATAR!) -->
+      <!-- 4º 🏠 CASINHA & 🛍️ LOJINHA (COM SCRIM DE ALTO CONTRASTE SOBRE O CENÁRIO ILUSTRADO!) -->
       <div id="home-cantinho-banner" class="cantinho-banner has-world-bg">
         <div class="cantinho-preview">
           <div class="cantinho-avatar-thumb">
             <img id="home-avatar-img" src="./avatar-ester.jpg" alt="Meu Avatar" />
             <span id="home-avatar-hat" class="cantinho-mini-hat">🎀</span>
           </div>
-          <div>
-            <h3 id="home-cantinho-title" style="font-size:1.06em; margin-bottom:2px; text-shadow:0 1px 4px rgba(0,0,0,0.45);">🏠 Minha Casinha &amp; Lojinha</h3>
-            <p id="home-cantinho-sub" style="font-size:0.82em; opacity:0.98; text-shadow:0 1px 3px rgba(0,0,0,0.45);">Roupas, penteados, maquiagem, pets, móveis e 7 Mundos Ilustrados!</p>
+          <div class="cantinho-text-glass">
+            <h3 id="home-cantinho-title" style="font-size:1.02em; margin-bottom:2px; color:#FFFFFF;">🏠 Minha Casinha &amp; Lojinha</h3>
+            <p id="home-cantinho-sub" style="font-size:0.8em; color:#F1F5F9;">Troque roupas, pets e 7 Mundos Ilustrados!</p>
             <div id="home-mystery-pill" class="mystery-pill hidden">🎁 Caixa Surpresa pronta!</div>
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btn-open-studio" type="button" class="games-entry-btn" onclick="openRoomView('casinha')">🏠 Casinha</button>
-          <button type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12;" onclick="openRoomView('loja')">🛍️ Lojinha</button>
+          <button id="btn-open-studio" type="button" class="games-entry-btn" style="min-height:44px;" onclick="openRoomView('casinha')">🏠 Casinha</button>
+          <button type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openRoomView('loja')">🛍️ Lojinha</button>
         </div>
       </div>
 
       <!-- 5º 🗺️ EXPLORAR POR TEMA — 7 MUNDOS × 12 MESES! -->
       <div class="card">
-        <div class="section-title">🗺️ Explorar por Tema (7 Mundos • Trilha 12 Meses)</div>
-        <p style="font-size:0.84em; color:var(--text-muted); margin-bottom:8px;">
-          Cada um dos <strong>7 mundos</strong> (incluindo <strong>💛 Emoções &amp; Mente Saudável</strong>) tem <strong>48 missões progressivas para o ano inteiro</strong>!
+        <div id="worlds-section-title" class="section-title">🗺️ 7 Mundos (Trilhas de 12 Meses)</div>
+        <p id="worlds-section-sub" style="font-size:0.84em; color:var(--text-muted); margin-bottom:8px;">
+          48 missões progressivas por mundo para o ano inteiro — incluindo <strong>💛 Emoções &amp; Mente Saudável</strong>!
         </p>
         <div id="worlds-grid" class="worlds-grid"></div>
       </div>
 
-      <!-- 6º 🎮 OFICINA DE JOGOS -->
+      <!-- 6º 🎮 OFICINA DE JOGOS + ATALHOS -->
       <div class="games-entry-banner">
         <div>
           <h3>🎮 Oficina de Jogos</h3>
-          <p style="font-size:0.86em; opacity:0.95;">Caça-Palavras, Desembaralhe a Frase, Complete o Diálogo, 22 Cruzadinhas, Memória, Flashcards e mais!</p>
+          <p id="games-banner-sub" style="font-size:0.85em; opacity:0.95;">Caça-Palavras, Desembaralhe, Diálogo, 22 Cruzadinhas, Memória e mais!</p>
         </div>
-        <button type="button" class="games-entry-btn" onclick="openGamesHub()">🎮 Abrir Jogos</button>
+        <button type="button" class="games-entry-btn" style="min-height:44px;" onclick="openGamesHub()">🎮 Abrir Jogos</button>
+      </div>
+
+      <div id="special-secondary-row" class="special-row">
+        <div id="influx-quick-card" class="special-banner special-influx">
+          <div>
+            <strong style="font-size:1.02em;">🧩 Jogos da Prova inFlux</strong>
+            <p style="font-size:0.82em; opacity:0.95; margin-top:3px;">Desembaralhe Frases (p. 108), Caça-Palavras &amp; Diálogo Perto/Longe!</p>
+          </div>
+          <button type="button" class="games-entry-btn" style="min-height:44px;" onclick="openGamesHub(); startUnscrambleGame();">🧩 Treinar Agora</button>
+        </div>
+        <div id="simulado-card" class="special-banner special-simulado">
+          <div>
+            <strong style="font-size:1.02em;">📝 Simulado da Semana</strong>
+            <p id="simulado-desc" style="font-size:0.82em; opacity:0.95; margin-top:3px;">Todas as 7 matérias juntas valendo até +100 ⭐!</p>
+          </div>
+          <button id="btn-start-simulado" type="button" class="games-entry-btn" style="min-height:44px;" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
+        </div>
+      </div>
+
+      <!-- 7º 🏆 META DA SEMANA (ABAIXO DOS CTAS PRINCIPAIS — ZERO BLOQUEIO NA 1ª DOBRA!) -->
+      <div id="weekly-top-card" class="weekly-top-card">
+        <div class="weekly-header-row">
+          <strong style="color:#92400E; font-size:0.98em;">🏆 Meta da Semana (Mín. 5 • Máx. 7)</strong>
+          <span id="weekly-status-badge" style="font-size:0.82em; font-weight:800; color:var(--primary-dark);">0/7 dias</span>
+        </div>
+        <div class="progress-track" style="height:12px;">
+          <div id="weekly-bar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, #F59E0B, #16A34A);"></div>
+        </div>
+        <div id="weekly-dots" class="weekly-dots"></div>
+        <div id="reward-banner" style="font-size:0.82em; font-weight:800; color:#78350F;"></div>
       </div>
     </section>
 
@@ -879,11 +981,12 @@
       <div id="room-content" class="card"></div>
     </section>
 
-    <!-- ==================== 4. SESSION VIEW (AULA / REVISÃO / SIMULADO MINIMALISTA) ==================== -->
+    <!-- ==================== 4. SESSION VIEW (AULA / REVISÃO / SIMULADO MINIMALISTA + TARTARUGA GLOBAL) ==================== -->
     <section id="session-view" class="hidden">
       <div class="focus-top-bar">
         <button type="button" class="focus-close-btn" onclick="confirmExitSession()">✕</button>
         <div class="focus-progress-track"><div id="focus-progress-fill" class="focus-progress-fill" style="width:20%;"></div></div>
+        <button id="session-turtle-toggle" type="button" class="turtle-toggle-btn" onclick="toggleGlobalTurtleMode()" title="Falar mais devagar">🐢</button>
         <span id="focus-star-pill" class="star-badge">⭐ 0</span>
         <button type="button" class="focus-help-btn" title="Ajuda rápida" onclick="toggleFocusHelp()">?</button>
       </div>
@@ -1070,6 +1173,8 @@
     let pendingBuyItemId = null;
     let esterPinBuffer = '';
     let lizPinBuffer = [];
+    let lizPinMisses = 0;
+    let globalTurtleMode = false;
     let activeWorldId = null;
     let activeTrimester = 1;
     let studioMode = 'casinha'; // 'casinha' | 'loja'
@@ -1490,11 +1595,24 @@
       return null;
     }
 
+    function toggleGlobalTurtleMode() {
+      globalTurtleMode = !globalTurtleMode;
+      updateTurtleToggleUI();
+      showToast(globalTurtleMode ? '🐢 Modo Tartaruga LIGADO (fala devagarinho!)' : '⚡ Velocidade normal ativada!');
+    }
+
+    function updateTurtleToggleUI() {
+      const btn = document.getElementById('session-turtle-toggle');
+      if (!btn) return;
+      btn.classList.toggle('active', globalTurtleMode);
+      btn.textContent = globalTurtleMode ? '🐢 ON' : '🐢';
+    }
+
     function speakWithBrowserFallback(cleanText, normLang, btnEl, customRate) {
       if (!('speechSynthesis' in window)) { if (btnEl) restoreSpeechButton(btnEl); return; }
       const u = new SpeechSynthesisUtterance(cleanText);
       u.lang = normLang;
-      u.rate = customRate || (isYoungProfile() ? 0.82 : 0.92);
+      u.rate = customRate || (globalTurtleMode ? 0.68 : (isYoungProfile() ? 0.80 : 0.92));
       const v = pickBestVoice(normLang);
       if (v) u.voice = v;
       if (btnEl) {
@@ -1517,7 +1635,9 @@
 
       const normLang = normalizeLang(lang);
       const cacheKey = `${normLang}|${cleanText.toLowerCase()}`;
-      const playbackRate = customRate ? Math.max(0.65, Math.min(1.0, customRate)) : (isYoungProfile() ? 0.90 : 1.0);
+      const playbackRate = customRate
+        ? Math.max(0.65, Math.min(1.0, customRate))
+        : (globalTurtleMode ? 0.72 : (isYoungProfile() ? 0.88 : 1.0));
       const prefs = loadVoicePrefs();
       const cfg = loadSyncCfg();
       const useNeural = !isGuestSession && prefs.neuralEnabled !== false && Boolean(cfg.url && cfg.code);
@@ -1544,12 +1664,12 @@
     }
 
     function renderAudioPair(speak, lang = 'pt-BR', label = '🔊 Ouvir', showTurtle = null) {
-      const isLiz = isYoungProfile();
-      const turtleOn = showTurtle === null ? isLiz : showTurtle;
+      const wantTurtle = showTurtle !== null ? showTurtle : (!globalTurtleMode && isYoungProfile());
+      const cls = lang === 'pt-BR' ? 'audio-btn audio-btn-mini pt-btn' : 'audio-btn audio-btn-mini';
       return `
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(speak)}" data-lang="${escapeHTML(lang)}">${label}</button>
-          ${turtleOn ? `<button type="button" class="audio-btn audio-btn-mini turtle" data-speak="${escapeHTML(speak)}" data-lang="${escapeHTML(lang)}" data-rate="0.68">🐢 Devagar</button>` : ''}
+          <button type="button" class="${cls}" data-speak="${escapeHTML(speak)}" data-lang="${escapeHTML(lang)}">${globalTurtleMode ? '🐢 ' : ''}${label}</button>
+          ${wantTurtle ? `<button type="button" class="audio-btn audio-btn-mini turtle" data-speak="${escapeHTML(speak)}" data-lang="${escapeHTML(lang)}" data-rate="0.68">🐢 Devagar</button>` : ''}
         </span>
       `;
     }
@@ -1572,14 +1692,13 @@
     function updateStarCounter() {
       const prof = state.profiles[state.activeProfile];
       if (!prof) return;
-      const txt = `⭐ ${prof.stars} estrelas`;
-      document.getElementById('star-counter').textContent = txt;
+      const txt = `⭐ ${prof.stars}`;
+      const sc = document.getElementById('star-counter');
+      if (sc) sc.textContent = txt;
       ['world-star-pill', 'exam-star-pill', 'room-star-pill', 'focus-star-pill', 'games-star-pill'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = `⭐ ${prof.stars}`;
       });
-      if (state.profiles.ester) document.getElementById('hdr-age-ester').textContent = calcAgeFromDOB(state.profiles.ester.birthDate);
-      if (state.profiles.liz) document.getElementById('hdr-age-liz').textContent = calcAgeFromDOB(state.profiles.liz.birthDate);
     }
 
     function addStars(amount, countGame = false, fromGame = true) {
@@ -1629,12 +1748,19 @@
       stopAllSpeech();
       activeSession = null; gameState = null; activeWorldId = null;
       backToLoginChoose();
+      document.body.classList.add('login-open');
       document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function closeLoginScreen() {
+      document.body.classList.remove('login-open');
+      document.getElementById('login-screen').classList.add('hidden');
     }
 
     function backToLoginChoose() {
       esterPinBuffer = '';
       lizPinBuffer = [];
+      lizPinMisses = 0;
       ['login-step-choose', 'login-step-ester', 'login-step-liz', 'login-step-demo'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
       document.getElementById('login-step-choose').classList.remove('hidden');
       document.getElementById('login-subtitle').textContent = 'Quem vai brincar e aprender hoje?';
@@ -1643,7 +1769,7 @@
     function openLoginAuth(pid) {
       if (!state.pinLockEnabled || unlockedSessionProfiles[pid]) {
         isGuestSession = false;
-        document.getElementById('login-screen').classList.add('hidden');
+        closeLoginScreen();
         switchProfile(pid);
         return;
       }
@@ -1654,6 +1780,7 @@
         document.getElementById('login-step-ester').classList.remove('hidden');
       } else {
         lizPinBuffer = [];
+        lizPinMisses = 0;
         renderLizEmojiPad();
         document.getElementById('login-step-liz').classList.remove('hidden');
         speakText('Oi Liz! Toque nos três desenhinhos secretos para entrar!', 'pt-BR');
@@ -1695,7 +1822,7 @@
         isGuestSession = false;
         unlockedSessionProfiles.ester = true;
         try { sessionStorage.setItem('tp_unlocked_profile', 'ester'); } catch (e) {}
-        document.getElementById('login-screen').classList.add('hidden');
+        closeLoginScreen();
         switchProfile('ester');
         showToast('🔓 Bem-vinda, Ester!');
       } else {
@@ -1706,10 +1833,12 @@
     }
 
     function renderLizEmojiPad() {
+      const expectedSeq = Array.from(state.profiles.liz.pin || PROFILE_META.liz.defaultPin);
       const slots = [0, 1, 2].map(i => lizPinBuffer[i] || '⬜').join(' ');
       document.getElementById('liz-pin-display').textContent = slots;
+      const hintNext = lizPinMisses >= 2 ? expectedSeq[lizPinBuffer.length] : null;
       const pad = document.getElementById('liz-emoji-pad');
-      pad.innerHTML = LIZ_PIN_EMOJIS.map(em => `<button type="button" class="emoji-pad-btn" onclick="tapLizEmoji('${em}')">${em}</button>`).join('');
+      pad.innerHTML = LIZ_PIN_EMOJIS.map(em => `<button type="button" class="emoji-pad-btn ${hintNext === em ? 'hint-glow' : ''}" onclick="tapLizEmoji('${em}')">${em}</button>`).join('');
     }
 
     function tapLizEmoji(em) {
@@ -1722,15 +1851,22 @@
           if (lizPinBuffer.join('') === expectedSeq.join('')) {
             isGuestSession = false;
             unlockedSessionProfiles.liz = true;
+            lizPinMisses = 0;
             try { sessionStorage.setItem('tp_unlocked_profile', 'liz'); } catch (e) {}
-            document.getElementById('login-screen').classList.add('hidden');
+            closeLoginScreen();
             switchProfile('liz');
             showToast('🦋 Bem-vinda, Liz!');
           } else {
-            showToast('🤔 Ops! Tente a sequência mágica de novo!');
-            speakText('Ops! Vamos tentar os três desenhinhos de novo!', 'pt-BR');
+            lizPinMisses++;
             lizPinBuffer = [];
             renderLizEmojiPad();
+            if (lizPinMisses >= 2) {
+              showToast('✨ Dica mágica acesa! Siga o desenho que está brilhando!');
+              speakText('Dica mágica! Toque no desenhinho que está brilhando!', 'pt-BR');
+            } else {
+              showToast('🤔 Ops! Tente a sequência mágica de novo!');
+              speakText('Ops! Vamos tentar os três desenhinhos de novo!', 'pt-BR');
+            }
           }
         }, 160);
       }
@@ -1746,7 +1882,8 @@
       demoAgeProfile = demoId === 'demo4' ? 'demo4' : 'demo7';
       if (!state.profiles.demo7) state.profiles.demo7 = getDefaultProfileV9('demo7');
       if (!state.profiles.demo4) state.profiles.demo4 = getDefaultProfileV9('demo4');
-      document.getElementById('login-screen').classList.add('hidden');
+      closeLoginScreen();
+      document.getElementById('demo-welcome-card')?.classList.remove('hidden');
       switchProfile(demoAgeProfile);
       showToast(`✨ Modo Visitante (${demoAgeProfile === 'demo4' ? '4 anos' : '7 anos'}) com 300 ⭐ de teste!`);
     }
@@ -1765,13 +1902,15 @@
     }
 
     function submitProfilePin() { submitEsterPin(); }
-    function enterGuestMode() { closePinModal(); openDemoPicker(); document.getElementById('login-screen').classList.remove('hidden'); }
+    function enterGuestMode() { closePinModal(); openDemoPicker(); document.body.classList.add('login-open'); document.getElementById('login-screen').classList.remove('hidden'); }
     function closePinModal() { pendingPinProfile = null; document.getElementById('pin-modal').classList.remove('open'); }
 
     function switchProfile(pid) {
       stopAllSpeech();
       activeSession = null; gameState = null; activeWorldId = null;
       state.activeProfile = pid;
+      globalTurtleMode = isYoungProfile(pid);
+      updateTurtleToggleUI();
       if (!isGuestSession) saveState(state);
       document.body.classList.toggle('theme-liz', isYoungProfile(pid));
       document.getElementById('family-profile-switcher').classList.toggle('hidden', isGuestSession);
@@ -1782,8 +1921,13 @@
         document.getElementById('btn-demo7').classList.toggle('active', pid === 'demo7');
         document.getElementById('btn-demo4').classList.toggle('active', pid === 'demo4');
       } else {
-        document.getElementById('btn-ester').classList.toggle('active', pid === 'ester');
-        document.getElementById('btn-liz').classList.toggle('active', pid === 'liz');
+        const meta = PROFILE_META[pid] || PROFILE_META.ester;
+        const prof = state.profiles[pid];
+        const age = calcAgeFromDOB(prof.birthDate);
+        const avImg = document.getElementById('hdr-active-avatar');
+        const avName = document.getElementById('hdr-active-name');
+        if (avImg) avImg.src = meta.avatarImg;
+        if (avName) avName.textContent = `${meta.name} (${age}a)`;
       }
       showHomeView();
     }
@@ -1802,7 +1946,7 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    /* ==================== RENDER HOME v10.0 ==================== */
+    /* ==================== RENDER HOME v11.0 (MOBILE-FIRST ABOVE-THE-FOLD + LIZ ULTRA-CLEAN!) ==================== */
     function renderHome() {
       const pid = state.activeProfile;
       const prof = state.profiles[pid];
@@ -1814,34 +1958,198 @@
 
       updateStarCounter();
 
-      // Banner: em modo Demo usa avatar genérico (sem foto da família!)
-      const heroImg = document.querySelector('.family-hero-img');
-      if (heroImg) heroImg.src = isGuestSession ? './avatar-demo.jpg' : './family-art.jpg';
+      // Demo Welcome Strip apenas em modo Visitante (?demo=1)
+      const demoCard = document.getElementById('demo-welcome-card');
+      if (demoCard && !isGuestSession) demoCard.classList.add('hidden');
 
-      // 1) Banner Família + Saúde/Humor do Avatar por Streak
+      // Hero compacto (62px — deixa o CTA principal 100% acima da dobra no celular!)
+      const heroImg = document.getElementById('hero-main-img');
+      if (heroImg) {
+        heroImg.src = isGuestSession ? './avatar-demo.jpg' : meta.avatarImg;
+        heroImg.alt = isGuestSession ? 'Mascote Think & Play' : prof.name;
+      }
+
       const health = getAvatarHealthInfo(prof);
       const missionDone = prof.lastDailyMissionDate === today;
       const reviewDone = prof.lastDailyReviewDate === today;
       const dailyCount = (missionDone ? 1 : 0) + (reviewDone ? 1 : 0);
 
-      const firstName = isGuestSession ? (isLiz ? 'Visitante (4a)' : 'Visitante (7a)') : prof.name;
+      const firstName = isGuestSession ? (isLiz ? 'Visitante 4a' : 'Visitante 7a') : prof.name;
       const greet = isLiz
-        ? (dailyCount < 2 ? `Oi, ${firstName}! Toque no botão grande brilhando!` : `Parabéns, ${firstName}! Você brilhou hoje!`)
-        : (dailyCount < 2 ? `Oi, ${firstName}! Vamos cumprir a Meta de Hoje?` : `Incrível, ${firstName}! Meta de hoje concluída!`);
+        ? (dailyCount < 2 ? `Oi, ${firstName}! Vamos brincar?` : `Parabéns, ${firstName}! Você brilhou!`)
+        : (dailyCount < 2 ? `Oi, ${firstName}! Vamos cumprir hoje?` : `Incrível, ${firstName}! Meta feita!`);
       document.getElementById('hero-greeting').textContent = greet;
       document.getElementById('hero-mood-strip').innerHTML = `
-        <span>🔥 ${prof.streak || 0} dia(s) seguidos</span>
+        <span>🔥 ${prof.streak || 0}d</span>
         <span>•</span>
         <span>${health.hearts}</span>
         <span style="color:${health.color};">${health.mood}</span>
       `;
-      const heroSpeak = `${greet} ${health.msg}`;
+      const heroSpeak = isLiz
+        ? `Oi ${firstName}! Toque no botão amarelo grande brilhando para brincar!`
+        : `${greet} ${health.msg}`;
       document.getElementById('hero-audio-btn').dataset.speak = heroSpeak;
-      const hTurtle = document.getElementById('hero-turtle-btn');
-      hTurtle.dataset.speak = heroSpeak;
-      hTurtle.classList.toggle('hidden', !isLiz);
 
-      // 2) 🏆 META DA SEMANA NO TOPO
+      const dailyPick = pickDailyMissionV9(prof);
+
+      // 2A) CARTÃO GIGANTE EXCLUSIVO DA LIZ (ACIMA DA DOBRA — 1 ÚNICO BOTÃO PULSANTE!)
+      const lizCtaEl = document.getElementById('liz-primary-cta');
+      const todayHubEl = document.getElementById('today-hub-card');
+      if (isLiz) {
+        todayHubEl.classList.add('hidden');
+        lizCtaEl.classList.remove('hidden');
+        const nextAction = !missionDone
+          ? { emoji: dailyPick?.lesson?.emoji || '🌟', label: '▶️ BRINCAR AGORA!', sub: `${dailyPick?.world?.emoji || ''} ${dailyPick?.world?.shortTitle || 'Missão'} (+15 ⭐)`, fn: 'startDailyMissionNow()', speak: `Vamos brincar de ${dailyPick?.world?.shortTitle || 'aprender'}! Toque no botão amarelo grande!` }
+          : (!reviewDone
+            ? { emoji: '⚡', label: '▶️ REVISÃO DIVERTIDA!', sub: 'Joguinho rápido com figuras (+20 ⭐)', fn: 'startDailyReviewNow()', speak: 'Agora vamos fazer a revisão divertida com figuras! Toque no botão amarelo!' }
+            : { emoji: '🎉', label: '🎮 ABRIR JOGUINHOS!', sub: 'Meta de hoje completa! 2 de 2 ⭐', fn: 'openGamesHub()', speak: 'Parabéns! Você terminou tudo hoje! Toque no botão amarelo para abrir os joguinhos!' });
+        lizCtaEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:0.86em; font-weight:900; background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px;">⭐ Hoje: ${dailyCount} de 2</span>
+            <button type="button" class="audio-btn audio-btn-mini" style="background:#FFF; color:#581C87;" data-speak="${escapeHTML(nextAction.speak)}" data-lang="pt-BR">🔊 Ouvir</button>
+          </div>
+          <div style="font-size:3.2em; margin-top:6px;">${nextAction.emoji}</div>
+          <div style="font-size:0.94em; font-weight:800; opacity:0.96;">${escapeHTML(nextAction.sub)}</div>
+          <button type="button" class="liz-giant-btn btn-pulse" onclick="${nextAction.fn}">${nextAction.label}</button>
+        `;
+      } else {
+        lizCtaEl.classList.add('hidden');
+        todayHubEl.classList.remove('hidden');
+        todayHubEl.classList.toggle('all-done', dailyCount === 2);
+        document.getElementById('today-hub-title').textContent = dailyCount === 2
+          ? '🎉 Meta de Hoje Concluída! (2 de 2)'
+          : `⭐ Meta de Hoje (${dailyCount} de 2)`;
+        document.getElementById('today-progress-fill').style.width = `${dailyCount * 50}%`;
+        document.getElementById('today-box-reward-tag').textContent = dailyCount === 2
+          ? '🎁 Caixa do Dia liberada!'
+          : '🎁 2/2 = 1 Caixa Surpresa!';
+
+        const step1HTML = missionDone
+          ? `<div class="today-step-box done"><div><strong style="color:#166534;">✅ 1. Missão do Dia Feita!</strong></div><span style="font-weight:900; color:#166534; font-size:0.84em;">⭐ Concluída</span></div>`
+          : `
+            <div class="today-step-box highlight">
+              <div>
+                <span style="font-size:0.74em; font-weight:900; color:var(--primary-dark);">PASSO 1 DE 2 • MISSÃO DO DIA</span>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                  <span style="font-size:2em;">${dailyPick?.lesson?.emoji || '⭐'}</span>
+                  <div>
+                    <strong style="display:block; line-height:1.2;">${escapeHTML(dailyPick?.lesson?.title || 'Missão Especial')}</strong>
+                    <span style="font-size:0.78em; color:var(--text-muted);">${dailyPick?.world?.emoji || ''} ${escapeHTML(dailyPick?.world?.shortTitle || '')}</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="btn-primary btn-pulse" style="flex:1; min-height:48px;" onclick="startDailyMissionNow()">▶️ Começar Missão (+15 ⭐)</button>
+                ${renderAudioPair(`Passo 1: Missão do Dia: ${dailyPick?.lesson?.title || ''}`, 'pt-BR', '🔊', false)}
+              </div>
+            </div>
+          `;
+        const step2HTML = reviewDone
+          ? `<div class="today-step-box done"><div><strong style="color:#166534;">✅ 2. Revisão do Dia Feita!</strong></div><span style="font-weight:900; color:#166534; font-size:0.84em;">⚡ Completa</span></div>`
+          : `
+            <div class="today-step-box ${missionDone ? 'highlight' : ''}">
+              <div>
+                <span style="font-size:0.74em; font-weight:900; color:var(--secondary);">PASSO 2 DE 2 • REVISÃO DO DIA</span>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                  <span style="font-size:1.85em;">⚡</span>
+                  <div>
+                    <strong style="display:block; line-height:1.2;">Revisão das 7 Matérias</strong>
+                    <span style="font-size:0.76em; color:var(--text-muted);">Questões variadas (incl. Emoções!)</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="${missionDone ? 'btn-primary btn-pulse' : 'btn-secondary'}" style="flex:1; min-height:48px;" onclick="startDailyReviewNow()">⚡ Fazer Revisão (+20 ⭐)</button>
+              </div>
+            </div>
+          `;
+        document.getElementById('today-steps-grid').innerHTML = step1HTML + step2HTML;
+      }
+
+      // 3) Trilha Especial Prova de Sábado (REGRA DO 1 ÚNICO FAROL: só pulsa se Meta de Hoje já foi feita!)
+      const examCard = document.getElementById('exam-saturday-card');
+      examCard.classList.toggle('hidden', isLiz);
+      if (!isLiz && typeof EXAM_TRACK_V10 !== 'undefined') {
+        const examDone = EXAM_TRACK_V10.filter(l => isLessonCompleted(prof, l.id)).length;
+        const examPct = Math.round((examDone / EXAM_TRACK_V10.length) * 100);
+        document.getElementById('exam-badge-tag').textContent = isGuestSession
+          ? '✨ EXEMPLO DE TRILHA PERSONALIZADA PARA PROVA ESCOLAR'
+          : '🔥 ESPECIAL PROVA DE SÁBADO • inFlux Book 1';
+        document.getElementById('exam-hero-title').textContent = isGuestSession
+          ? '🏆 Trilha de Revisão: Inglês (Unit 3 & Unit 4)'
+          : '🏆 Missão Prova de Sábado (Unit 3 & Unit 4)';
+        document.getElementById('exam-progress-fill').style.width = `${examPct}%`;
+        document.getElementById('exam-progress-label').textContent = examDone >= EXAM_TRACK_V10.length
+          ? '🏅 TODAS AS 8 ETAPAS CONCLUÍDAS! Pronta para nota 10!'
+          : `${examDone} de ${EXAM_TRACK_V10.length} etapas concluídas • Sem limite diário!`;
+        const examBtn = document.getElementById('btn-open-exam-track');
+        if (examBtn) examBtn.classList.toggle('btn-pulse', dailyCount === 2 && examDone < EXAM_TRACK_V10.length);
+      }
+
+      // 4) Casinha & Lojinha com CENÁRIO ILUSTRADO REAL + SCRIM DE ALTO CONTRASTE
+      const av = prof.avatar || getDefaultAvatarV9();
+      const headObj = SHOP_CATALOG.find(i => i.id === av.head);
+      const worldObj = SHOP_CATALOG.find(i => i.id === av.world) || SHOP_CATALOG.find(i => i.id === 'wd-1');
+      const cantinhoEl = document.getElementById('home-cantinho-banner');
+      if (cantinhoEl && worldObj) {
+        cantinhoEl.style.backgroundImage = worldObj.bgImg ? `url('${worldObj.bgImg}')` : worldObj.bgCss;
+      }
+      document.getElementById('home-avatar-img').src = meta.avatarImg;
+      document.getElementById('home-avatar-hat').textContent = headObj ? headObj.emoji : '✨';
+      document.getElementById('home-cantinho-title').textContent = isLiz ? '🏠 Minha Casinha' : `🏠 ${meta.roomTitle}`;
+      document.getElementById('home-cantinho-sub').textContent = isLiz
+        ? `${worldObj ? worldObj.emoji + ' ' + worldObj.name : ''} • Toque para brincar!`
+        : `${worldObj ? worldObj.emoji + ' ' + worldObj.name : ''} • ${(av.ownedIds || []).length}/${SHOP_CATALOG.length} itens`;
+      const boxPill = document.getElementById('home-mystery-pill');
+      const studioBtn = document.getElementById('btn-open-studio');
+      if ((av.mysteryBoxes || 0) > 0) {
+        boxPill.classList.remove('hidden');
+        boxPill.textContent = `🎁 ${av.mysteryBoxes} Caixa(s) pronta(s)!`;
+        studioBtn.classList.toggle('btn-pulse', !isLiz && dailyCount === 2);
+      } else {
+        boxPill.classList.add('hidden');
+        studioBtn.classList.remove('btn-pulse');
+      }
+
+      // 5) 7 Mundos (versão ultra-limpa para Liz sem jargão técnico!)
+      document.getElementById('worlds-section-title').textContent = isLiz ? '🗺️ Meus Mundos' : '🗺️ 7 Mundos (Trilhas de 12 Meses)';
+      document.getElementById('worlds-section-sub').classList.toggle('hidden', isLiz);
+      document.getElementById('games-banner-sub').textContent = isLiz
+        ? 'Ouvir e tocar, Memória e 15 Histórias com figuras!'
+        : 'Caça-Palavras, Desembaralhe, Diálogo, 22 Cruzadinhas, Memória e mais!';
+
+      const worldsEl = document.getElementById('worlds-grid');
+      worldsEl.innerHTML = '';
+      WORLDS_V9.forEach(w => {
+        const wLessons = getWorldLessons(w.id);
+        const doneCount = wLessons.filter(l => isLessonCompleted(prof, l.id)).length;
+        const curLvl = getCurrentWorldLevel(prof, w.id);
+        const doneTodayW = isWorldDoneToday(prof, w.id);
+        const lvlState = curLvl > expectedLvl ? '🚀 Além!' : (curLvl === expectedLvl ? '✅ OK' : `🎯 N${expectedLvl}`);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'world-big-card';
+        btn.style.background = w.bg;
+        btn.style.borderColor = w.border;
+        btn.onclick = () => openWorldView(w.id);
+        btn.innerHTML = isLiz
+          ? `
+            <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
+            <div class="world-big-title">${escapeHTML(w.shortTitle)}</div>
+            <div class="world-daily-badge">${doneTodayW ? '✅ Feito hoje!' : '▶️ Tocar'}</div>
+          `
+          : `
+            <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
+            <div class="world-big-title">${escapeHTML(w.title)}</div>
+            <span class="world-level-pill" style="color:${w.color};">N${curLvl} • ${lvlState}</span>
+            <div class="world-mini-bar"><div class="world-mini-fill" style="width:${Math.max(doneTodayW ? 100 : 0, Math.round((doneCount / Math.max(1, wLessons.length)) * 100))}%; background:${doneTodayW ? '#16A34A' : w.color};"></div></div>
+            <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 hoje' : '📌 0/1 hoje'} • ${doneCount}/${wLessons.length}</div>
+          `;
+        worldsEl.appendChild(btn);
+      });
+
+      // 6) Atalhos secundários & Meta da Semana (esconde Simulado pesado da Liz; semana compacta abaixo!)
       const wk = getWeekKey();
       if (prof.weeklyKey !== wk) { prof.weeklyKey = wk; prof.weeklyDaysDone = []; prof.weeklyMaxBonusClaimed = false; }
       const doneDays = (prof.weeklyDaysDone || []).length;
@@ -1857,159 +2165,27 @@
       }
       document.getElementById('weekly-dots').innerHTML = dotsHTML;
       const rewEl = document.getElementById('reward-banner');
-      if (doneDays >= 7) rewEl.textContent = `🏆 META MÁXIMA 7/7 BATIDA! Bônus +50 ⭐ + Caixa Dourada + Vale: ${prof.rewardText}`;
-      else if (doneDays >= 5) rewEl.textContent = `🎉 META MÍNIMA (5/7) BATIDA! Vale liberado: ${prof.rewardText} • Faça 7/7 para ganhar +50 ⭐ bônus!`;
-      else rewEl.textContent = `🚩 Mínima (5 dias): ${prof.rewardText} • 🏆 Máxima (7 dias): +50 ⭐ + 🎁 Caixa Dourada!`;
+      if (doneDays >= 7) rewEl.textContent = `🏆 7/7! +50 ⭐ + Caixa Dourada + Vale: ${prof.rewardText}`;
+      else if (doneDays >= 5) rewEl.textContent = `🎉 5/7 liberado: ${prof.rewardText}!`;
+      else rewEl.textContent = `🚩 5 dias: ${prof.rewardText} • 🏆 7 dias: +50 ⭐!`;
+      document.getElementById('weekly-dots').classList.toggle('hidden', isLiz);
+      document.getElementById('reward-banner').classList.toggle('hidden', isLiz);
 
-      // 3) ⭐ META DO DIA
-      const hubCard = document.getElementById('today-hub-card');
-      hubCard.classList.toggle('all-done', dailyCount === 2);
-      document.getElementById('today-hub-title').textContent = dailyCount === 2
-        ? '🎉 Meta de Hoje Concluída! (2 de 2)'
-        : `⭐ Meta de Hoje (${dailyCount} de 2)`;
-      document.getElementById('today-progress-fill').style.width = `${dailyCount * 50}%`;
-      document.getElementById('today-box-reward-tag').textContent = dailyCount === 2
-        ? '🎁 Caixa do Dia já liberada no Meu Cantinho!'
-        : '🎁 Complete 2/2 para ganhar 1 Caixa Surpresa hoje!';
-
-      const dailyPick = pickDailyMissionV9(prof);
-      const step1HTML = missionDone
-        ? `
-          <div class="today-step-box done">
-            <div>
-              <strong style="color:#166534;">✅ 1. Missão do Dia Feita!</strong>
-              <p style="font-size:0.82em; color:#166534; margin-top:4px;">Missão de hoje cumprida! Para fazer mais lições, explore os 7 Mundos abaixo.</p>
-            </div>
-            <span style="font-weight:900; color:#166534; font-size:0.86em;">⭐ Concluída hoje</span>
-          </div>
-        `
-        : `
-          <div class="today-step-box highlight">
-            <div>
-              <span style="font-size:0.76em; font-weight:900; color:var(--primary-dark);">PASSO 1 DE 2 • MISSÃO DO DIA</span>
-              <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
-                <span style="font-size:2.1em;">${dailyPick?.lesson?.emoji || '⭐'}</span>
-                <div>
-                  <strong style="display:block; line-height:1.2;">${escapeHTML(dailyPick?.lesson?.title || 'Missão Especial')}</strong>
-                  <span style="font-size:0.78em; color:var(--text-muted);">${dailyPick?.world?.emoji || ''} ${escapeHTML(dailyPick?.world?.shortTitle || '')} • ${LEVEL_NAMES[dailyPick?.lesson?.level || 1].badge}</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn-primary btn-pulse" style="flex:1;" onclick="startDailyMissionNow()">▶️ Começar Missão (+15 ⭐)</button>
-              ${renderAudioPair(`Passo 1: Missão do Dia de ${dailyPick?.world?.shortTitle || ''}: ${dailyPick?.lesson?.title || ''}. Toque no botão grande para começar!`, 'pt-BR', '🔊')}
-            </div>
-          </div>
-        `;
-
-      const step2HTML = reviewDone
-        ? `
-          <div class="today-step-box done">
-            <div>
-              <strong style="color:#166534;">✅ 2. Revisão do Dia Feita!</strong>
-              <p style="font-size:0.82em; color:#166534; margin-top:4px;">Todas as 7 matérias revisadas hoje com sucesso!</p>
-            </div>
-            <span style="font-weight:900; color:#166534; font-size:0.86em;">⚡ Revisão completa</span>
-          </div>
-        `
-        : `
-          <div class="today-step-box ${missionDone ? 'highlight' : ''}">
-            <div>
-              <span style="font-size:0.76em; font-weight:900; color:var(--secondary);">PASSO 2 DE 2 • REVISÃO DO DIA</span>
-              <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
-                <span style="font-size:2em;">⚡</span>
-                <div>
-                  <strong style="display:block; line-height:1.2;">Revisão das 7 Matérias</strong>
-                  <span style="font-size:0.78em; color:var(--text-muted);">${isLiz ? '14 desafios curtinhos com figuras e áudio!' : '3 questões variadas de cada área (incl. Emoções!)'}</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="${missionDone ? 'btn-primary btn-pulse' : 'btn-secondary'}" style="flex:1;" onclick="startDailyReviewNow()">⚡ Fazer Revisão (+20 ⭐)</button>
-              ${renderAudioPair('Passo 2: Revisão do Dia com perguntas divertidas das sete matérias!', 'pt-BR', '🔊')}
-            </div>
-          </div>
-        `;
-      document.getElementById('today-steps-grid').innerHTML = step1HTML + step2HTML;
-
-      // Trilha Especial Prova de Sábado (Ester & Demo 7a) + Simulado Semanal
-      const examCard = document.getElementById('exam-saturday-card');
-      examCard.classList.toggle('hidden', isLiz);
-      if (!isLiz && typeof EXAM_TRACK_V10 !== 'undefined') {
-        const examDone = EXAM_TRACK_V10.filter(l => isLessonCompleted(prof, l.id)).length;
-        const examPct = Math.round((examDone / EXAM_TRACK_V10.length) * 100);
-        document.getElementById('exam-progress-fill').style.width = `${examPct}%`;
-        document.getElementById('exam-progress-label').textContent = examDone >= EXAM_TRACK_V10.length
-          ? '🏅 TODAS AS 8 ETAPAS CONCLUÍDAS! Ester pronta para nota 10 no sábado!'
-          : `${examDone} de ${EXAM_TRACK_V10.length} etapas concluídas • Pode revisar quantas etapas quiser por dia!`;
-      }
-      document.getElementById('influx-quick-card').classList.toggle('hidden', isLiz);
-
+      document.getElementById('special-secondary-row').classList.toggle('hidden', isLiz);
       const simDoneThisWeek = prof.lastSimuladoWeek === wk;
       const simBtn = document.getElementById('btn-start-simulado');
       if (simDoneThisWeek) {
         const lastSim = (prof.simuladoHistory || [])[0];
-        document.getElementById('simulado-desc').textContent = `✅ Feito esta semana! Nota: ${lastSim ? `${lastSim.score}/${lastSim.total}` : 'Concluído'}. Novo simulado na próxima semana!`;
+        document.getElementById('simulado-desc').textContent = `✅ Feito! Nota: ${lastSim ? `${lastSim.score}/${lastSim.total}` : 'OK'}`;
         simBtn.textContent = '🏅 Simulado Feito!';
         simBtn.disabled = true;
         simBtn.style.opacity = '0.7';
       } else {
-        document.getElementById('simulado-desc').textContent = isLiz
-          ? '7 desafios fofos de todas as áreas valendo +60 ⭐!'
-          : '14 questões de todas as 7 matérias valendo até +100 ⭐!';
-        simBtn.textContent = '📝 Fazer Simulado da Semana';
+        document.getElementById('simulado-desc').textContent = '14 questões de todas as 7 matérias valendo até +100 ⭐!';
+        simBtn.textContent = '📝 Fazer Simulado';
         simBtn.disabled = false;
         simBtn.style.opacity = '1';
       }
-
-      // 4) Casinha & Lojinha com CENÁRIO ILUSTRADO REAL ATRÁS DO AVATAR!
-      const av = prof.avatar || getDefaultAvatarV9();
-      const headObj = SHOP_CATALOG.find(i => i.id === av.head);
-      const worldObj = SHOP_CATALOG.find(i => i.id === av.world) || SHOP_CATALOG.find(i => i.id === 'wd-1');
-      const cantinhoEl = document.getElementById('home-cantinho-banner');
-      if (cantinhoEl && worldObj) {
-        cantinhoEl.style.backgroundImage = worldObj.bgImg ? `url('${worldObj.bgImg}')` : worldObj.bgCss;
-      }
-      document.getElementById('home-avatar-img').src = meta.avatarImg;
-      document.getElementById('home-avatar-hat').textContent = headObj ? headObj.emoji : '✨';
-      document.getElementById('home-cantinho-title').textContent = `🏠 ${meta.roomTitle} (${worldObj ? worldObj.emoji + ' ' + worldObj.name : ''})`;
-      document.getElementById('home-cantinho-sub').textContent = `${(av.ownedIds || []).length} de ${SHOP_CATALOG.length} itens • Troque o cenário atrás do avatar na Lojinha!`;
-      const boxPill = document.getElementById('home-mystery-pill');
-      const studioBtn = document.getElementById('btn-open-studio');
-      if ((av.mysteryBoxes || 0) > 0) {
-        boxPill.classList.remove('hidden');
-        boxPill.textContent = `🎁 ${av.mysteryBoxes} Caixa(s) Surpresa pronta(s)!`;
-        studioBtn.classList.add('btn-pulse');
-      } else {
-        boxPill.classList.add('hidden');
-        studioBtn.classList.remove('btn-pulse');
-      }
-
-      // 5) 7 Mundos (Trilhas de 12 Meses • 48 missões por mundo!)
-      const worldsEl = document.getElementById('worlds-grid');
-      worldsEl.innerHTML = '';
-      WORLDS_V9.forEach(w => {
-        const wLessons = getWorldLessons(w.id);
-        const doneCount = wLessons.filter(l => isLessonCompleted(prof, l.id)).length;
-        const curLvl = getCurrentWorldLevel(prof, w.id);
-        const doneTodayW = isWorldDoneToday(prof, w.id);
-        const lvlState = curLvl > expectedLvl ? '🚀 Além!' : (curLvl === expectedLvl ? '✅ Nível OK' : `🎯 Meta: N${expectedLvl}`);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'world-big-card';
-        btn.style.background = w.bg;
-        btn.style.borderColor = w.border;
-        btn.onclick = () => openWorldView(w.id);
-        btn.innerHTML = `
-          <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
-          <div class="world-big-title">${escapeHTML(w.title)}</div>
-          <span class="world-level-pill" style="color:${w.color};">Nível ${curLvl} • ${lvlState}</span>
-          <div class="world-mini-bar"><div class="world-mini-fill" style="width:${Math.max(doneTodayW ? 100 : 0, Math.round((doneCount / Math.max(1, wLessons.length)) * 100))}%; background:${doneTodayW ? '#16A34A' : w.color};"></div></div>
-          <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 hoje!' : '📌 0/1 hoje'} • ${doneCount}/${wLessons.length} (12m)</div>
-        `;
-        worldsEl.appendChild(btn);
-      });
     }
 
     /* ==================== TRILHA ESPECIAL PROVA DE SÁBADO (inFlux U3 + U4) ==================== */
@@ -2339,6 +2515,7 @@
             const owned = av.ownedIds.includes(it.id);
             const equipped = it.cat === 'house' ? (av.house || []).includes(it.id) : av[it.cat] === it.id;
             const rarityLbl = it.rarity === 'lendario' ? '🌟 Lendário' : (it.rarity === 'raro' ? '💎 Raro' : '✨ Comum');
+            const progPct = (!owned && it.price > 0) ? Math.min(100, Math.round((prof.stars / it.price) * 100)) : 0;
             return `
               <button type="button" class="shop-item-card ${equipped ? 'equipped' : (owned ? 'owned' : '')} rarity-${it.rarity}" onclick="buyOrEquipItem('${it.id}')">
                 <span class="rarity-tag">${rarityLbl}</span>
@@ -2348,7 +2525,7 @@
                   ? `<span style="color:var(--primary-dark); font-weight:900;">✅ Usando</span>`
                   : (owned
                     ? `<span style="color:#166534; font-weight:800;">Toque p/ usar</span>`
-                    : `<span class="price-pill">⭐ ${it.price}</span>`)}
+                    : `<span class="price-pill">⭐ ${it.price}</span>${prof.stars < it.price ? `<div class="shop-prog-bar" title="${prof.stars}/${it.price} ⭐"><div class="shop-prog-fill" style="width:${progPct}%;"></div></div>` : ''}`)}
               </button>
             `;
           }).join('')
@@ -2468,7 +2645,8 @@
         type: 'lesson',
         source,
         lesson,
-        step: 1, // 1: Aprender, 2: Praticar, 3: Testar, 4: Fechar (limpo!), 5: Celebração
+        step: 1, // 1: Aprender (Carrossel limpo!), 2: Praticar, 3: Testar, 4: Fechar, 5: Celebração
+        chunkIndex: 0,
         practiceState: initPracticeState(lesson.practice),
         quizList: preparedQuiz,
         quizIndex: 0,
@@ -2476,6 +2654,7 @@
         wrongTriesTotal: 0,
         idkCount: 0
       };
+      updateTurtleToggleUI();
       document.body.classList.add('focus-mode');
       hideAllViews();
       document.getElementById('session-view').classList.remove('hidden');
@@ -2688,45 +2867,64 @@
       helpBox.textContent = `Aula de ${l.subtopic}: 1) Aprender • 2) Praticar • 3) Testar sem chutar • 4) Contar o que achou!`;
 
       if (s === 1) {
-        const chunksHTML = (l.chunks || []).map(c => {
+        /* Etapa 1 em CARROSSEL (1 frase por vez, zero parede de 19 botões no celular!) */
+        const chunks = l.chunks || [];
+        let chunkCardHTML = '';
+        if (chunks.length) {
+          const ci = Math.min(chunks.length - 1, Math.max(0, activeSession.chunkIndex || 0));
+          activeSession.chunkIndex = ci;
+          const c = chunks[ci];
           const flag = c.lang === 'es-ES' ? '🇪🇸' : '🇺🇸';
-          return `
-            <div class="chunk-card">
-              <strong style="font-size:1.08em; color:var(--primary-dark); display:block;">${escapeHTML(c.target)}</strong>
-              <div style="font-size:0.86em; color:var(--text-muted); margin-bottom:8px;">${escapeHTML(c.pt)}</div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(c.target)}" data-lang="${escapeHTML(c.lang)}">${flag} Ouvir</button>
-                <button type="button" class="audio-btn audio-btn-mini turtle" data-speak="${escapeHTML(c.target)}" data-lang="${escapeHTML(c.lang)}" data-rate="0.68">🐢 Devagar</button>
-                <button type="button" class="audio-btn audio-btn-mini pt-btn" data-speak="${escapeHTML(c.pt)}" data-lang="pt-BR">🇧🇷 Em Português</button>
+          const langLbl = c.lang === 'es-ES' ? 'Ouvir em Espanhol' : 'Ouvir em Inglês';
+          chunkCardHTML = `
+            <div class="chunk-carousel-card">
+              <div style="font-size:0.78em; font-weight:900; color:var(--text-muted); margin-bottom:4px;">Cartão ${ci + 1} de ${chunks.length}</div>
+              ${c.emoji ? `<div style="font-size:2.4em; margin-bottom:4px;">${c.emoji}</div>` : ''}
+              <strong style="font-size:1.18em; color:var(--primary-dark); display:block; margin-bottom:4px;">${escapeHTML(c.target)}</strong>
+              <div style="font-size:0.9em; color:var(--text-muted); margin-bottom:12px;">${escapeHTML(c.pt)}</div>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="audio-btn" data-speak="${escapeHTML(c.target)}" data-lang="${escapeHTML(c.lang)}">${flag} ${globalTurtleMode ? '🐢 ' : ''}${langLbl}</button>
+                <button type="button" class="audio-btn pt-btn" data-speak="${escapeHTML(c.pt)}" data-lang="pt-BR">🇧🇷 Significado</button>
+              </div>
+              <div class="carousel-nav-row">
+                <button type="button" class="btn-outline" style="min-height:44px; ${ci === 0 ? 'opacity:0.45;' : ''}" ${ci === 0 ? 'disabled' : ''} onclick="activeSession.chunkIndex--; renderSessionStep();">◀️ Anterior</button>
+                <span style="font-weight:900; color:var(--primary-dark);">${ci + 1} / ${chunks.length}</span>
+                ${ci + 1 < chunks.length
+                  ? `<button type="button" class="btn-primary btn-pulse" style="min-height:44px;" onclick="activeSession.chunkIndex++; renderSessionStep();">Próxima ▶️</button>`
+                  : `<button type="button" class="btn-primary btn-pulse" style="min-height:44px;" onclick="activeSession.step=2; renderSessionStep();">🛠️ Praticar! →</button>`}
               </div>
             </div>
           `;
-        }).join('');
+        }
 
         container.innerHTML = `
-          <div class="visual-scene">
-            <div style="font-size:2.4em; margin-bottom:4px;">${escapeHTML(l.sceneEmoji || l.emoji)}</div>
-            <strong style="color:var(--primary-dark); font-size:1.08em;">${escapeHTML(l.concept.title)}</strong>
+          <div class="visual-scene" style="padding:14px 12px; margin-bottom:10px;">
+            <div style="font-size:2.2em; margin-bottom:4px;">${escapeHTML(l.sceneEmoji || l.emoji)}</div>
+            <strong style="color:var(--primary-dark); font-size:1.05em;">${escapeHTML(l.concept.title)}</strong>
           </div>
-          ${!isLiz ? `<p style="font-size:0.96em; margin-bottom:12px;">${escapeHTML(l.concept.text)}</p>` : ''}
-          <div style="margin-bottom:14px;">${renderAudioPair(l.concept.speak || l.concept.text, 'pt-BR', '🔊 Ouvir Explicação')}</div>
-          ${chunksHTML}
-          <button type="button" class="btn-primary btn-pulse" style="width:100%; margin-top:10px;" onclick="activeSession.step=2; renderSessionStep();">🛠️ Vamos Praticar! →</button>
+          ${!isLiz ? `<p style="font-size:0.94em; margin-bottom:10px;">${escapeHTML(l.concept.text)}</p>` : ''}
+          <div style="margin-bottom:10px; text-align:center;">${renderAudioPair(l.concept.speak || l.concept.text, 'pt-BR', '🔊 Ouvir Explicação', false)}</div>
+          ${chunkCardHTML}
+          ${!chunks.length ? `<button type="button" class="btn-primary btn-pulse" style="width:100%; min-height:50px; margin-top:8px;" onclick="activeSession.step=2; renderSessionStep();">🛠️ Vamos Praticar! →</button>`
+            : (activeSession.chunkIndex + 1 < chunks.length ? `<button type="button" class="btn-outline" style="width:100%; min-height:44px;" onclick="activeSession.step=2; renderSessionStep();">Ir direto para Praticar →</button>` : '')}
         `;
-        if (isLiz) speakText(l.concept.speak || l.concept.text, 'pt-BR');
+        if (isLiz && (activeSession.chunkIndex || 0) === 0) speakText(l.concept.speak || l.concept.text, 'pt-BR');
       } else if (s === 2) {
+        const pSt = activeSession.practiceState;
+        const practiceDone = pSt.solved || pSt.status === 'ok';
         container.innerHTML = `
           <h3 style="color:var(--primary-dark); margin-bottom:8px;">🛠️ ${escapeHTML(l.practice?.prompt || 'Praticando!')}</h3>
-          <div style="margin-bottom:10px;">${renderAudioPair(l.practice?.prompt || 'Vamos praticar!', 'pt-BR', '🔊 Ouvir')}</div>
+          <div style="margin-bottom:10px;">${renderAudioPair(l.practice?.prompt || 'Vamos praticar!', 'pt-BR', '🔊 Ouvir Pergunta', false)}</div>
           ${renderPracticeLabHTML(l.practice)}
-          <button type="button" class="btn-primary btn-pulse" style="width:100%; margin-top:14px;" onclick="activeSession.step=3; renderSessionStep();">🎯 Ir para o Desafio! →</button>
+          <button type="button" class="${practiceDone ? 'btn-primary btn-pulse' : 'btn-outline'}" style="width:100%; min-height:48px; margin-top:14px;" onclick="activeSession.step=3; renderSessionStep();">${practiceDone ? '🎯 Ir para o Desafio! →' : 'Pular para o Desafio →'}</button>
         `;
-        if (isLiz && activeSession.practiceState.status !== 'ok' && !activeSession.practiceState.solved) {
+        if (isLiz && !practiceDone) {
           speakText(l.practice?.prompt || '', 'pt-BR');
         }
       } else if (s === 3) {
         const q = activeSession.quizList[activeSession.quizIndex];
         if (!q) { activeSession.step = 4; renderSessionStep(); return; }
+        const allOptsSpeak = q.shuffledOptions.map((o, i) => `Opção ${i + 1}: ${stripEmojisForSpeech(o.pt || o.speak || o.text)}`).join('. ');
         const optsHTML = q.shuffledOptions.map((opt, idx) => {
           let cls = 'option-btn';
           if (q.answered && opt.text === q.correctText) cls += ' correct';
@@ -2746,11 +2944,14 @@
           <div style="font-size:0.82em; font-weight:800; color:var(--text-muted); margin-bottom:6px;">Desafio ${activeSession.quizIndex + 1} de ${activeSession.quizList.length}</div>
           ${q.sceneHTML || ''}
           <p style="font-weight:800; font-size:1.08em; margin-bottom:10px;">${escapeHTML(q.q)}</p>
-          <div style="margin-bottom:12px;">${renderAudioPair(q.q, q.qLang || 'pt-BR', '🔊 Ouvir')}</div>
+          <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            ${renderAudioPair(q.q, q.qLang || 'pt-BR', '🔊 Ouvir', false)}
+            ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini turtle" data-speak="${escapeHTML(allOptsSpeak)}" data-lang="pt-BR">🔊 Ouvir Opções</button>` : ''}
+          </div>
           <div>${optsHTML}</div>
           ${!q.answered ? `
             <div style="margin-top:6px; text-align:center;">
-              <button type="button" class="btn-idk" onclick="markIDontKnow()">🤷 Ainda não sei — Me explica!</button>
+              <button type="button" class="btn-idk" style="min-height:44px;" onclick="markIDontKnow()">🤷 Ainda não sei — Me explica!</button>
             </div>
           ` : `
             <div class="why-box">
@@ -2760,38 +2961,55 @@
                 ${q.ptMeaning ? `<button type="button" class="audio-btn audio-btn-mini pt-btn" data-speak="${escapeHTML(q.ptMeaning)}" data-lang="pt-BR">🇧🇷 Significado</button>` : ''}
               </div>
             </div>
-            <button type="button" class="btn-primary btn-pulse" style="width:100%; margin-top:14px;" onclick="nextUnifiedQuestion()">Continuar →</button>
+            <button type="button" class="btn-primary btn-pulse" style="width:100%; min-height:50px; margin-top:14px;" onclick="nextUnifiedQuestion()">Continuar →</button>
           `}
         `;
         if (isLiz && !q.answered && q.wrongTries === 0) speakText(q.q, q.qLang || 'pt-BR');
       } else if (s === 4) {
-        /* Etapa 4 limpa para a criança (ZERO texto técnico de "revisar em 10 dias"!) */
-        container.innerHTML = `
-          <div style="text-align:center; margin-bottom:14px;">
-            <div style="font-size:3em;">🌡️</div>
-            <h2 style="color:var(--primary-dark);">O que você achou desta aula?</h2>
-          </div>
-          <div style="display:grid; gap:12px;">
-            <button type="button" class="option-btn" onclick="completeLessonV9('easy')">😄 Muito fácil!</button>
-            <button type="button" class="option-btn" onclick="completeLessonV9('medium')">🙂 Legal, deu pra pensar!</button>
-            <button type="button" class="option-btn" onclick="completeLessonV9('hard')">🤔 Achei difícil</button>
-          </div>
-        `;
-        if (isLiz) speakText('O que você achou desta aula? Muito fácil, legal ou difícil?', 'pt-BR');
+        container.innerHTML = isLiz
+          ? `
+            <div style="text-align:center; margin-bottom:16px;">
+              <div style="font-size:3em;">🌡️</div>
+              <h2 style="color:var(--primary-dark);">Como foi brincar?</h2>
+            </div>
+            <div class="liz-feel-grid">
+              <button type="button" class="liz-feel-btn" onclick="completeLessonV9('easy')"><span style="font-size:2.4em;">😄</span>Fácil!</button>
+              <button type="button" class="liz-feel-btn" onclick="completeLessonV9('medium')"><span style="font-size:2.4em;">🙂</span>Legal!</button>
+              <button type="button" class="liz-feel-btn" onclick="completeLessonV9('hard')"><span style="font-size:2.4em;">😕</span>Difícil</button>
+            </div>
+          `
+          : `
+            <div style="text-align:center; margin-bottom:14px;">
+              <div style="font-size:3em;">🌡️</div>
+              <h2 style="color:var(--primary-dark);">O que você achou desta aula?</h2>
+            </div>
+            <div style="display:grid; gap:12px;">
+              <button type="button" class="option-btn" onclick="completeLessonV9('easy')">😄 Muito fácil!</button>
+              <button type="button" class="option-btn" onclick="completeLessonV9('medium')">🙂 Legal, deu pra pensar!</button>
+              <button type="button" class="option-btn" onclick="completeLessonV9('hard')">🤔 Achei difícil</button>
+            </div>
+          `;
+        if (isLiz) speakText('Como foi brincar? Fácil, legal ou difícil?', 'pt-BR');
       } else if (s === 5) {
         const prof = state.profiles[state.activeProfile];
+        const examList = typeof EXAM_TRACK_V10 !== 'undefined' ? EXAM_TRACK_V10 : [];
+        const curExamIdx = l.world === 'exam' ? examList.findIndex(x => x.id === l.id) : -1;
+        const nextExam = (curExamIdx >= 0 && curExamIdx + 1 < examList.length) ? examList[curExamIdx + 1] : null;
+        const celebBtn = nextExam
+          ? `<button type="button" class="btn-primary btn-pulse" style="min-height:50px;" onclick="startLesson('${escapeHTML(nextExam.id)}', 'exam')">🚀 Próxima Etapa da Prova (${curExamIdx + 2}/${examList.length}) →</button>`
+          : `<button type="button" class="btn-primary btn-pulse" style="min-height:50px;" onclick="${l.world === 'exam' ? 'openExamTrackView()' : 'showHomeView()'}">${l.world === 'exam' ? '🏆 Ver Trilha da Prova' : '🏠 Continuar no Início'}</button>`;
         container.innerHTML = `
           <div class="celebration-card">
             <div class="celebration-icon">🎉⭐🏆</div>
             <h2 style="color:var(--primary-dark); margin-bottom:6px;">Parabéns, ${escapeHTML(prof.name)}!</h2>
             <p style="font-size:1.06em; margin-bottom:14px;">Você ganhou <strong>+${activeSession.earnedFinal} estrelas</strong>!</p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-              <button type="button" class="btn-primary btn-pulse" onclick="showHomeView()">🏠 Continuar no Início</button>
-              <button type="button" class="btn-outline" onclick="openRoomView('loja')">🛍️ Ir para a Lojinha</button>
+              ${celebBtn}
+              <button type="button" class="btn-outline" style="min-height:48px;" onclick="openRoomView('loja')">🛍️ Ir para a Lojinha</button>
             </div>
           </div>
         `;
-        if (isLiz) speakText(`Parabéns, Liz! Você ganhou ${activeSession.earnedFinal} estrelinhas! Toque no botão grande!`, 'pt-BR');
+        if (isLiz) speakText(`Parabéns! Você ganhou ${activeSession.earnedFinal} estrelinhas! Toque no botão grande!`, 'pt-BR');
       }
     }
 
@@ -2945,6 +3163,7 @@
 
     function renderGamesView() {
       const content = document.getElementById('games-content');
+      content.classList.remove('ws-card-tight');
       const navTitle = document.getElementById('games-nav-title');
       const isLiz = isYoungProfile();
       const prof = state.profiles[state.activeProfile];
@@ -3198,6 +3417,7 @@
         return `<span style="padding:6px 10px; border-radius:999px; font-size:0.84em; font-weight:900; border:2px solid ${found ? '#16A34A' : '#CBD5E1'}; background:${found ? '#DCFCE7' : '#FFF'}; color:${found ? '#166534' : '#334155'}; text-decoration:${found ? 'line-through' : 'none'};">${found ? '✅ ' : ''}${escapeHTML(w.word)} (${escapeHTML(w.clue)})</span>`;
       }).join('');
 
+      content.classList.add('ws-card-tight');
       content.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
@@ -3205,8 +3425,8 @@
             <h3 style="font-size:1.08em;">${escapeHTML(p.title)}</h3>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
-            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
+            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
           </div>
         </div>
         <p style="font-size:0.82em; color:var(--text-muted); margin-bottom:6px;">Toque na <strong>primeira</strong> e na <strong>última letra</strong> (ou em todas as letras) de cada palavra!</p>
@@ -3255,21 +3475,26 @@
       const list = typeof DIALOG_NEARFAR_V10 !== 'undefined' ? DIALOG_NEARFAR_V10 : [];
       const d = gameState.cur;
       navTitle.textContent = `💬 Diálogo & Perto/Longe (${gameState.idx + 1}/${list.length})`;
+      content.classList.remove('ws-card-tight');
       const linesHTML = d.lines.map((ln, i) => {
         const val = gameState.filled[i];
         const parts = ln.text.split('____');
+        const speakFull = ln.text.replace('____', val || ln.blank);
         return `
           <div class="dialog-line-box ${!gameState.done && gameState.activeLine === i ? 'active-line' : ''}" onclick="if(!gameState.filled[${i}]){ gameState.activeLine=${i}; renderGamesView(); }">
-            <div style="font-size:0.94em; font-weight:800; color:#1E293B;">
+            <div style="font-size:0.94em; font-weight:800; color:#1E293B; flex:1; min-width:170px;">
               <span style="color:var(--primary-dark);">${escapeHTML(ln.speaker)}:</span>
               ${escapeHTML(parts[0])}<span class="dialog-blank-slot ${val ? 'ok' : ''}">${val ? escapeHTML(val) : '_____'}</span>${escapeHTML(parts[1] || '')}
             </div>
-            ${val ? '<span>✅</span>' : (gameState.activeLine === i ? '<span style="font-size:0.78em; font-weight:900; color:var(--primary);">👈 Escolha abaixo</span>' : '')}
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(speakFull)}" data-lang="${escapeHTML(d.lang)}" title="Ouvir frase">🔊</button>
+              ${val ? '<span>✅</span>' : ''}
+            </div>
           </div>
         `;
       }).join('');
 
-      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" onclick="pickDialogWord('${escapeHTML(w)}')">${escapeHTML(w)}</button>`).join('');
+      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" style="min-height:44px;" onclick="pickDialogWord('${escapeHTML(w)}')">${escapeHTML(w)}</button>`).join('');
 
       content.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -3278,8 +3503,8 @@
             <p style="font-size:0.88em; color:#334155; font-weight:700;">${escapeHTML(d.scene)}</p>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startDialogGame(${gameState.idx - 1})">◀️</button>
-            <button type="button" class="btn-outline" style="padding:6px 10px;" onclick="startDialogGame(${gameState.idx + 1})">▶️</button>
+            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startDialogGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startDialogGame(${gameState.idx + 1})">▶️</button>
           </div>
         </div>
         ${linesHTML}
@@ -3984,7 +4209,7 @@
       const sessUnlocked = (() => { try { return sessionStorage.getItem('tp_unlocked_profile'); } catch (e) { return null; } })();
       if (sessUnlocked === 'ester' || sessUnlocked === 'liz') {
         unlockedSessionProfiles[sessUnlocked] = true;
-        document.getElementById('login-screen').classList.add('hidden');
+        closeLoginScreen();
         switchProfile(sessUnlocked);
       } else {
         openLoginScreen();

@@ -471,10 +471,10 @@ function buildLanguageLessonsV9() {
       sceneEmoji: '👋 🍇 🦩 🦆',
       concept: { title: 'Cumprimentar e falar cores em inglês!', text: 'Usamos "Hello!" para dizer Oi, e nomes alegres para as cores: Purple (roxo), Pink (rosa), Blue (azul) e Yellow (amarelo).', speak: 'Usamos Hello para dizer oi, e aprendemos as cores roxo, rosa, azul e amarelo em inglês!' },
       chunks: [
-        { target: 'Hello! How are you?', lang: 'en-US', pt: 'Oi! Como você está?' },
-        { target: 'Purple and pink!', lang: 'en-US', pt: 'Roxo e rosa!' },
-        { target: 'Blue fish!', lang: 'en-US', pt: 'Peixe azul!' },
-        { target: 'Yellow sun!', lang: 'en-US', pt: 'Sol amarelo!' }
+        { emoji: '👋', target: 'Hello! How are you?', lang: 'en-US', pt: 'Oi! Como você está?' },
+        { emoji: '🟣🩷', target: 'Purple and pink!', lang: 'en-US', pt: 'Roxo e rosa!' },
+        { emoji: '🐟🔵', target: 'Blue fish!', lang: 'en-US', pt: 'Peixe azul!' },
+        { emoji: '☀️🟡', target: 'Yellow sun!', lang: 'en-US', pt: 'Sol amarelo!' }
       ],
       practice: {
         type: 'deduce',
@@ -487,9 +487,9 @@ function buildLanguageLessonsV9() {
         ]
       },
       quizPool: [
-        { qId: 'i11-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">🍇</span></div>', q: 'Qual é a cor desta uva em inglês?', qLang: 'pt-BR', options: [{ text: 'Purple', speak: 'Purple', lang: 'en-US', pt: 'Roxo' }, { text: 'Yellow', speak: 'Yellow', lang: 'en-US', pt: 'Amarelo' }, { text: 'Blue', speak: 'Blue', lang: 'en-US', pt: 'Azul' }], correctText: 'Purple', why: 'Purple significa roxo!', enAudio: 'Purple!', ptMeaning: 'Roxo!' },
-        { qId: 'i11-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🦩</span></div>', q: 'Como falamos ROSA em inglês?', qLang: 'pt-BR', options: [{ text: 'Pink', speak: 'Pink', lang: 'en-US', pt: 'Rosa' }, { text: 'Green', speak: 'Green', lang: 'en-US', pt: 'Verde' }, { text: 'Blue', speak: 'Blue', lang: 'en-US', pt: 'Azul' }], correctText: 'Pink', why: 'Pink significa rosa!', enAudio: 'Pink!', ptMeaning: 'Rosa!' },
-        { qId: 'i11-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">👋</span></div>', q: 'Como cumprimentar um amigo em inglês?', qLang: 'pt-BR', options: [{ text: 'Hello!', speak: 'Hello!', lang: 'en-US', pt: 'Oi / Olá!' }, { text: 'Shoes!', speak: 'Shoes!', lang: 'en-US', pt: 'Sapatos!' }, { text: 'Chair!', speak: 'Chair!', lang: 'en-US', pt: 'Cadeira!' }], correctText: 'Hello!', why: 'Hello significa Oi ou Olá!', enAudio: 'Hello!', ptMeaning: 'Oi!' }
+        { qId: 'i11-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">🍇</span></div>', q: 'Qual é a cor desta uva em inglês?', qLang: 'pt-BR', options: [{ text: '🟣 Purple', speak: 'Purple', lang: 'en-US', pt: 'Roxo' }, { text: '🟡 Yellow', speak: 'Yellow', lang: 'en-US', pt: 'Amarelo' }, { text: '🔵 Blue', speak: 'Blue', lang: 'en-US', pt: 'Azul' }], correctText: '🟣 Purple', why: 'Purple significa roxo!', enAudio: 'Purple!', ptMeaning: 'Roxo!' },
+        { qId: 'i11-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🦩</span></div>', q: 'Como falamos ROSA em inglês?', qLang: 'pt-BR', options: [{ text: '🩷 Pink', speak: 'Pink', lang: 'en-US', pt: 'Rosa' }, { text: '🟢 Green', speak: 'Green', lang: 'en-US', pt: 'Verde' }, { text: '🔵 Blue', speak: 'Blue', lang: 'en-US', pt: 'Azul' }], correctText: '🩷 Pink', why: 'Pink significa rosa!', enAudio: 'Pink!', ptMeaning: 'Rosa!' },
+        { qId: 'i11-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">👋</span></div>', q: 'Como cumprimentar um amigo em inglês?', qLang: 'pt-BR', options: [{ text: '👋 Hello!', speak: 'Hello!', lang: 'en-US', pt: 'Oi / Olá!' }, { text: '👟 Shoes!', speak: 'Shoes!', lang: 'en-US', pt: 'Sapatos!' }, { text: '🪑 Chair!', speak: 'Chair!', lang: 'en-US', pt: 'Cadeira!' }], correctText: '👋 Hello!', why: 'Hello significa Oi ou Olá!', enAudio: 'Hello!', ptMeaning: 'Oi!' }
       ]
     },
     {
@@ -499,10 +499,10 @@ function buildLanguageLessonsV9() {
       sceneEmoji: '💧 🧼 🪥 🙏',
       concept: { title: 'Palavras mágicas do dia a dia!', text: 'Para pedir água falamos "Water, please!". Para agradecer, "Thank you!". E antes de comer, "Wash your hands!"', speak: 'Hoje vamos praticar frases mágicas da rotina: pedir água, agradecer e lavar as mãos!' },
       chunks: [
-        { target: 'Water, please!', lang: 'en-US', pt: 'Água, por favor!' },
-        { target: 'Thank you!', lang: 'en-US', pt: 'Obrigada!' },
-        { target: 'Wash your hands!', lang: 'en-US', pt: 'Lave as mãos!' },
-        { target: 'Brush your teeth!', lang: 'en-US', pt: 'Escove os dentes!' }
+        { emoji: '💧', target: 'Water, please!', lang: 'en-US', pt: 'Água, por favor!' },
+        { emoji: '🙏', target: 'Thank you!', lang: 'en-US', pt: 'Obrigada!' },
+        { emoji: '🧼', target: 'Wash your hands!', lang: 'en-US', pt: 'Lave as mãos!' },
+        { emoji: '🪥', target: 'Brush your teeth!', lang: 'en-US', pt: 'Escove os dentes!' }
       ],
       practice: {
         type: 'sequence',
@@ -514,9 +514,9 @@ function buildLanguageLessonsV9() {
         ]
       },
       quizPool: [
-        { qId: 'i12-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">💧</span></div>', q: 'Você está com sede. Como pedir água educadamente em inglês?', qLang: 'pt-BR', options: [{ text: 'Water, please!', speak: 'Water, please!', lang: 'en-US', pt: 'Água, por favor!' }, { text: 'Good night!', speak: 'Good night!', lang: 'en-US', pt: 'Boa noite!' }, { text: 'Blue fish!', speak: 'Blue fish!', lang: 'en-US', pt: 'Peixe azul!' }], correctText: 'Water, please!', why: '"Water" é água e "please" é por favor!', enAudio: 'Water, please!', ptMeaning: 'Água, por favor!' },
-        { qId: 'i12-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🙏</span></div>', q: 'Como agradecer dizendo "Obrigada" em inglês?', qLang: 'pt-BR', options: [{ text: 'Thank you!', speak: 'Thank you!', lang: 'en-US', pt: 'Obrigada!' }, { text: 'Put on your shoes!', speak: 'Put on your shoes!', lang: 'en-US', pt: 'Coloque os sapatos!' }, { text: 'Yellow sun!', speak: 'Yellow sun!', lang: 'en-US', pt: 'Sol amarelo!' }], correctText: 'Thank you!', why: '"Thank you!" significa obrigada!', enAudio: 'Thank you!', ptMeaning: 'Obrigada!' },
-        { qId: 'i12-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">🪥</span></div>', q: 'Qual frase significa "Escove os dentes!"?', qLang: 'pt-BR', options: [{ text: 'Brush your teeth!', speak: 'Brush your teeth!', lang: 'en-US', pt: 'Escove os dentes!' }, { text: 'Wash your hands!', speak: 'Wash your hands!', lang: 'en-US', pt: 'Lave as mãos!' }, { text: 'Happy puppy!', speak: 'Happy puppy!', lang: 'en-US', pt: 'Cachorrinho feliz!' }], correctText: 'Brush your teeth!', why: 'Teeth são dentes — Brush your teeth!', enAudio: 'Brush your teeth!', ptMeaning: 'Escove os dentes!' }
+        { qId: 'i12-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">💧</span></div>', q: 'Você está com sede. Como pedir água educadamente em inglês?', qLang: 'pt-BR', options: [{ text: '💧 Water, please!', speak: 'Water, please!', lang: 'en-US', pt: 'Água, por favor!' }, { text: '🌙 Good night!', speak: 'Good night!', lang: 'en-US', pt: 'Boa noite!' }, { text: '🐟 Blue fish!', speak: 'Blue fish!', lang: 'en-US', pt: 'Peixe azul!' }], correctText: '💧 Water, please!', why: '"Water" é água e "please" é por favor!', enAudio: 'Water, please!', ptMeaning: 'Água, por favor!' },
+        { qId: 'i12-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🙏</span></div>', q: 'Como agradecer dizendo "Obrigada" em inglês?', qLang: 'pt-BR', options: [{ text: '🙏 Thank you!', speak: 'Thank you!', lang: 'en-US', pt: 'Obrigada!' }, { text: '👟 Put on your shoes!', speak: 'Put on your shoes!', lang: 'en-US', pt: 'Coloque os sapatos!' }, { text: '☀️ Yellow sun!', speak: 'Yellow sun!', lang: 'en-US', pt: 'Sol amarelo!' }], correctText: '🙏 Thank you!', why: '"Thank you!" significa obrigada!', enAudio: 'Thank you!', ptMeaning: 'Obrigada!' },
+        { qId: 'i12-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">🪥</span></div>', q: 'Qual frase significa "Escove os dentes!"?', qLang: 'pt-BR', options: [{ text: '🪥 Brush your teeth!', speak: 'Brush your teeth!', lang: 'en-US', pt: 'Escove os dentes!' }, { text: '🧼 Wash your hands!', speak: 'Wash your hands!', lang: 'en-US', pt: 'Lave as mãos!' }, { text: '🐶 Happy puppy!', speak: 'Happy puppy!', lang: 'en-US', pt: 'Cachorrinho feliz!' }], correctText: '🪥 Brush your teeth!', why: 'Teeth são dentes — Brush your teeth!', enAudio: 'Brush your teeth!', ptMeaning: 'Escove os dentes!' }
       ]
     },
     {
@@ -526,10 +526,10 @@ function buildLanguageLessonsV9() {
       sceneEmoji: '🐶 🐱 🐦 👧🏽',
       concept: { title: 'Apresentando pets e família!', text: 'Falamos "This is my mom" (Esta é minha mãe) e adoramos os pets: puppy/dog (cachorro), cat (gato), bird (passarinho) e frog (sapo)!', speak: 'Vamos conhecer os nomes dos bichinhos e da família em inglês!' },
       chunks: [
-        { target: 'This is my mom!', lang: 'en-US', pt: 'Esta é a minha mamãe!' },
-        { target: 'This is my dad!', lang: 'en-US', pt: 'Este é o meu papai!' },
-        { target: 'I have a happy dog!', lang: 'en-US', pt: 'Eu tenho um cachorro feliz!' },
-        { target: 'Look at the little bird!', lang: 'en-US', pt: 'Olhe o passarinho pequeno!' }
+        { emoji: '👩🏽', target: 'This is my mom!', lang: 'en-US', pt: 'Esta é a minha mamãe!' },
+        { emoji: '👨🏽', target: 'This is my dad!', lang: 'en-US', pt: 'Este é o meu papai!' },
+        { emoji: '🐶', target: 'I have a happy dog!', lang: 'en-US', pt: 'Eu tenho um cachorro feliz!' },
+        { emoji: '🐦', target: 'Look at the little bird!', lang: 'en-US', pt: 'Olhe o passarinho pequeno!' }
       ],
       practice: {
         type: 'deduce',
@@ -542,9 +542,9 @@ function buildLanguageLessonsV9() {
         ]
       },
       quizPool: [
-        { qId: 'i13-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">🐱</span></div>', q: 'Como falamos GATO em inglês?', qLang: 'pt-BR', options: [{ text: 'Cat', speak: 'Cat', lang: 'en-US', pt: 'Gato' }, { text: 'Dog', speak: 'Dog', lang: 'en-US', pt: 'Cachorro' }, { text: 'Fish', speak: 'Fish', lang: 'en-US', pt: 'Peixe' }], correctText: 'Cat', why: 'Cat significa gato!', enAudio: 'It is a cat!', ptMeaning: 'É um gato!' },
+        { qId: 'i13-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">🐱</span></div>', q: 'Como falamos GATO em inglês?', qLang: 'pt-BR', options: [{ text: '🐱 Cat', speak: 'Cat', lang: 'en-US', pt: 'Gato' }, { text: '🐶 Dog', speak: 'Dog', lang: 'en-US', pt: 'Cachorro' }, { text: '🐟 Fish', speak: 'Fish', lang: 'en-US', pt: 'Peixe' }], correctText: '🐱 Cat', why: 'Cat significa gato!', enAudio: 'It is a cat!', ptMeaning: 'É um gato!' },
         { qId: 'i13-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🐦</span></div>', q: 'Qual animal é "Little bird"?', qLang: 'pt-BR', options: [{ text: '🐦 Passarinho', speak: 'Passarinho', lang: 'pt-BR' }, { text: '🐸 Sapo', speak: 'Sapo', lang: 'pt-BR' }, { text: '🐶 Cachorro', speak: 'Cachorro', lang: 'pt-BR' }], correctText: '🐦 Passarinho', why: 'Bird significa pássaro / passarinho!', enAudio: 'Little bird!', ptMeaning: 'Passarinho pequeno!' },
-        { qId: 'i13-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">👨🏽</span></div>', q: 'Como apresentar o papai em inglês?', qLang: 'pt-BR', options: [{ text: 'This is my dad!', speak: 'This is my dad!', lang: 'en-US', pt: 'Este é meu papai!' }, { text: 'Water, please!', speak: 'Water, please!', lang: 'en-US', pt: 'Água, por favor!' }, { text: 'Purple!', speak: 'Purple!', lang: 'en-US', pt: 'Roxo!' }], correctText: 'This is my dad!', why: '"This is my dad!" apresenta o papai!', enAudio: 'This is my dad!', ptMeaning: 'Este é o meu papai!' }
+        { qId: 'i13-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">👨🏽</span></div>', q: 'Como apresentar o papai em inglês?', qLang: 'pt-BR', options: [{ text: '👨🏽 This is my dad!', speak: 'This is my dad!', lang: 'en-US', pt: 'Este é meu papai!' }, { text: '💧 Water, please!', speak: 'Water, please!', lang: 'en-US', pt: 'Água, por favor!' }, { text: '🟣 Purple!', speak: 'Purple!', lang: 'en-US', pt: 'Roxo!' }], correctText: '👨🏽 This is my dad!', why: '"This is my dad!" apresenta o papai!', enAudio: 'This is my dad!', ptMeaning: 'Este é o meu papai!' }
       ]
     },
 
@@ -780,10 +780,10 @@ function buildLanguageLessonsV9() {
         speak: 'Vamos dar os primeiros passos no espanhol com saudações e cores alegres!'
       },
       chunks: [
-        { target: '¡Hola! ¿Cómo estás?', lang: 'es-ES', pt: 'Oi! Como você está?' },
-        { target: '¡Muchas gracias!', lang: 'es-ES', pt: 'Muito obrigada!' },
-        { target: 'Rojo y amarillo', lang: 'es-ES', pt: 'Vermelho e amarelo' },
-        { target: 'Morado y rosa', lang: 'es-ES', pt: 'Roxo e rosa' }
+        { emoji: '👋', target: '¡Hola! ¿Cómo estás?', lang: 'es-ES', pt: 'Oi! Como você está?' },
+        { emoji: '🙏', target: '¡Muchas gracias!', lang: 'es-ES', pt: 'Muito obrigada!' },
+        { emoji: '🔴🟡', target: 'Rojo y amarillo', lang: 'es-ES', pt: 'Vermelho e amarelo' },
+        { emoji: '🟣🩷', target: 'Morado y rosa', lang: 'es-ES', pt: 'Roxo e rosa' }
       ],
       practice: {
         type: 'deduce',
@@ -796,9 +796,9 @@ function buildLanguageLessonsV9() {
         ]
       },
       quizPool: [
-        { qId: 'e11-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">👋</span></div>', q: 'Como dizer "Oi!" em espanhol?', qLang: 'pt-BR', options: [{ text: '¡Hola!', speak: 'Hola', lang: 'es-ES', pt: 'Oi!' }, { text: '¡Adiós!', speak: 'Adiós', lang: 'es-ES', pt: 'Tchau!' }, { text: 'Perro', speak: 'Perro', lang: 'es-ES', pt: 'Cachorro' }], correctText: '¡Hola!', why: '"¡Hola!" significa Oi em espanhol!', enAudio: '¡Hola!', enAudioLang: 'es-ES', ptMeaning: 'Oi!' },
-        { qId: 'e11-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🍎</span></div>', q: 'Qual é a cor VERMELHA em espanhol?', qLang: 'pt-BR', options: [{ text: 'Rojo', speak: 'Rojo', lang: 'es-ES', pt: 'Vermelho' }, { text: 'Azul', speak: 'Azul', lang: 'es-ES', pt: 'Azul' }, { text: 'Verde', speak: 'Verde', lang: 'es-ES', pt: 'Verde' }], correctText: 'Rojo', why: 'Atenção ao "falso amigo": Rojo em espanhol é VERMELHO (não roxo)!', enAudio: 'Rojo', enAudioLang: 'es-ES', ptMeaning: 'Vermelho!' },
-        { qId: 'e11-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">🙏</span></div>', q: 'Como agradecer em espanhol?', qLang: 'pt-BR', options: [{ text: '¡Muchas gracias!', speak: 'Muchas gracias', lang: 'es-ES', pt: 'Muito obrigada!' }, { text: '¡Buenos días!', speak: 'Buenos días', lang: 'es-ES', pt: 'Bom dia!' }, { text: 'Amarillo', speak: 'Amarillo', lang: 'es-ES', pt: 'Amarelo' }], correctText: '¡Muchas gracias!', why: '"Muchas gracias" significa muito obrigada!', enAudio: 'Muchas gracias', enAudioLang: 'es-ES', ptMeaning: 'Muito obrigada!' }
+        { qId: 'e11-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">👋</span></div>', q: 'Como dizer "Oi!" em espanhol?', qLang: 'pt-BR', options: [{ text: '👋 ¡Hola!', speak: 'Hola', lang: 'es-ES', pt: 'Oi!' }, { text: '🌙 ¡Adiós!', speak: 'Adiós', lang: 'es-ES', pt: 'Tchau!' }, { text: '🐶 Perro', speak: 'Perro', lang: 'es-ES', pt: 'Cachorro' }], correctText: '👋 ¡Hola!', why: '"¡Hola!" significa Oi em espanhol!', enAudio: '¡Hola!', enAudioLang: 'es-ES', ptMeaning: 'Oi!' },
+        { qId: 'e11-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">🍎</span></div>', q: 'Qual é a cor VERMELHA em espanhol?', qLang: 'pt-BR', options: [{ text: '🔴 Rojo', speak: 'Rojo', lang: 'es-ES', pt: 'Vermelho' }, { text: '🔵 Azul', speak: 'Azul', lang: 'es-ES', pt: 'Azul' }, { text: '🟢 Verde', speak: 'Verde', lang: 'es-ES', pt: 'Verde' }], correctText: '🔴 Rojo', why: 'Atenção ao "falso amigo": Rojo em espanhol é VERMELHO (não roxo)!', enAudio: 'Rojo', enAudioLang: 'es-ES', ptMeaning: 'Vermelho!' },
+        { qId: 'e11-3', sceneHTML: '<div class="visual-scene"><span class="scene-item">🙏</span></div>', q: 'Como agradecer em espanhol?', qLang: 'pt-BR', options: [{ text: '🙏 ¡Muchas gracias!', speak: 'Muchas gracias', lang: 'es-ES', pt: 'Muito obrigada!' }, { text: '☀️ ¡Buenos días!', speak: 'Buenos días', lang: 'es-ES', pt: 'Bom dia!' }, { text: '🟡 Amarillo', speak: 'Amarillo', lang: 'es-ES', pt: 'Amarelo' }], correctText: '🙏 ¡Muchas gracias!', why: '"Muchas gracias" significa muito obrigada!', enAudio: 'Muchas gracias', enAudioLang: 'es-ES', ptMeaning: 'Muito obrigada!' }
       ]
     },
     {
@@ -812,10 +812,10 @@ function buildLanguageLessonsV9() {
         speak: 'Em espanhol, cachorro é perro, passarinho é pájaro, e irmã é hermana!'
       },
       chunks: [
-        { target: 'El perro es muy feliz.', lang: 'es-ES', pt: 'O cachorro é muito feliz.' },
-        { target: 'Mi hermana es genial.', lang: 'es-ES', pt: 'Minha irmã é demais.' },
-        { target: '¡Mira el pájaro!', lang: 'es-ES', pt: 'Olhe o passarinho!' },
-        { target: 'Agua, por favor.', lang: 'es-ES', pt: 'Água, por favor.' }
+        { emoji: '🐶', target: 'El perro es muy feliz.', lang: 'es-ES', pt: 'O cachorro é muito feliz.' },
+        { emoji: '👧🏽', target: 'Mi hermana es genial.', lang: 'es-ES', pt: 'Minha irmã é demais.' },
+        { emoji: '🐦', target: '¡Mira el pájaro!', lang: 'es-ES', pt: 'Olhe o passarinho!' },
+        { emoji: '💧', target: 'Agua, por favor.', lang: 'es-ES', pt: 'Água, por favor.' }
       ],
       practice: {
         type: 'deduce',
@@ -828,8 +828,8 @@ function buildLanguageLessonsV9() {
         ]
       },
       quizPool: [
-        { qId: 'e12-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">🐶</span></div>', q: 'Como se fala CACHORRO em espanhol?', qLang: 'pt-BR', options: [{ text: 'Perro', speak: 'Perro', lang: 'es-ES', pt: 'Cachorro' }, { text: 'Gato', speak: 'Gato', lang: 'es-ES', pt: 'Gato' }, { text: 'Pez', speak: 'Pez', lang: 'es-ES', pt: 'Peixe' }], correctText: 'Perro', why: 'Perro significa cachorro em espanhol!', enAudio: 'El perro', enAudioLang: 'es-ES', ptMeaning: 'O cachorro' },
-        { qId: 'e12-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">👧🏽👧🏽</span></div>', q: 'Como se fala IRMÃ em espanhol?', qLang: 'pt-BR', options: [{ text: 'Hermana', speak: 'Hermana', lang: 'es-ES', pt: 'Irmã' }, { text: 'Manzana', speak: 'Manzana', lang: 'es-ES', pt: 'Maçã' }, { text: 'Mesa', speak: 'Mesa', lang: 'es-ES', pt: 'Mesa' }], correctText: 'Hermana', why: 'Hermana significa irmã!', enAudio: 'Mi hermana', enAudioLang: 'es-ES', ptMeaning: 'Minha irmã' }
+        { qId: 'e12-1', sceneHTML: '<div class="visual-scene"><span class="scene-item">🐶</span></div>', q: 'Como se fala CACHORRO em espanhol?', qLang: 'pt-BR', options: [{ text: '🐶 Perro', speak: 'Perro', lang: 'es-ES', pt: 'Cachorro' }, { text: '🐱 Gato', speak: 'Gato', lang: 'es-ES', pt: 'Gato' }, { text: '🐟 Pez', speak: 'Pez', lang: 'es-ES', pt: 'Peixe' }], correctText: '🐶 Perro', why: 'Perro significa cachorro em espanhol!', enAudio: 'El perro', enAudioLang: 'es-ES', ptMeaning: 'O cachorro' },
+        { qId: 'e12-2', sceneHTML: '<div class="visual-scene"><span class="scene-item">👧🏽👧🏽</span></div>', q: 'Como se fala IRMÃ em espanhol?', qLang: 'pt-BR', options: [{ text: '👧🏽 Hermana', speak: 'Hermana', lang: 'es-ES', pt: 'Irmã' }, { text: '🍎 Manzana', speak: 'Manzana', lang: 'es-ES', pt: 'Maçã' }, { text: '🪑 Mesa', speak: 'Mesa', lang: 'es-ES', pt: 'Mesa' }], correctText: '👧🏽 Hermana', why: 'Hermana significa irmã!', enAudio: 'Mi hermana', enAudioLang: 'es-ES', ptMeaning: 'Minha irmã' }
       ]
     },
 

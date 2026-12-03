@@ -521,46 +521,298 @@ const YEAR_MONTH_THEMES_V10 = {
     { m: 12, title: 'Porcentagens, Descontos & Lógica', emoji: '🏆', sub: '5º Ano • Pensamento Analítico', proc: 'math4' }
   ],
   ciencias: [
-    { m: 1, title: 'Cores Mágicas, Água & Sol', emoji: '🌈', sub: 'Descobertas • Mês 1', facts: ['Misturar azul e amarelo cria verde!', 'O Sol ilumina e aquece a Terra!'] },
-    { m: 2, title: 'Plantinhas, Sementes & Jardim', emoji: '🌱', sub: 'Botânica • Mês 2', facts: ['As plantas precisam de água, luz do Sol e terra para crescer!', 'As raízes absorvem água do solo!'] },
-    { m: 3, title: 'Animais, Habitats & Borboletas', emoji: '🦋', sub: 'Zoologia • Mês 3', facts: ['A lagarta vira casulo e depois borboleta (metamorfose)!', 'Peixes respiram debaixo da água pelas brânquias!'] },
-    { m: 4, title: 'Nosso Corpo & 5 Sentidos', emoji: '👀', sub: 'Corpo Humano • Mês 4', facts: ['Os 5 sentidos são visão, audição, olfato, paladar e tato!', 'O coração bombeia sangue para todo o corpo!'] },
-    { m: 5, title: 'Flutua ou Afunda? & Materiais', emoji: '⛵', sub: 'Física Lúdica • Mês 5', facts: ['Objetos menos densos que a água flutuam!', 'Reciclar papel, plástico e vidro protege o planeta!'] },
-    { m: 6, title: 'Engenharia de Pontes & Triângulos', emoji: '🌉', sub: 'Engenharia STEAM • Mês 6', facts: ['O triângulo é a forma geométrica mais resistente para pontes!', 'Engenheiros testam e melhoram protótipos!'] },
-    { m: 7, title: 'Ciclo da Água & Clima', emoji: '☁️', sub: 'Terra & Clima • Mês 7', facts: ['O calor do Sol faz a água evaporar e formar nuvens!', 'Quando a nuvem fica pesada, cai a chuva!'] },
-    { m: 8, title: 'Alimentação Saudável & Energia', emoji: '🥗', sub: 'Saúde • Mês 8', facts: ['Frutas e verduras coloridas dão vitaminas e energia!', 'Beber água mantém o cérebro acordado e saudável!'] },
-    { m: 9, title: 'Sistema Solar, Dia, Noite & Lua', emoji: '🪐', sub: 'Astronomia • Mês 9', facts: ['A Terra gira em torno de si mesma criando dia e noite!', 'A Terra dá uma volta ao redor do Sol em 365 dias!'] },
-    { m: 10, title: 'Energias Limpas & Sustentabilidade', emoji: '☀️', sub: 'Ecologia • Mês 10', facts: ['Energia solar e eólica são limpas e renováveis!', 'Economizar água e luz ajuda toda a natureza!'] },
-    { m: 11, title: 'Ímãs, Luz, Som & Alavancas', emoji: '🧲', sub: 'Física • Mês 11', facts: ['Ímãs atraem metais como ferro e aço!', 'O som viaja pelo ar através de vibrações!'] },
-    { m: 12, title: 'Método Científico & Grandes Inventoras', emoji: '🔬', sub: 'Inovação • Mês 12', facts: ['Um teste científico justo muda apenas 1 variável por vez!', 'Toda grande invenção começa com uma pergunta curiosa!'] }
+    { m: 1, title: 'Cores Mágicas, Água & Sol', emoji: '🌈', sub: 'Descobertas • Mês 1', facts: ['Misturar azul e amarelo cria verde!', 'O Sol ilumina e aquece a Terra!'],
+      qs: [
+        { em: '🔵+🟡', q: 'Se misturarmos tinta AZUL com tinta AMARELA, qual cor aparece?', ok: '🟢 Verde', no1: '🔴 Vermelho', no2: '🟣 Roxo', why: 'Azul + amarelo formam a cor verde!' },
+        { em: '🔴+🟡', q: 'Se misturarmos tinta VERMELHA com AMARELA, qual cor nasce?', ok: '🟠 Laranja', no1: '🔵 Azul', no2: '⚫ Preto', why: 'Vermelho + amarelo criam o laranja!' },
+        { em: '☀️🌍', q: 'O que o Sol entrega para a Terra todos os dias?', ok: '☀️ Luz e calor', no1: '❄️ Neve congelada', no2: '🌧️ Chuva salgada', why: 'A luz e o calor do Sol permitem a vida na Terra!' },
+        { em: '💧❄️', q: 'O que acontece quando colocamos água líquida no congelador?', ok: '🧊 Vira gelo (sólido)', no1: '🔥 Pega fogo', no2: '💨 Some para sempre', why: 'Com frio intenso, a água muda para o estado sólido (gelo)!' }
+      ]
+    },
+    { m: 2, title: 'Plantinhas, Sementes & Jardim', emoji: '🌱', sub: 'Botânica • Mês 2', facts: ['As plantas precisam de água, luz do Sol e terra para crescer!', 'As raízes absorvem água do solo!'],
+      qs: [
+        { em: '🌱💧', q: 'Qual parte da planta puxa a água e os nutrientes da terra?', ok: '🌿 A raiz', no1: '🌸 A pétala', no2: '🍎 O fruto', why: 'As raízes ficam na terra absorvendo água e minerais!' },
+        { em: '☀️🪴', q: 'Se deixarmos uma plantinha trancada no escuro sem água, o que acontece?', ok: '🥀 Ela murcha e não cresce bem', no1: '🌳 Vira uma árvore gigante', no2: '🌈 Muda para cor azul', why: 'As plantas precisam de luz do Sol e água para fazer seu alimento!' },
+        { em: '🐝🌸', q: 'Como as abelhas ajudam as flores do jardim?', ok: '🌼 Levam pólen de flor em flor', no1: '✂️ Cortam as raízes', no2: '🧊 Congelam as folhas', why: 'A polinização das abelhas ajuda a nascer frutos e novas sementes!' },
+        { em: '🍎🌱', q: 'O que geralmente encontramos guardado dentro de uma fruta?', ok: '🌱 Sementes para novas plantas', no1: '🪨 Pedrinhas de metal', no2: '🔋 Pilhas pequenas', why: 'As sementes guardam a vida de uma nova plantinha!' }
+      ]
+    },
+    { m: 3, title: 'Animais, Habitats & Borboletas', emoji: '🦋', sub: 'Zoologia • Mês 3', facts: ['A lagarta vira casulo e depois borboleta (metamorfose)!', 'Peixes respiram debaixo da água pelas brânquias!'],
+      qs: [
+        { em: '🐛🦋', q: 'Antes de virar borboleta colorida, onde a lagarta se transforma?', ok: '🫛 Dentro do casulo (pupa)', no1: '🌊 No fundo do oceano', no2: '☁️ Em cima de uma nuvem', why: 'A lagarta forma um casulo e passa pela metamorfose até virar borboleta!' },
+        { em: '🐟🌊', q: 'Como os peixes conseguem respirar debaixo da água?', ok: '🐟 Pelas brânquias (guelras)', no1: '👃 Usando um canudinho', no2: '🪶 Pelas penas', why: 'As brânquias filtram o oxigênio que existe na água!' },
+        { em: '🐧❄️', q: 'Qual é o habitat natural onde vivem os pinguins?', ok: '🧊 Regiões bem frias perto do mar', no1: '🏜️ Deserto muito quente', no2: '🌋 Dentro de vulcões', why: 'Os pinguins têm penas impermeáveis e gordura para aguentar o frio!' },
+        { em: '🦉🌙', q: 'Animais como a coruja, que ficam acordados à noite, têm qual hábito?', ok: '🌙 Hábito noturno', no1: '☀️ Hábito solar', no2: '🐟 Hábito aquático', why: 'Corujas enxergam super bem no escuro — são animais noturnos!' }
+      ]
+    },
+    { m: 4, title: 'Nosso Corpo & 5 Sentidos', emoji: '👀', sub: 'Corpo Humano • Mês 4', facts: ['Os 5 sentidos são visão, audição, olfato, paladar e tato!', 'O coração bombeia sangue para todo o corpo!'],
+      qs: [
+        { em: '👂🎵', q: 'Qual sentido usamos para ouvir uma música ou a voz de quem amamos?', ok: '👂 Audição', no1: '👃 Olfato', no2: '👅 Paladar', why: 'Os ouvidos são os órgãos da audição!' },
+        { em: '👃🍓', q: 'Qual órgão usamos para sentir o cheiro gostoso de um bolo assando?', ok: '👃 O nariz (olfato)', no1: '👀 Os olhos (visão)', no2: '🖐️ As mãos (tato)', why: 'O olfato percebe os cheiros pelo nariz!' },
+        { em: '❤️🏃', q: 'Por que o coração bate mais rápido quando corremos no parque?', ok: '❤️ Para levar mais sangue e energia aos músculos', no1: '😴 Porque está com sono', no2: '🧊 Porque ficou com frio', why: 'Os músculos em movimento precisam de mais oxigênio levado pelo sangue!' },
+        { em: '🦴💪', q: 'Qual é a função principal dos ossos (esqueleto) no nosso corpo?', ok: '🦴 Sustentar o corpo e proteger órgãos', no1: '🎵 Fazer barulho ao andar', no2: '🍽️ Digerir frutas', why: 'O esqueleto dá sustentação ao corpo e protege o cérebro e o coração!' }
+      ]
+    },
+    { m: 5, title: 'Flutua ou Afunda? & Materiais', emoji: '⛵', sub: 'Física Lúdica • Mês 5', facts: ['Objetos menos densos que a água flutuam!', 'Reciclar papel, plástico e vidro protege o planeta!'],
+      qs: [
+        { em: '🪨⛵', q: 'Se colocarmos uma pedra pesada e um barquinho de madeira na bacia de água:', ok: '⛵ A madeira flutua e a pedra afunda', no1: '🪨 A pedra flutua e a madeira afunda', no2: '💨 Os dois viram fumaça', why: 'A pedra é mais densa que a água (afunda); a madeira é menos densa (flutua)!' },
+        { em: '♻️📦', q: 'Qual material deve ir na lixeira azul da coleta seletiva?', ok: '📄 Papel e papelão limpos', no1: '🍌 Casca de banana', no2: '🥛 Copo de vidro quebrado', why: 'Lixeira azul = papel, vermelha = plástico, verde = vidro, amarela = metal!' },
+        { em: '🪟🔦', q: 'O vidro de uma janela deixa a luz passar porque ele é:', ok: '✨ Transparente', no1: '🧱 Opaco', no2: '🧶 Felpudo', why: 'Materiais transparentes deixam a luz atravessar claramente!' },
+        { em: '🌧️🥾', q: 'Por que botas de chuva são feitas de borracha e não de algodão?', ok: '💧 Porque borracha é impermeável (não deixa água entrar)', no1: '💨 Porque borracha derrete na chuva', no2: '🍬 Porque borracha é doce', why: 'Materiais impermeáveis protegem da água!' }
+      ]
+    },
+    { m: 6, title: 'Engenharia de Pontes & Triângulos', emoji: '🌉', sub: 'Engenharia STEAM • Mês 6', facts: ['O triângulo é a forma geométrica mais resistente para pontes!', 'Engenheiros testam e melhoram protótipos!'],
+      qs: [
+        { em: '🔺🌉', q: 'Qual forma geométrica os engenheiros usam em pontes porque NÃO entorta fácil?', ok: '🔺 Triângulo', no1: '⭕ Círculo solto', no2: '〰️ Linha ondulada', why: 'O triângulo distribui o peso igualmente e mantém a estrutura firme!' },
+        { em: '🏗️🧪', q: 'Se um protótipo de ponte de papel cair no primeiro teste, o que um engenheiro faz?', ok: '🔧 Observa onde dobrou e reforça para testar de novo', no1: '🗑️ Desiste de construir pontes', no2: '🙈 Finge que não caiu', why: 'Testar, aprender com a falha e melhorar é o coração da engenharia!' },
+        { em: '📄📐', q: 'Como deixar uma folha de papel comum muito mais forte para segurar um carrinho?', ok: '🪗 Dobrar em formato de sanfona (triângulos)', no1: '💧 Molhar toda a folha', no2: '✂️ Cortar em pedacinhos', why: 'Dobras em sanfona criam nervuras triangulares super resistentes!' },
+        { em: '🛞🚲', q: 'Por que carrinhos e bicicletas têm rodas redondas?', ok: '🔄 Para rolar suave com menos atrito', no1: '🟥 Porque quadrados seriam rápidos demais', no2: '🎈 Para voar no céu', why: 'A forma circular mantém a altura constante ao girar!' }
+      ]
+    },
+    { m: 7, title: 'Ciclo da Água & Clima', emoji: '☁️', sub: 'Terra & Clima • Mês 7', facts: ['O calor do Sol faz a água evaporar e formar nuvens!', 'Quando a nuvem fica pesada, cai a chuva!'],
+      qs: [
+        { em: '☀️🌊', q: 'Quando o Sol aquece a água dos rios e mares e ela sobe invisível para o céu, isso se chama:', ok: '☁️ Evaporação', no1: '❄️ Congelamento', no2: '🌋 Erupção', why: 'A água líquida vira vapor e sobe — essa é a evaporação!' },
+        { em: '☁️🌧️', q: 'Quando muitas gotinhas se juntam lá no alto e a nuvem fica pesada, acontece:', ok: '🌧️ A chuva (precipitação)', no1: '🌈 O pôr do sol', no2: '🌬️ O verão instantâneo', why: 'As gotículas ficam pesadas e caem de volta como chuva!' },
+        { em: '👕☀️', q: 'Por que uma roupa molhada no varal seca mais rápido em dia de sol e vento?', ok: '☀️ O calor e o vento aceleram a evaporação', no1: '💧 A roupa absorve mais água', no2: '☁️ A água vira pedra', why: 'Calor e vento ajudam a água a evaporar muito mais depressa!' },
+        { em: '🚰🌍', q: 'Qual atitude ajuda a economizar água potável todos os dias?', ok: '🪥 Fechar a torneira ao escovar os dentes', no1: '🚿 Deixar o chuveiro ligado sem ninguém', no2: '🚗 Lavar calçada com mangueira aberta', why: 'Pequenos gestos diários economizam centenas de litros de água limpa!' }
+      ]
+    },
+    { m: 8, title: 'Alimentação Saudável & Energia', emoji: '🥗', sub: 'Saúde • Mês 8', facts: ['Frutas e verduras coloridas dão vitaminas e energia!', 'Beber água mantém o cérebro acordado e saudável!'],
+      qs: [
+        { em: '🥗🍎', q: 'Por que um prato bem colorido (frutas, verduras, arroz, feijão) faz tão bem?', ok: '💪 Cada cor traz vitaminas e nutrientes diferentes', no1: '🎨 Só para ficar bonito na foto', no2: '😴 Para dar sono rápido', why: 'Alimentos variados dão energia, proteção e força para crescer!' },
+        { em: '💧🧠', q: 'Qual é a melhor bebida para matar a sede e ajudar o cérebro a pensar bem?', ok: '💧 Água pura', no1: '🥤 Refrigerante cheio de açúcar', no2: '☕ Café bem forte', why: 'Nosso corpo é feito de muita água — hidratar-se melhora foco e saúde!' },
+        { em: '🧼🍓', q: 'Antes de comer uma maçã ou morango, o que devemos sempre fazer?', ok: '🧼 Lavar bem as mãos e a fruta', no1: '💨 Soprar rapidinho', no2: '❄️ Guardar no bolso', why: 'Lavar remove sujeirinhas e micróbios invisíveis!' },
+        { em: '🏃‍♀️😴', q: 'Além de comer bem, o que mais dá saúde para o corpo crescer forte?', ok: '⚽ Brincar em movimento e dormir bem', no1: '📱 Ficar parado na tela o dia todo', no2: '🍬 Comer só doces no jantar', why: 'Movimento, sono e boa comida formam o trio da saúde!' }
+      ]
+    },
+    { m: 9, title: 'Sistema Solar, Dia, Noite & Lua', emoji: '🪐', sub: 'Astronomia • Mês 9', facts: ['A Terra gira em torno de si mesma criando dia e noite!', 'A Terra dá uma volta ao redor do Sol em 365 dias!'],
+      qs: [
+        { em: '🌍🔄', q: 'O que faz existir o DIA e a NOITE na Terra?', ok: '🌍 A Terra girar em torno de si mesma (rotação)', no1: '💡 O Sol desligar à noite', no2: '☁️ As nuvens taparem o céu', why: 'Enquanto um lado recebe luz do Sol (dia), o outro lado fica na sombra (noite)!' },
+        { em: '🌍☀️', q: 'Quanto tempo a Terra leva para dar 1 volta completa ao redor do Sol?', ok: '📅 1 ano (365 dias)', no1: '⏰ 1 hora', no2: '🌙 1 semana', why: 'Uma volta completa ao redor do Sol (translação) dura 1 ano inteiro!' },
+        { em: '🪐✨', q: 'Qual planeta famoso do Sistema Solar tem anéis gigantes de gelo e poeira?', ok: '🪐 Saturno', no1: '🌍 Terra', no2: '🔴 Marte', why: 'Saturno é famoso por seus anéis brilhantes!' },
+        { em: '🌙✨', q: 'Por que vemos a Lua brilhando no céu à noite?', ok: '☀️ Porque ela reflete a luz do Sol', no1: '🔥 Porque ela é feita de fogo', no2: '💡 Porque tem lâmpadas dentro', why: 'A Lua não tem luz própria — ela funciona como um espelho da luz solar!' }
+      ]
+    },
+    { m: 10, title: 'Energias Limpas & Sustentabilidade', emoji: '☀️', sub: 'Ecologia • Mês 10', facts: ['Energia solar e eólica são limpas e renováveis!', 'Economizar água e luz ajuda toda a natureza!'],
+      qs: [
+        { em: '☀️⚡', q: 'As placas brilhantes nos telhados que transformam luz do Sol em eletricidade geram:', ok: '☀️ Energia solar (limpa e renovável)', no1: '💨 Fumaça poluente', no2: '🛢️ Petróleo', why: 'A energia solar usa a luz do Sol sem poluir o ar!' },
+        { em: '🌬️⚡', q: 'Aqueles grandes cataventos brancos que giram com o vento produzem:', ok: '🌬️ Energia eólica', no1: '🌊 Ondas do mar', no2: '🔥 Carvão', why: 'O vento gira as pás gerando energia eólica limpa!' },
+        { em: '💡🚪', q: 'Ao sair de um quarto vazio, qual atitude sustentável devemos ter?', ok: '💡 Apagar a luz para economizar energia', no1: '📺 Ligar a TV também', no2: '🪟 Deixar tudo aceso', why: 'Apagar luzes sem uso poupa energia e recursos do planeta!' },
+        { em: '🌳🌍', q: 'Por que plantar e proteger árvores é tão importante para a Terra?', ok: '🌳 Elas fazem sombra, limpam o ar e abrigam animais', no1: '🧱 Elas produzem plástico', no2: '🚗 Elas aceleram os carros', why: 'Árvores absorvem gás carbônico, refrescam o clima e protegem a biodiversidade!' }
+      ]
+    },
+    { m: 11, title: 'Ímãs, Luz, Som & Alavancas', emoji: '🧲', sub: 'Física • Mês 11', facts: ['Ímãs atraem metais como ferro e aço!', 'O som viaja pelo ar através de vibrações!'],
+      qs: [
+        { em: '🧲📎', q: 'Qual destes objetos gruda fortemente em um ímã?', ok: '📎 Clipe de ferro/aço', no1: '🪵 Lápis de madeira', no2: '🧽 Borracha escolar', why: 'Ímãs atraem metais ferromagnéticos como ferro e aço!' },
+        { em: '🎸🔊', q: 'Quando tocamos a corda de um violão, o som nasce por causa de quê?', ok: '〰️ Da vibração da corda viajando pelo ar', no1: '🎨 Da cor da madeira', no2: '❄️ Do frio da sala', why: 'Todo som nasce de vibrações que viajam em ondas até nossos ouvidos!' },
+        { em: '🔦✋', q: 'Como se forma uma sombra na parede quando acendemos uma lanterna?', ok: '✋ Um objeto bloqueia a passagem da luz', no1: '🎨 A lanterna pinta a parede de preto', no2: '💨 O vento empurra a luz', why: 'A luz viaja em linha reta; onde algo a bloqueia, surge a sombra!' },
+        { em: '⚖️🎢', q: 'Uma gangorra no parque funciona como qual máquina simples da Física?', ok: '⚖️ Uma alavanca', no1: '🧲 Um ímã elétrico', no2: '🔋 Uma bateria', why: 'A gangorra tem um ponto de apoio central — é uma alavanca clássica!' }
+      ]
+    },
+    { m: 12, title: 'Método Científico & Grandes Inventoras', emoji: '🔬', sub: 'Inovação • Mês 12', facts: ['Um teste científico justo muda apenas 1 variável por vez!', 'Toda grande invenção começa com uma pergunta curiosa!'],
+      qs: [
+        { em: '🧪⚖️', q: 'Para testar se uma planta cresce melhor no Sol ou na sombra, o que deve ficar IGUAL nos dois vasos?', ok: '⚖️ Mesma água, mesma terra e mesma semente', no1: '🔀 Trocar terra, vaso e água ao mesmo tempo', no2: '🙈 Não regar nenhuma', why: 'Em um experimento justo mudamos APENAS 1 variável (a luz)!' },
+        { em: '🔍📝', q: 'O palpite inteligente que um cientista faz ANTES de testar o experimento chama-se:', ok: '💡 Hipótese', no1: '🎁 Sorteio', no2: '🎨 Desenho livre', why: 'Hipótese é a previsão que vamos testar para descobrir se é verdadeira!' },
+        { em: '📓🔬', q: 'Por que cientistas anotam tudo o que observaram em um caderno?', ok: '📊 Para comparar resultados e compartilhar descobertas', no1: '🗑️ Para jogar fora depois', no2: '🤫 Para esconder de todo mundo', why: 'Registrar dados permite repetir testes e provar descobertas!' },
+        { em: '🌟💡', q: 'Qual é o primeiro passo de toda grande invenção científica?', ok: '❓ Fazer uma pergunta curiosa sobre um problema real', no1: '😴 Esperar alguém adivinhar', no2: '🚫 Ter medo de errar', why: 'Curiosidade e vontade de resolver problemas movem a ciência!' }
+      ]
+    }
   ],
   futuro: [
-    { m: 1, title: 'O Robozinho Segue Passos (Ordem)', emoji: '🤖', sub: 'Pré-Algoritmos • Mês 1', facts: ['Robôs obedecem instruções passo a passo criadas por pessoas!', 'A ordem dos comandos muda o resultado!'] },
-    { m: 2, title: 'Tempo de Tela Saudável & Regras', emoji: '⏰', sub: 'Hábitos Digitais • Mês 2', facts: ['Combinamos o tempo de tela com os pais para sobrar tempo de brincar!', 'Antes de dormir, descansamos os olhos longe das telas!'] },
-    { m: 3, title: 'Padrões & Quebra-Cabeças Lógicos', emoji: '🧩', sub: 'Pensamento Computacional • Mês 3', facts: ['Encontrar padrões ajuda a resolver problemas mais rápido!', 'Dividir um problema grande em partes pequenas facilita tudo!'] },
-    { m: 4, title: 'Escudo Digital: Senhas & Privacidade', emoji: '🛡️', sub: 'Cibersegurança • Mês 4', facts: ['Nunca compartilhamos endereço, escola ou senha com estranhos na internet!', 'Prêmios fáceis demais na tela costumam ser armadilhas!'] },
-    { m: 5, title: 'Como a IA Aprende com Exemplos', emoji: '🧠', sub: 'IA & Dados • Mês 5', facts: ['A IA aprende observando muitos exemplos (dados) e pode cometer erros!', 'Sempre conferimos respostas da IA com livros ou adultos!'] },
-    { m: 6, title: 'Algoritmos no Dia a Dia (Receitas)', emoji: '📋', sub: 'Algoritmos • Mês 6', facts: ['Uma receita de bolo é como um algoritmo passo a passo!', 'Testar e corrigir um erro no passo a passo chama-se debug!'] },
-    { m: 7, title: 'Decisões: SE... ENTÃO... (Lógica)', emoji: '🔀', sub: 'Programação • Mês 7', facts: ['Computadores usam SE... ENTÃO... para tomar decisões!', 'SE chover, ENTÃO abro o guarda-chuva!'] },
-    { m: 8, title: 'Repetições (Loops) & Eficiência', emoji: '🔁', sub: 'Programação • Mês 8', facts: ['Loops repetem uma ação automaticamente sem precisar escrever 10 vezes!', 'Programar economiza tempo e esforço!'] },
-    { m: 9, title: 'Caçadora de Fake News & Fontes', emoji: '🔍', sub: 'Pensamento Crítico • Mês 9', facts: ['Antes de acreditar ou compartilhar algo online, checamos a fonte!', 'Fotos e vídeos podem ser editados por IA!'] },
-    { m: 10, title: 'Gentileza Online & Cidadania Digital', emoji: '💬', sub: 'Ética Digital • Mês 10', facts: ['Tratamos as pessoas online com o mesmo respeito da vida real!', 'Se algo online te incomodar, conte logo para papai ou mamãe!'] },
-    { m: 11, title: 'Criando Bons Prompts para IA', emoji: '✨', sub: 'IA Criativa • Mês 11', facts: ['Um bom prompt explica claramente o objetivo e pede explicação passo a passo!', 'A IA é copiloto para aprender, nunca para copiar sem pensar!'] },
-    { m: 12, title: 'Projetando o Futuro com Tecnologia', emoji: '🚀', sub: 'WEF 2030 • Mês 12', facts: ['Tecnologia boa resolve problemas reais das pessoas e do planeta!', 'Criatividade, ética e empatia humanas são insubstituíveis!'] }
+    { m: 1, title: 'O Robozinho Segue Passos (Ordem)', emoji: '🤖', sub: 'Pré-Algoritmos • Mês 1', facts: ['Robôs obedecem instruções passo a passo criadas por pessoas!', 'A ordem dos comandos muda o resultado!'],
+      qs: [
+        { em: '🤖👧', q: 'Quem cria as instruções que ensinam um robô a andar ou dançar?', ok: '👧 As pessoas (programadores)', no1: '☁️ As nuvens do céu', no2: '🪨 As pedras do chão', why: 'Robôs não pensam sozinhos — seguem instruções feitas por pessoas!' },
+        { em: '🧦👟', q: 'Se o robô calçar o TÊNIS antes da MEIA, o que aconteceu?', ok: '🔀 A ordem dos passos ficou errada!', no1: '✅ Ficou perfeito assim', no2: '🔋 Acabou a bateria', why: 'Em algoritmos, a ordem dos passos faz toda a diferença!' },
+        { em: '🤖➡️', q: 'O robô precisa dar 2 passos para frente para pegar a estrela. Qual comando funciona?', ok: '⬆️ Frente, ⬆️ Frente', no1: '⬇️ Trás, ⬇️ Trás', no2: '🛑 Parar', why: 'Comandos claros e exatos levam o robô ao objetivo!' },
+        { em: '🧼🍓', q: 'Qual é o 1º passo lógico antes de comer uma fruta?', ok: '🧼 Lavar as mãos', no1: '😴 Dormir na cama', no2: '👟 Tirar o tênis', why: 'Sequências lógicas organizam nosso dia e também os programas!' }
+      ]
+    },
+    { m: 2, title: 'Tempo de Tela Saudável & Regras', emoji: '⏰', sub: 'Hábitos Digitais • Mês 2', facts: ['Combinamos o tempo de tela com os pais para sobrar tempo de brincar!', 'Antes de dormir, descansamos os olhos longe das telas!'],
+      qs: [
+        { em: '⏰📱', q: 'O alarme do tempo de tela combinado com o papai tocou! O que é mais saudável fazer?', ok: '✅ Guardar o aparelho e ir brincar ou ler', no1: '😤 Esconder o tablet e continuar', no2: '😭 Chorar sem parar', why: 'Respeitar o combinado deixa tempo para brincar, dormir e se divertir fora da tela!' },
+        { em: '🌙😴', q: 'Por que evitamos celular e tablet bem na hora de dormir?', ok: '🌙 A luz da tela atrapalha o sono e o descanso', no1: '📱 O celular fica pesado à noite', no2: '🔋 A cama perde energia', why: 'Desligar telas antes de dormir ajuda o cérebro a descansar profundamente!' },
+        { em: '👀🪟', q: 'Depois de usar o tablet, o que ajuda os olhinhos a descansarem?', ok: '🌳 Olhar para longe, brincar e piscar', no1: '🔆 Colocar o brilho no máximo no escuro', no2: '📱 Chegar o rosto bem pertinho', why: 'Olhar para longe e brincar ao ar livre protegem a visão!' },
+        { em: '👨‍👩‍👧‍👧💬', q: 'Antes de baixar um jogo novo no tablet, o que devemos sempre fazer?', ok: '👨‍👩‍👧 Perguntar para papai ou mamãe primeiro', no1: '👇 Clicar em qualquer botão colorido', no2: '🔓 Colocar a senha sozinha', why: 'Os pais verificam se o jogo é seguro e adequado para a idade!' }
+      ]
+    },
+    { m: 3, title: 'Padrões & Quebra-Cabeças Lógicos', emoji: '🧩', sub: 'Pensamento Computacional • Mês 3', facts: ['Encontrar padrões ajuda a resolver problemas mais rápido!', 'Dividir um problema grande em partes pequenas facilita tudo!'],
+      qs: [
+        { em: '🔴🔵🔴🔵', q: 'Observe o padrão: 🔴 🔵 🔴 🔵 ... Qual cor vem agora?', ok: '🔴 Vermelho', no1: '🟢 Verde', no2: '🟡 Amarelo', why: 'O padrão alterna vermelho e azul — reconhecer padrões é base da lógica!' },
+        { em: '🧩🏠', q: 'Arrumar o quarto inteiro parece difícil! Qual truque da computação ajuda?', ok: '📦 Dividir em partes pequenas (1º livros, 2º brinquedos)', no1: '🙈 Fechar a porta e não arrumar', no2: '🌪️ Misturar tudo no meio', why: 'Dividir um problema grande em etapas pequenas se chama decomposição!' },
+        { em: '⭐🌙⭐🌙', q: 'Descubra o intruso na coleção: 🍎 🍌 🍓 🚗 🍇', ok: '🚗 O carro (os outros são frutas!)', no1: '🍓 O morango', no2: '🍌 A banana', why: 'Classificar por características ajuda humanos e computadores a organizar dados!' },
+        { em: '🗺️🧭', q: 'Para sair de um labirinto sem se perder, qual estratégia lógica funciona melhor?', ok: '🔍 Observar o caminho antes e testar passo a passo', no1: '🏃 Correr de olhos fechados', no2: '🎲 Chutar sem olhar', why: 'Planejar antes de agir resolve problemas muito mais rápido!' }
+      ]
+    },
+    { m: 4, title: 'Escudo Digital: Senhas & Privacidade', emoji: '🛡️', sub: 'Cibersegurança • Mês 4', facts: ['Nunca compartilhamos endereço, escola ou senha com estranhos na internet!', 'Prêmios fáceis demais na tela costumam ser armadilhas!'],
+      qs: [
+        { em: '🎁⚠️', q: 'Apareceu na tela: "Clique aqui e ganhe 10.000 moedas grátis!". O que fazer?', ok: '🛡️ Não clicar e avisar papai ou mamãe', no1: '👆 Clicar rápido antes que acabe', no2: '🔑 Digitar a senha do celular', why: 'Promessas boas demais costumam ser golpes ou vírus!' },
+        { em: '🔒🏠', q: 'Alguém desconhecido em um jogo pergunta onde você mora e qual sua escola. O que responder?', ok: '🛡️ Nunca passar dados pessoais e chamar um adulto', no1: '🏠 Dizer o nome da rua e da escola', no2: '📸 Mandar uma foto da casa', why: 'Endereço, telefone, escola e senhas são segredos protegidos pelo Escudo Digital!' },
+        { em: '🔑🔐', q: 'O que torna uma senha de computador mais segura?', ok: '🔐 Misturar letras, números e não usar "1234"', no1: '🔓 Usar apenas "0000" para todos', no2: '📢 Escrever a senha no perfil público', why: 'Senhas fáceis demais podem ser adivinhadas rapidinho!' },
+        { em: '👤💬', q: 'Por que não devemos confiar automaticamente em "amigos" que só conhecemos na internet?', ok: '🎭 Na internet alguém pode fingir ser outra pessoa', no1: '🌟 Todo mundo online é sempre criança', no2: '🤖 Só robôs usam a internet', why: 'Pessoas mal-intencionadas podem usar fotos falsas — sempre converse com os pais!' }
+      ]
+    },
+    { m: 5, title: 'Como a IA Aprende com Exemplos', emoji: '🧠', sub: 'IA & Dados • Mês 5', facts: ['A IA aprende observando muitos exemplos (dados) e pode cometer erros!', 'Sempre conferimos respostas da IA com livros ou adultos!'],
+      qs: [
+        { em: '🤖📸', q: 'Como uma Inteligência Artificial aprende a reconhecer a foto de um gato?', ok: '📊 Analisando milhares de fotos (dados) de gatos', no1: '🪄 Fazendo mágica sem nenhum exemplo', no2: '🐱 Adotando um gato de verdade', why: 'A IA aprende encontrando padrões em grandes conjuntos de exemplos (dados)!' },
+        { em: '🤖❓', q: 'Se uma IA responder algo para um trabalho escolar, ela SEMPRE está 100% certa?', ok: '🔍 Não! A IA pode errar — sempre devemos conferir', no1: '✅ Sim, computadores nunca erram', no2: '🚫 A IA não sabe responder nada', why: 'IAs podem inventar informações erradas; checar em livros e com adultos é essencial!' },
+        { em: '🍎🍌', q: 'Se treinarmos uma IA mostrando APENAS fotos de maçãs vermelhas, o que pode acontecer ao mostrar uma maçã verde?', ok: '🤔 Ela pode errar por falta de exemplos variados!', no1: '🟢 Ela adivinha tudo perfeitamente', no2: '💥 O computador apaga', why: 'Bons dados precisam ser variados e justos para a IA aprender direito!' },
+        { em: '🎨🤖', q: 'Quem tem sentimentos verdadeiros, carinho e imaginação própria?', ok: '💛 Os seres humanos!', no1: '🤖 Os algoritmos de IA', no2: '💻 As telas de vidro', why: 'IA é uma ferramenta incrível, mas empatia e consciência são 100% humanas!' }
+      ]
+    },
+    { m: 6, title: 'Algoritmos no Dia a Dia (Receitas)', emoji: '📋', sub: 'Algoritmos • Mês 6', facts: ['Uma receita de bolo é como um algoritmo passo a passo!', 'Testar e corrigir um erro no passo a passo chama-se debug!'],
+      qs: [
+        { em: '🧁📋', q: 'Por que uma receita de bolo parece muito com um algoritmo de computador?', ok: '📋 Tem ingredientes (entradas) e passos em ordem até o resultado', no1: '🔥 Porque o computador vai ao forno', no2: '🍬 Porque programas são doces', why: 'Algoritmo é exatamente uma sequência clara de passos para atingir um objetivo!' },
+        { em: '🐞🔧', q: 'Quando encontramos um errinho em um código e consertamos, como os programadores chamam isso?', ok: '🔧 Debug (depurar / caçar o bug)', no1: '🗑️ Desistir do projeto', no2: '🎨 Pintar a tela', why: 'Bug significa erro no código; fazer debug é achar e consertar o erro!' },
+        { em: '🪥🚰', q: 'Em um algoritmo para escovar os dentes, qual passo falta: "1. Pegar escova → 2. ___ → 3. Escovar"?', ok: '🫧 Colocar pasta na escova', no1: '👟 Calçar o sapato', no2: '📖 Ler um livro', why: 'Computadores precisam de todos os passos explícitos, sem pular nenhum!' },
+        { em: '🧭🤖', q: 'Se um comando diz apenas "Vá para lá", por que o robô trava?', ok: '❓ Porque o comando é vago — falta direção e quantidade', no1: '🔋 Porque o robô ficou tímido', no2: '🎵 Porque não tem música', why: 'Algoritmos precisam de instruções precisas e sem ambiguidade!' }
+      ]
+    },
+    { m: 7, title: 'Decisões: SE... ENTÃO... (Lógica)', emoji: '🔀', sub: 'Programação • Mês 7', facts: ['Computadores usam SE... ENTÃO... para tomar decisões!', 'SE chover, ENTÃO abro o guarda-chuva!'],
+      qs: [
+        { em: '🌧️☂️', q: 'Regra: "SE estiver chovendo, ENTÃO leve guarda-chuva." Está chovendo lá fora! O que fazer?', ok: '☂️ Levar o guarda-chuva', no1: '🕶️ Levar óculos de sol', no2: '🩳 Ir de chinelo sem capa', why: 'Quando a condição do SE é verdadeira, executamos o ENTÃO!' },
+        { em: '🚦🛑', q: 'Regra do carro autônomo: "SE o sinal for vermelho, ENTÃO pare; SENÃO, siga." O sinal está VERDE!', ok: '🚗 Seguir com atenção', no1: '🛑 Ficar parado para sempre', no2: '🔄 Dar ré', why: 'Como não é vermelho, o programa executa o bloco SENÃO!' },
+        { em: '🔋⚡', q: 'Complete a regra lógica do tablet: "SE a bateria ficar abaixo de 10%, ENTÃO ___"', ok: '🔌 Avisar para colocar no carregador', no1: '🔊 Aumentar o volume no máximo', no2: '🗑️ Apagar as fotos', why: 'Condicionais tornam os aparelhos inteligentes e úteis!' },
+        { em: '❄️🧥', q: 'Qual destas frases é uma regra condicional (SE... ENTÃO...)?', ok: '❄️ SE estiver frio, ENTÃO vista o casaco', no1: '🍎 Eu gosto de maçã', no2: '🐶 O cachorro correu', why: 'Regras condicionais sempre ligam uma condição (SE) a uma ação (ENTÃO)!' }
+      ]
+    },
+    { m: 8, title: 'Repetições (Loops) & Eficiência', emoji: '🔁', sub: 'Programação • Mês 8', facts: ['Loops repetem uma ação automaticamente sem precisar escrever 10 vezes!', 'Programar economiza tempo e esforço!'],
+      qs: [
+        { em: '🔁🤖', q: 'Você quer que o robô dê 10 passos para frente. Qual código é mais inteligente?', ok: '🔁 Repetir 10 vezes: [Andar 1 passo]', no1: '📝 Escrever a mesma linha 10 vezes à mão', no2: '🛑 Mandar parar 10 vezes', why: 'Loops (laços de repetição) deixam o código limpo, curto e sem erros!' },
+        { em: '🟦4️⃣', q: 'Para desenhar um quadrado, o robô faz [Andar + Virar 90°] quantas vezes no loop?', ok: '4️⃣ 4 vezes (os 4 lados do quadrado!)', no1: '1️⃣ 1 vez só', no2: '🔟 10 vezes', why: 'Um quadrado tem 4 lados iguais — 4 repetições fecham a figura perfeita!' },
+        { em: '🎵🔁', q: 'Qual exemplo do dia a dia funciona como um "loop" (repetição)?', ok: '🪥 Escovar cada dente até todos ficarem limpos', no1: '🎂 Fazer aniversário só uma vez na vida', no2: '🚪 Abrir uma porta uma única vez', why: 'Repetir um movimento até cumprir uma meta é exatamente um loop!' },
+        { em: '⚠️♾️', q: 'O que acontece se esquecermos de dizer QUANDO o loop deve parar?', ok: '♾️ O robô fica repetindo sem parar (loop infinito)!', no1: '✅ Ele adivinha e para na hora certa', no2: '🎉 Ele ganha estrelas', why: 'Todo loop precisa de uma condição clara de parada!' }
+      ]
+    },
+    { m: 9, title: 'Caçadora de Fake News & Fontes', emoji: '🔍', sub: 'Pensamento Crítico • Mês 9', facts: ['Antes de acreditar ou compartilhar algo online, checamos a fonte!', 'Fotos e vídeos podem ser editados por IA!'],
+      qs: [
+        { em: '📰🔍', q: 'Você viu um vídeo dizendo que "descobriram unicórnios voando na escola". O que fazer antes de compartilhar?', ok: '🔍 Checar a fonte e confirmar com adultos/sites confiáveis', no1: '📲 Mandar para todos os grupos na hora', no2: '😱 Acreditar sem perguntar nada', why: 'Notícias exageradas feitas para chocar costumam ser fake news!' },
+        { em: '🖼️🤖', q: 'Hoje em dia, uma foto ou voz na internet pode ser criada por computador?', ok: '🤖 Sim! IAs criam imagens e vozes muito parecidas com reais', no1: '📸 Não, toda foto na internet é 100% real', no2: '🎨 Só desenhos de papel podem ser inventados', why: 'Olhar detalhes e checar quem publicou evita cair em montagens!' },
+        { em: '🧐📚', q: 'Qual é uma fonte MAIS confiável para uma pesquisa de Ciências?', ok: '📚 Livro didático, enciclopédia ou site científico/museu', no1: '💬 Comentário anônimo sem autor', no2: '📢 Corrente de WhatsApp sem fonte', why: 'Fontes confiáveis têm autores identificados e revisão científica!' },
+        { em: '🛑📲', q: 'Quando estamos em dúvida se uma notícia é verdadeira ou falsa, qual é a regra de ouro?', ok: '🛑 Na dúvida, NÃO compartilhe!', no1: '📤 Compartilhe para os outros decidirem', no2: '✍️ Invente mais detalhes', why: 'Não repassar boatos protege amigos e familiares!' }
+      ]
+    },
+    { m: 10, title: 'Gentileza Online & Cidadania Digital', emoji: '💬', sub: 'Ética Digital • Mês 10', facts: ['Tratamos as pessoas online com o mesmo respeito da vida real!', 'Se algo online te incomodar, conte logo para papai ou mamãe!'],
+      qs: [
+        { em: '💬💛', q: 'Alguém errou uma jogada em um jogo online. Qual mensagem mostra cidadania digital?', ok: '🤝 "Tudo bem, vamos tentar de novo juntos!"', no1: '😤 Xingar e rir da pessoa', no2: '🚫 Culpar o amigo', why: 'Atrás de cada tela existe uma pessoa real com sentimentos!' },
+        { em: '🆘👨‍👩‍👧', q: 'Se alguém mandar uma mensagem estranha ou mal-educada na internet, o que fazer?', ok: '🛡️ Não responder, bloquear e mostrar imediatamente aos pais', no1: '😡 Brigar e responder xingando', no2: '🤫 Esconder por vergonha', why: 'Você nunca tem culpa pelo comportamento ruim dos outros — conte sempre aos pais!' },
+        { em: '📸🤝', q: 'Antes de postar ou enviar a foto de um amigo, qual é a atitude respeitosa?', ok: '🙋 Pedir permissão antes (para o amigo e os pais)', no1: '📲 Enviar sem avisar ninguém', no2: '😂 Escolher uma foto constrangedora', why: 'Respeitar a imagem e privacidade dos outros faz parte da ética digital!' },
+        { em: '👣🌐', q: 'O que significa "pegada digital"?', ok: '👣 Os rastros que deixamos online (mensagens, fotos e curtidas)', no1: '👟 A marca do tênis no teclado', no2: '🐾 Um jogo de cachorrinhos', why: 'O que colocamos na internet pode ficar guardado por muito tempo!' }
+      ]
+    },
+    { m: 11, title: 'Criando Bons Prompts para IA', emoji: '✨', sub: 'IA Criativa • Mês 11', facts: ['Um bom prompt explica claramente o objetivo e pede explicação passo a passo!', 'A IA é copiloto para aprender, nunca para copiar sem pensar!'],
+      qs: [
+        { em: '💬🧠', q: 'Qual é o melhor jeito de pedir ajuda à IA para estudar para uma prova?', ok: '🎯 "Me explique esse assunto de forma simples e faça 3 perguntas de treino"', no1: '📋 "Faça toda a tarefa para eu copiar sem ler"', no2: '❓ "Escreve qualquer coisa aí"', why: 'Usar a IA como tutor faz seu cérebro aprender de verdade!' },
+        { em: '✨📝', q: 'Por que dar contexto claro no pedido (prompt) melhora a resposta da IA?', ok: '🧭 Porque ela entende sua idade, objetivo e formato desejado', no1: '⚡ Porque faz o computador esquentar', no2: '🎲 Não muda nada', why: 'Prompts claros e específicos geram respostas muito mais úteis!' },
+        { em: '🔒🤖', q: 'Que tipo de dado você NUNCA deve digitar em chats de IA abertos?', ok: '🛡️ Senhas, CPF, endereço ou documentos privados', no1: '📚 Dúvidas sobre dinossauros ou frações', no2: '🎨 Ideias para uma história de ficção', why: 'Privacidade vale também ao conversar com ferramentas de IA!' },
+        { em: '🎨👧', q: 'Quando você cria uma história usando ideias da IA + sua própria imaginação, quem é a autora criativa?', ok: '🌟 Você, que escolhe, edita e dá seu toque único!', no1: '🤖 Só o servidor', no2: '🔋 A tomada', why: 'A tecnologia amplia sua criatividade quando você conduz o processo!' }
+      ]
+    },
+    { m: 12, title: 'Projetando o Futuro com Tecnologia', emoji: '🚀', sub: 'WEF 2030 • Mês 12', facts: ['Tecnologia boa resolve problemas reais das pessoas e do planeta!', 'Criatividade, ética e empatia humanas são insubstituíveis!'],
+      qs: [
+        { em: '🌍💡', q: 'Qual destes é um ótimo exemplo de tecnologia usada para o BEM?', ok: '🌱 Sensores que economizam água nas plantações e salvam florestas', no1: '📱 Ficar acordado até tarde sem descansar', no2: '📢 Espalhar boatos falsos', why: 'Inovação verdadeira melhora a vida das pessoas e cuida do planeta!' },
+        { em: '🤖❤️', q: 'Quais habilidades humanas continuarão sendo super valiosas mesmo com robôs avançados?', ok: '💛 Empatia, criatividade, ética e trabalho em equipe', no1: '📋 Repetir a mesma conta sem entender', no2: '🙈 Decorar sem pensar', why: 'O Fórum Econômico Mundial destaca empatia, pensamento crítico e criatividade para o futuro!' },
+        { em: '♿📱', q: 'Criar apps com áudio para crianças que ainda não leem (como o da Liz!) é um exemplo de:', ok: '💛 Tecnologia inclusiva e acessível', no1: '🔒 Barreira digital', no2: '🎮 Erro de programação', why: 'Acessibilidade garante que todas as pessoas possam aprender e participar!' },
+        { em: '🚀🌟', q: 'Para construir um futuro incrível com tecnologia, precisamos combinar:', ok: '🧠 Conhecimento técnico + ❤️ Coração e responsabilidade', no1: '⚡ Só velocidade sem cuidado', no2: '🚫 Medo de aprender coisas novas', why: 'Ciência, tecnologia e valores humanos caminham sempre juntos!' }
+      ]
+    }
   ],
   emocoes: [
-    { m: 1, title: 'Conhecendo as 4 Emoções Básicas', emoji: '😄', sub: 'Autoconhecimento • Mês 1', facts: ['Alegria, tristeza, raiva e medo são emoções normais de todo ser humano!', 'Dar nome ao que sentimos já ajuda a ficar mais calma!'] },
-    { m: 2, title: 'Respiração da Flor & Pausa Calma', emoji: '🌸', sub: 'Autorregulação • Mês 2', facts: ['Cheirar a florzinha e soprar a velinha acalma o batimento do coração!', 'Fazer uma pausa antes de reagir evita palavras que machucam!'] },
-    { m: 3, title: 'Empatia, Abraço & Ajudar o Amigo', emoji: '🤝', sub: 'Empatia • Mês 3', facts: ['Empatia é perceber como o outro se sente e oferecer cuidado!', 'Compartilhar e esperar a vez torna as brincadeiras mais felizes!'] },
-    { m: 4, title: 'Lidando com a Frustração e o "Não"', emoji: '🌧️', sub: 'Resiliência • Mês 4', facts: ['Ouvir "não" ou perder um jogo pode chatear, e está tudo bem sentir isso!', 'Depois de respirar, podemos escolher outra solução legal!'] },
-    { m: 5, title: 'O Poder do "Ainda Não!" nos Estudos', emoji: '🌱', sub: 'Mentalidade de Crescimento • Mês 5', facts: ['Cada erro mostra exatamente o que o cérebro está aprendendo agora!', 'Trocar "não consigo" por "ainda não consegui" dá superpoderes!'] },
-    { m: 6, title: 'Expressando Sentimentos com Palavras', emoji: '💬', sub: 'Comunicação Gentil • Mês 6', facts: ['Usar frases com "Eu me senti..." ajuda os outros a entenderem você!', 'Pedir desculpas sinceras conserta pontes entre amigos!'] },
-    { m: 7, title: 'Acalmando o Medo & o Friozinho na Barriga', emoji: '🦋', sub: 'Coragem & Ansiedade • Mês 7', facts: ['Coragem não é ausência de medo, é dar um passinho mesmo com friozinho na barriga!', 'Contar nossos medos para papai e mamãe deixa tudo mais leve!'] },
-    { m: 8, title: 'Amizades Saudáveis & Resolver Conflitos', emoji: '💛', sub: 'Relacionamentos • Mês 8', facts: ['Bons amigos escutam, respeitam e celebram nossas conquistas!', 'Conversar com calma resolve conflitos muito melhor do que brigar!'] },
-    { m: 9, title: 'Limites Saudáveis: Saber Dizer "Não"', emoji: '🛡️', sub: 'Autoproteção • Mês 9', facts: ['Podemos ser gentis e ainda assim dizer "não gostei, pare por favor"!', 'Nosso corpo e nossos sentimentos merecem respeito sempre!'] },
-    { m: 10, title: 'Sono, Rotina & Mente Descansada', emoji: '🌙', sub: 'Saúde Mental • Mês 10', facts: ['Dormir bem, brincar ao ar livre e beber água protegem nosso humor!', 'Descansar faz parte de aprender melhor!'] },
-    { m: 11, title: 'Autoestima: Celebrar Quem Você É', emoji: '🌟', sub: 'Autoestima • Mês 11', facts: ['Cada pessoa tem talentos únicos — não precisamos nos comparar!', 'Fale consigo mesma com o mesmo carinho que usa com sua melhor amiga!'] },
-    { m: 12, title: 'Gratidão, Propósito & Liderança Gentil', emoji: '🏆', sub: 'Bem-Estar Completo • Mês 12', facts: ['Agradecer por 3 coisas boas do dia treina a mente para a alegria!', 'Líderes admiráveis unem coragem, escuta ativa e bondade!'] }
+    { m: 1, title: 'Conhecendo as 4 Emoções Básicas', emoji: '😄', sub: 'Autoconhecimento • Mês 1', facts: ['Alegria, tristeza, raiva e medo são emoções normais de todo ser humano!', 'Dar nome ao que sentimos já ajuda a ficar mais calma!'],
+      qs: [
+        { em: '😄😢', q: 'Sentir tristeza ou medo de vez em quando significa que há algo errado com você?', ok: '💛 Não! Todas as emoções são normais e trazem um recado', no1: '🚫 Sim, devemos fingir que nunca ficamos tristes', no2: '😠 Só crianças sentem emoções', why: 'Adultos e crianças sentem todas as emoções — acolhê-las é sinal de saúde!' },
+        { em: '😠🔥', q: 'Quando o rosto fica quente e as mãos fecham com força, qual emoção costuma estar chegando?', ok: '😠 Raiva', no1: '😴 Sono', no2: '😄 Alegria calma', why: 'Perceber os sinais no corpo ajuda a acalmar antes de explodir!' },
+        { em: '😨🛡️', q: 'Para que serve a emoção do MEDO na nossa vida?', ok: '🛡️ Para nos avisar de perigos e nos proteger', no1: '🎉 Para estragar brincadeiras', no2: '😴 Para dar fome', why: 'O medo saudável nos protege (como olhar para os dois lados ao atravessar a rua)!' },
+        { em: '🗣️💛', q: 'O que acontece quando dizemos em voz alta "Estou me sentindo chateada"?', ok: '🌤️ A emoção fica mais leve e quem nos ama pode ajudar', no1: '⛈️ Fica dez vezes pior', no2: '🙈 Ninguém entende', why: 'Nomear o sentimento ativa a parte calma e racional do cérebro!' }
+      ]
+    },
+    { m: 2, title: 'Respiração da Flor & Pausa Calma', emoji: '🌸', sub: 'Autorregulação • Mês 2', facts: ['Cheirar a florzinha e soprar a velinha acalma o batimento do coração!', 'Fazer uma pausa antes de reagir evita palavras que machucam!'],
+      qs: [
+        { em: '🌸🕯️', q: 'Como funciona a Respiração da Flor para acalmar o coração?', ok: '🌸 Puxar o ar devagar pelo nariz e soprar suave pela boca', no1: '💨 Soprar bem forte e rápido sem parar', no2: '🤐 Prender a respiração', why: 'Soltar o ar devagar avisa o cérebro que estamos seguros e podemos relaxar!' },
+        { em: '⏸️😠', q: 'Você ficou muito brava porque a torre de blocos caiu! O que fazer ANTES de gritar?', ok: '⏸️ Fazer uma pausa, respirar 3 vezes e depois reconstruir', no1: '💥 Chutar todos os outros brinquedos', no2: '😡 Brigar com quem está perto', why: 'A pausa mágica de 5 segundos protege nossos relacionamentos!' },
+        { em: '🧸🛋️', q: 'O que pode existir em um "Cantinho da Calma" em casa?', ok: '🧸 Almofada fofinha, livro, água e respiro tranquilo', no1: '📢 Barulho alto e bronca', no2: '🏃 Correria sem pausa', why: 'Ter um espaço acolhedor ensina autorregulação sem punição!' },
+        { em: '💧🌬️', q: 'Além de respirar fundo, o que ajuda o corpo a sair do nervosismo?', ok: '💧 Beber um gole de água devagar e dar um abraço', no1: '🍬 Comer muito açúcar correndo', no2: '📱 Aumentar o som no máximo', why: 'Água fresca e afeto ajudam o sistema nervoso a se equilibrar!' }
+      ]
+    },
+    { m: 3, title: 'Empatia, Abraço & Ajudar o Amigo', emoji: '🤝', sub: 'Empatia • Mês 3', facts: ['Empatia é perceber como o outro se sente e oferecer cuidado!', 'Compartilhar e esperar a vez torna as brincadeiras mais felizes!'],
+      qs: [
+        { em: '😢🤝', q: 'Um coleguinha novo na escola está sentado sozinho e tímido. Qual atitude mostra empatia?', ok: '🤝 Ir até ele, dar oi e convidar para brincar junto', no1: '🙈 Fingir que não viu', no2: '😂 Rir porque ele está quieto', why: 'Empatia é se colocar no lugar do outro e acolher com gentileza!' },
+        { em: '🛝⏳', q: 'Duas crianças querem ir no escorregador ao mesmo tempo. Qual combinação é mais justa?', ok: '🔄 Combinar a vez de cada uma e contar juntas', no1: '😤 Empurrar para ir primeiro', no2: '🚫 Ninguém brinca', why: 'Esperar a vez constrói confiança e amizades gostosas!' },
+        { em: '👀💬', q: 'Como podemos perceber que um amigo está triste mesmo sem ele falar?', ok: '👀 Olhando a expressão do rosto e o jeitinho quieto dele', no1: '🙉 Só ouvindo música alta', no2: '📱 Olhando só para o chão', why: 'Observar expressões faciais e postura treina nossa inteligência emocional!' },
+        { em: '💛🎁', q: 'Quando ajudamos alguém de coração, como costumamos nos sentir também?', ok: '😊 Felizes e orgulhosas por fazer o bem', no1: '😠 Mais bravas', no2: '😢 Mais sozinhas', why: 'A bondade libera alegria no cérebro de quem ajuda e de quem recebe!' }
+      ]
+    },
+    { m: 4, title: 'Lidando com a Frustração e o "Não"', emoji: '🌧️', sub: 'Resiliência • Mês 4', facts: ['Ouvir "não" ou perder um jogo pode chatear, e está tudo bem sentir isso!', 'Depois de respirar, podemos escolher outra solução legal!'],
+      qs: [
+        { em: '🎲😢', q: 'Você perdeu uma partida de jogo de tabuleiro em família. Qual reação mostra maturidade emocional?', ok: '👏 Parabenizar quem ganhou e propor uma revanche divertida', no1: '💥 Jogar o tabuleiro no chão', no2: '😤 Nunca mais jogar nada', why: 'Ganhar e perder fazem parte de brincar — o mais legal é o tempo juntos!' },
+        { em: '🌧️🛝', q: 'Choveu justo na hora de ir ao parque! Como lidar bem com a frustração?', ok: '💡 Sentir a chateação, respirar e criar uma cabana legal em casa', no1: '😭 Ficar brava com a chuva a tarde inteira', no2: '😠 Culpar a família', why: 'Flexibilidade emocional é trocar o plano A pelo plano B com criatividade!' },
+        { em: '🛑💛', q: 'Quando papai ou mamãe dizem "não" para algo, geralmente é por quê?', ok: '🛡️ Para cuidar da nossa segurança, saúde ou rotina', no1: '😠 Porque não gostam de brincar', no2: '🎲 Por puro acaso', why: 'Limites amorosos protegem nosso crescimento!' },
+        { em: '🧩⏳', q: 'Uma peça do quebra-cabeça não encaixa de jeito nenhum! O que ajuda?', ok: '🔄 Girar a peça, olhar a cor ou descansar 1 minuto', no1: '✂️ Rasgar a peça', no2: '🙈 Jogar fora o quebra-cabeça', why: 'Paciência e mudar de ângulo resolvem desafios difíceis!' }
+      ]
+    },
+    { m: 5, title: 'O Poder do "Ainda Não!" nos Estudos', emoji: '🌱', sub: 'Mentalidade de Crescimento • Mês 5', facts: ['Cada erro mostra exatamente o que o cérebro está aprendendo agora!', 'Trocar "não consigo" por "ainda não consegui" dá superpoderes!'],
+      qs: [
+        { em: '🌱🧠', q: 'Qual frase mostra Mentalidade de Crescimento diante de uma lição nova de inglês?', ok: '🚀 "Eu AINDA não decorei isso, mas vou praticar e conseguir!"', no1: '☁️ "Eu nunca vou aprender inglês"', no2: '🙈 "Vou chutar tudo sem tentar"', why: 'A palavrinha AINDA abre a porta para o cérebro aprender!' },
+        { em: '🚲💪', q: 'Lembra de aprender a andar de bicicleta ou amarrar o tênis? Como ficou fácil?', ok: '🔁 Tentando várias vezes, errando e melhorando um pouco por dia', no1: '🪄 Acertando tudo perfeito no 1º segundo', no2: '😴 Sem nunca tentar', why: 'Toda habilidade que hoje parece fácil já foi difícil um dia!' },
+        { em: '❌➡️✅', q: 'Na hora de estudar para uma prova, descobrir um erro ANTES do dia da prova é:', ok: '🎉 Uma ótima notícia, porque dá tempo de treinar e acertar na prova!', no1: '😢 Sinal de que não sei nada', no2: '🚫 Motivo para fechar o caderno', why: 'Erros no treino são mapas do tesouro mostrando onde focar!' },
+        { em: '👏🌟', q: 'O que vale mais elogiar em si mesma depois de uma atividade?', ok: '💪 O esforço, a dedicação e a coragem de tentar', no1: '⚡ Fazer correndo sem atenção', no2: '🙈 Copiar de alguém', why: 'Celebrar o esforço constrói confiança duradoura!' }
+      ]
+    },
+    { m: 6, title: 'Expressando Sentimentos com Palavras', emoji: '💬', sub: 'Comunicação Gentil • Mês 6', facts: ['Usar frases com "Eu me senti..." ajuda os outros a entenderem você!', 'Pedir desculpas sinceras conserta pontes entre amigos!'],
+      qs: [
+        { em: '💬💛', q: 'Sua irmã pegou sua canetinha favorita sem avisar. Qual frase comunica seu sentimento sem brigar?', ok: '💬 "Eu fiquei chateada quando você pegou sem pedir. Pode perguntar antes?"', no1: '😡 "Você é chata e não pode pegar nada nunca!"', no2: '💥 Tomar da mão dela empurrando', why: 'Falar do próprio sentimento ("Eu fiquei...") resolve sem ofender!' },
+        { em: '🤝💐', q: 'Você falou algo duro no momento de raiva e magoou alguém. O que conserta a situação?', ok: '💛 Pedir desculpas sinceras e perguntar como ajudar', no1: '🙈 Fingir que nada aconteceu', no2: '😤 Dizer que a culpa foi do outro', why: 'Pedir desculpas exige coragem e fortalece o amor e a amizade!' },
+        { em: '👂✨', q: 'O que significa "escutar de verdade" quando um amigo está contando algo importante?', ok: '👀 Olhar para ele, ouvir até o fim e mostrar interesse', no1: '📱 Olhar o celular enquanto ele fala', no2: '🗣️ Interromper para falar só de si', why: 'Escuta ativa faz as pessoas se sentirem valorizadas e amadas!' },
+        { em: '❓🙋', q: 'Você não entendeu uma explicação na sala de aula. Qual é a atitude corajosa?', ok: '🙋 Levantar a mão e perguntar com educação para a professora', no1: '🤐 Ficar com vergonha e ir para casa com dúvida', no2: '🙈 Copiar sem entender', why: 'Perguntar é sinal de inteligência e vontade de aprender!' }
+      ]
+    },
+    { m: 7, title: 'Acalmando o Medo & o Friozinho na Barriga', emoji: '🦋', sub: 'Coragem & Ansiedade • Mês 7', facts: ['Coragem não é ausência de medo, é dar um passinho mesmo com friozinho na barriga!', 'Contar nossos medos para papai e mamãe deixa tudo mais leve!'],
+      qs: [
+        { em: '🦋📝', q: 'Na manhã de uma prova ou apresentação, deu um friozinho na barriga (ansiedade). O que ajuda?', ok: '🌬️ Respirar fundo, lembrar que estudei e focar em 1 passo por vez', no1: '🏃 Querer fugir e não fazer', no2: '😰 Pensar só em coisas ruins', why: 'O friozinho na barriga é energia do corpo se preparando — respire e confie!' },
+        { em: '👀🖐️', q: 'Como a técnica 5-4-3-2-1 ajuda quando a mente fica acelerada?', ok: '🌿 Olhar coisas reais ao redor traz a atenção de volta para o presente', no1: '⚡ Faz pensar ainda mais rápido', no2: '😴 Faz esquecer o próprio nome', why: 'Usar os sentidos ancora a mente no aqui e agora!' },
+        { em: '🌙🛏️', q: 'Se bater um medo na hora de dormir, o que é mais saudável fazer?', ok: '💬 Conversar com papai ou mamãe e usar um pensamento seguro', no1: '🤐 Ficar tremendo escondida sem contar', no2: '📺 Ver vídeos assustadores', why: 'Medo compartilhado com quem nos protege diminui pela metade!' },
+        { em: '🦁💛', q: 'Quem é mais corajosa?', ok: '🦁 Quem sente medo, mas respira e tenta mesmo assim', no1: '🤖 Quem nunca sente nada', no2: '🏃 Quem faz coisas perigosas sem pensar', why: 'Coragem verdadeira anda junto com cuidado e coração!' }
+      ]
+    },
+    { m: 8, title: 'Amizades Saudáveis & Resolver Conflitos', emoji: '💛', sub: 'Relacionamentos • Mês 8', facts: ['Bons amigos escutam, respeitam e celebram nossas conquistas!', 'Conversar com calma resolve conflitos muito melhor do que brigar!'],
+      qs: [
+        { em: '💛👯', q: 'Como reconhecer uma amizade verdadeiramente saudável?', ok: '🤝 Vocês se respeitam, se divertem e podem ser quem são de verdade', no1: '😠 Só um manda e o outro obedece sempre', no2: '😢 Você sempre volta triste de perto da pessoa', why: 'Amizade boa traz alegria, respeito mútuo e segurança!' },
+        { em: '🗣️⚖️', q: 'Você e sua amiga querem brincadeiras diferentes no recreio. Qual é a solução ganha-ganha?', ok: '⏰ Brincar metade do tempo de uma e metade da outra!', no1: '😤 Cada uma brigar e ficar sozinha', no2: '🚫 Nunca mais falar com ela', why: 'Negociar com justiça deixa todo mundo feliz!' },
+        { em: '🎉👏', q: 'Sua amiga tirou nota 10 ou ganhou uma corrida. Qual reação fortalece a amizade?', ok: '👏 Comemorar feliz com ela pelo sucesso dela!', no1: '😒 Dizer que foi só sorte', no2: '😤 Ficar de cara fechada', why: 'Celebrar a alegria do outro multiplica o carinho entre amigos!' },
+        { em: '👂💬', q: 'Houve um mal-entendido porque alguém contou fofoca. O que fazer?', ok: '💬 Conversar direto com a amiga com calma para esclarecer', no1: '📢 Espalhar outra fofoca maior', no2: '😡 Parar de falar sem explicar', why: 'Diálogo direto e sincero desfaz mal-entendidos rapidinho!' }
+      ]
+    },
+    { m: 9, title: 'Limites Saudáveis: Saber Dizer "Não"', emoji: '🛡️', sub: 'Autoproteção • Mês 9', facts: ['Podemos ser gentis e ainda assim dizer "não gostei, pare por favor"!', 'Nosso corpo e nossos sentimentos merecem respeito sempre!'],
+      qs: [
+        { em: '🛑🗣️', q: 'Um colega está fazendo uma brincadeira que você NÃO gosta e te deixa desconfortável. O que fazer?', ok: '🛡️ Dizer firme "Não gostei, pare por favor" e avisar um adulto se continuar', no1: '🤐 Rir sem graça para não parecer chata', no2: '💥 Bater no colega', why: 'Dizer "não" com firmeza e respeito protege seus limites!' },
+        { em: '🤝🛡️', q: 'Se um amigo pedir para você fazer algo errado ou perigoso para "provar amizade":', ok: '🛡️ Dizer NÃO — amigo de verdade não coloca você em perigo!', no1: '😰 Fazer mesmo com medo', no2: '🤫 Esconder dos pais', why: 'Quem te respeita de verdade aceita o seu "não"!' },
+        { em: '🤫⚠️', q: 'Qual é a diferença entre uma SURPRESA boa (como presente de aniversário) e um SEGREDO ruim?', ok: '🛡️ Surpresa boa deixa feliz e logo se conta; segredo que assusta devemos contar aos pais!', no1: '🤐 Todo segredo deve ser guardado para sempre', no2: '🎁 Não existe diferença', why: 'Nenhum adulto ou criança deve pedir para você guardar segredo que te deixe desconfortável!' },
+        { em: '💛📏', q: 'E quando um amigo diz "não quero brincar disso agora", como reagimos?', ok: '🤝 Respeitamos o limite dele com carinho!', no1: '😤 Insistimos até ele cansar', no2: '😠 Ficamos bravas para sempre', why: 'Respeito é via de mão dupla: cuidamos dos nossos limites e dos limites dos outros!' }
+      ]
+    },
+    { m: 10, title: 'Sono, Rotina & Mente Descansada', emoji: '🌙', sub: 'Saúde Mental • Mês 10', facts: ['Dormir bem, brincar ao ar livre e beber água protegem nosso humor!', 'Descansar faz parte de aprender melhor!'],
+      qs: [
+        { em: '😴🧠', q: 'O que o nosso cérebro faz de incrível enquanto dormimos à noite?', ok: '📦 Guarda na memória tudo que aprendemos no dia e recarrega o humor', no1: '🗑️ Apaga o que estudamos', no2: '⏸️ Não faz nada', why: 'Uma boa noite de sono é um superpoder para a memória e a calma!' },
+        { em: '🌳☀️', q: 'Como brincar ao ar livre e tomar sol da manhã ajudam a saúde mental?', ok: '😄 Liberam substâncias de bem-estar e reduzem o estresse', no1: '😢 Deixam a mente mais cansada', no2: '📱 Gastam a bateria', why: 'Natureza e movimento são remédios naturais para o humor!' },
+        { em: '📅✨', q: 'Por que ter uma rotina equilibrada (estudo + brincadeira + descanso) faz bem?', ok: '🧭 Traz segurança, tranquilidade e tempo livre de qualidade', no1: '⏰ Tira toda a diversão do dia', no2: '🏃 Obriga a fazer tudo correndo', why: 'Quando sabemos o que vem depois, a mente relaxa e rende muito mais!' },
+        { em: '😤😴', q: 'Quando estamos com muita fome ou muito sono, o que costuma acontecer com nosso humor?', ok: '🌧️ Ficamos mais irritadas e chorosas sem nem perceber', no1: '😄 Ficamos sempre super calmas', no2: '🚀 Viramos super-heróis', why: 'Cuidar do corpo (comida, água e sono) é o 1º passo para cuidar das emoções!' }
+      ]
+    },
+    { m: 11, title: 'Autoestima: Celebrar Quem Você É', emoji: '🌟', sub: 'Autoestima • Mês 11', facts: ['Cada pessoa tem talentos únicos — não precisamos nos comparar!', 'Fale consigo mesma com o mesmo carinho que usa com sua melhor amiga!'],
+      qs: [
+        { em: '🪞💛', q: 'Você cometeu um erro em um desenho. O que a "voz gentil" dentro da sua cabeça diria?', ok: '💛 "Tudo bem errar! Meu desenho tem um estilo único e posso tentar de novo!"', no1: '☁️ "Que feio, eu não sei desenhar nada"', no2: '🗑️ "Vou rasgar tudo"', why: 'Autocompaixão é falar consigo mesma com o carinho que daria à melhor amiga!' },
+        { em: '🌈✨', q: 'Uma amiga corre super rápido e você adora inventar histórias e desenhar. O que isso mostra?', ok: '🌟 Cada pessoa tem talentos únicos e especiais!', no1: '😢 Que uma é melhor que a outra', no2: '🚫 Que precisamos ser iguais', why: 'O mundo fica bonito justamente porque cada pessoa brilha do seu jeito!' },
+        { em: '💪🌟', q: 'Qual é um ótimo jeito de fortalecer a autoconfiança todo dia?', ok: '✅ Reconhecer 1 coisa legal que você conseguiu fazer ou melhorar hoje', no1: '📱 Ficar se comparando com pessoas perfeitas na tela', no2: '🙈 Esconder suas qualidades', why: 'Notar nossas pequenas vitórias diárias alimenta a autoestima saudável!' },
+        { em: '💖👧', q: 'Nosso valor como pessoa muda quando tiramos uma nota menor ou perdemos um jogo?', ok: '💖 Nunca! Continuamos sendo amadas e valiosas sempre', no1: '📉 Sim, valemos menos', no2: '🏆 Só valemos quando ganhamos troféu', why: 'Notas medem um treino do momento — nunca o seu valor como pessoa!' }
+      ]
+    },
+    { m: 12, title: 'Gratidão, Propósito & Liderança Gentil', emoji: '🏆', sub: 'Bem-Estar Completo • Mês 12', facts: ['Agradecer por 3 coisas boas do dia treina a mente para a alegria!', 'Líderes admiráveis unem coragem, escuta ativa e bondade!'],
+      qs: [
+        { em: '📓💛', q: 'Qual hábito simples de 2 minutos à noite treina o cérebro a notar coisas boas?', ok: '🌟 Contar 3 coisas pelas quais somos gratas no dia de hoje', no1: '☁️ Reclamar de tudo que deu errado', no2: '📱 Ver vídeos até dormir', why: 'A prática da gratidão comprovadamente aumenta alegria e tranquilidade!' },
+        { em: '🤝🌟', q: 'O que faz uma ótima líder em um trabalho em grupo na escola?', ok: '👂 Ouvir as ideias de todos, dividir tarefas e incentivar o time', no1: '📢 Mandar sozinha sem deixar ninguém falar', no2: '🙈 Deixar os outros fazerem tudo', why: 'Liderança gentil faz todo mundo crescer junto!' },
+        { em: '🎁👨‍👩‍👧‍👧', q: 'Qual presente invisível podemos dar para nossa família todos os dias?', ok: '💛 Carinho, gratidão, abraço e ajuda nas pequenas tarefas', no1: '💰 Comprar coisas caras', no2: '🤫 Ficar trancada no quarto', why: 'Presença e carinho são os maiores tesouros de uma família!' },
+        { em: '🏆🌱', q: 'Ao olhar tudo o que você aprendeu neste ano inteiro, qual é o sentimento mais bonito?', ok: '🌟 Orgulho saudável por crescer, aprender e cuidar do coração!', no1: '😴 Esquecer tudo amanhã', no2: '😰 Medo do ano que vem', why: 'Você construiu hábitos para a vida inteira — parabéns!' }
+      ]
+    }
   ]
 };
 
@@ -573,32 +825,85 @@ const MISSION_SLOT_META = [
 
 function buildYearExpansionLessonsV10(existingLessons) {
   const expanded = [...existingLessons, ...EMOTIONS_CORE_LESSONS_V10];
-  // Tag existing lessons with month/trimester defaults if missing
   expanded.forEach(l => {
     if (!l.month) l.month = Math.min(12, Math.max(1, ((l.level || 1) - 1) * 3 + 1));
     if (!l.trimester) l.trimester = Math.ceil(l.month / 3);
   });
 
-  // For each of the 7 worlds, guarantee 48 progressive milestones (12 months × 4 missions/month)
   const worlds = ['ingles', 'espanhol', 'leitura', 'logica', 'ciencias', 'futuro', 'emocoes'];
   worlds.forEach(wid => {
     const existingForWorld = expanded.filter(l => l.world === wid);
     const themes = YEAR_MONTH_THEMES_V10[wid] || [];
-    let orderCounter = 10;
 
     themes.forEach(th => {
       const m = th.m;
-      const tri = Math.ceil(m / 3); // 1..4 (also maps cleanly to level 1..4!)
+      const tri = Math.ceil(m / 3);
       const existingInMonth = existingForWorld.filter(l => l.month === m);
       const needed = Math.max(0, 4 - existingInMonth.length);
+      const richQs = Array.isArray(th.qs) ? th.qs : [];
 
       for (let s = 4 - needed + 1; s <= 4; s++) {
-        orderCounter++;
         const sm = MISSION_SLOT_META[s - 1] || MISSION_SLOT_META[0];
         const facts = th.facts || [
           `Neste capítulo (Mês ${m}), vamos ${sm.verb.toLowerCase()} "${th.title}" com atenção e diversão!`,
           `Treinar um pouquinho todo dia transforma "${th.title}" em um superpoder!`
         ];
+
+        // Usa cenários reais únicos para cada missão (sem distratores genéricos!)
+        const qPrimary = richQs.length ? richQs[(s - 1) % richQs.length] : null;
+        const qSecond = richQs.length ? richQs[s % richQs.length] : null;
+        const qThird = richQs.length ? richQs[(s + 1) % richQs.length] : null;
+
+        const practiceObj = qPrimary
+          ? {
+              type: 'deduce',
+              prompt: `${qPrimary.em} ${qPrimary.q}`,
+              clues: [{ label: '🔊 Ouvir Dica', speak: qPrimary.why, lang: 'pt-BR' }],
+              candidates: [
+                { id: `yrp-${wid}-${m}-${s}-ok`, emoji: th.emoji, label: qPrimary.ok, speak: qPrimary.ok, lang: 'pt-BR', correct: true },
+                { id: `yrp-${wid}-${m}-${s}-n1`, emoji: '🤔', label: qPrimary.no1, speak: qPrimary.no1, lang: 'pt-BR', correct: false },
+                { id: `yrp-${wid}-${m}-${s}-n2`, emoji: '❓', label: qPrimary.no2, speak: qPrimary.no2, lang: 'pt-BR', correct: false }
+              ]
+            }
+          : {
+              type: 'deduce',
+              prompt: `${sm.emoji} Missão ${s}/4 de "${th.title}": qual estratégia ajuda a aprender melhor?`,
+              clues: [{ label: '🔊 Ouvir Pista', speak: facts[0], lang: 'pt-BR' }],
+              candidates: [
+                { id: `yrp-${wid}-${m}-${s}-ok`, emoji: th.emoji, label: facts[0], speak: facts[0], lang: 'pt-BR', correct: true },
+                { id: `yrp-${wid}-${m}-${s}-no`, emoji: '🙈', label: 'Chutar rápido sem ouvir nem ler a pergunta', speak: 'Chutar rápido sem ouvir nem ler a pergunta', lang: 'pt-BR', correct: false }
+              ]
+            };
+
+        const builtQuizPool = richQs.length
+          ? [qSecond, qThird, qPrimary].filter(Boolean).map((item, qi) => ({
+              qId: `yrq-${wid}-m${m}-s${s}-${qi + 1}`,
+              sceneHTML: `<div class="visual-scene"><span class="scene-item">${item.em}</span><div class="scene-caption">Mês ${m} • ${th.title}</div></div>`,
+              q: item.q,
+              qLang: 'pt-BR',
+              options: [
+                { text: item.ok, speak: item.ok, lang: 'pt-BR' },
+                { text: item.no1, speak: item.no1, lang: 'pt-BR' },
+                { text: item.no2, speak: item.no2, lang: 'pt-BR' }
+              ],
+              correctText: item.ok,
+              why: item.why
+            }))
+          : [
+              {
+                qId: `yrq-${wid}-m${m}-s${s}-1`,
+                sceneHTML: `<div class="visual-scene"><span class="scene-item">${th.emoji}</span><div class="scene-caption">Mês ${m} • ${th.title}</div></div>`,
+                q: `Qual é o foco principal desta etapa de "${th.title}"?`,
+                qLang: 'pt-BR',
+                options: [
+                  { text: facts[0], speak: facts[0], lang: 'pt-BR' },
+                  { text: 'Pular as etapas sem observar', speak: 'Pular as etapas sem observar', lang: 'pt-BR' }
+                ],
+                correctText: facts[0],
+                why: `Excelente! ${facts[0]}`
+              }
+            ];
+
         const lessonObj = {
           id: `yr-${wid}-m${m}-s${s}`,
           world: wid,
@@ -619,52 +924,19 @@ function buildYearExpansionLessonsV10(existingLessons) {
           },
           chunks: wid === 'ingles'
             ? [
-                { target: "What's this? It's a strawberry.", lang: 'en-US', pt: 'O que é isto? É um morango.' },
-                { target: "What are those? They're puppets.", lang: 'en-US', pt: 'O que são aqueles? São fantoches.' },
-                { target: 'Do you have a bike? Yes, I do!', lang: 'en-US', pt: 'Você tem uma bicicleta? Sim, eu tenho!' }
+                { emoji: '🍓', target: "What's this? It's a strawberry.", lang: 'en-US', pt: 'O que é isto? É um morango.' },
+                { emoji: '🦊', target: "What are those? They're puppets.", lang: 'en-US', pt: 'O que são aqueles? São fantoches.' },
+                { emoji: '🚲', target: 'Do you have a bike? Yes, I do!', lang: 'en-US', pt: 'Você tem uma bicicleta? Sim, eu tenho!' }
               ]
             : (wid === 'espanhol'
               ? [
-                  { target: '¡Hola! ¿Cómo estás hoy?', lang: 'es-ES', pt: 'Oi! Como você está hoje?' },
-                  { target: 'Me gustan mucho las frutas.', lang: 'es-ES', pt: 'Eu gosto muito de frutas.' },
-                  { target: 'Hay tres libros en mi mochila.', lang: 'es-ES', pt: 'Há três livros na minha mochila.' }
+                  { emoji: '👋', target: '¡Hola! ¿Cómo estás hoy?', lang: 'es-ES', pt: 'Oi! Como você está hoje?' },
+                  { emoji: '🍓', target: 'Me gustan mucho las frutas.', lang: 'es-ES', pt: 'Eu gosto muito de frutas.' },
+                  { emoji: '📚', target: 'Hay tres libros en mi mochila.', lang: 'es-ES', pt: 'Há três livros na minha mochila.' }
                 ]
               : []),
-          practice: {
-            type: 'deduce',
-            prompt: `${sm.emoji} Missão ${s}/4 de "${th.title}": qual afirmação é VERDADEIRA?`,
-            clues: [{ label: '🔊 Ouvir Pista', speak: facts[0], lang: 'pt-BR' }],
-            candidates: [
-              { id: `yrp-${wid}-${m}-${s}-ok`, emoji: th.emoji, label: facts[0], speak: facts[0], lang: 'pt-BR', correct: true },
-              { id: `yrp-${wid}-${m}-${s}-no`, emoji: '🙈', label: 'Não precisamos pensar nem observar para aprender isso', speak: 'Não precisamos pensar nem observar', lang: 'pt-BR', correct: false }
-            ]
-          },
-          quizPool: [
-            {
-              qId: `yrq-${wid}-m${m}-s${s}-1`,
-              sceneHTML: `<div class="visual-scene"><span class="scene-item">${th.emoji}</span><div class="scene-caption">Mês ${m} • ${th.title}</div></div>`,
-              q: `Sobre "${th.title}", qual ideia está CERTA?`,
-              qLang: 'pt-BR',
-              options: [
-                { text: facts[0], speak: facts[0], lang: 'pt-BR' },
-                { text: 'O oposto disso é sempre verdade', speak: 'O oposto disso é sempre verdade', lang: 'pt-BR' }
-              ],
-              correctText: facts[0],
-              why: `Excelente! ${facts[0]}`
-            },
-            {
-              qId: `yrq-${wid}-m${m}-s${s}-2`,
-              sceneHTML: `<div class="visual-scene"><span class="scene-item">${sm.emoji} ${th.emoji}</span></div>`,
-              q: `Qual frase completa melhor o que aprendemos em "${th.title}"?`,
-              qLang: 'pt-BR',
-              options: [
-                { text: facts[1], speak: facts[1], lang: 'pt-BR' },
-                { text: 'Desistir na primeira tentativa sem tentar entender', speak: 'Desistir na primeira tentativa', lang: 'pt-BR' }
-              ],
-              correctText: facts[1],
-              why: `Muito bem! ${facts[1]}`
-            }
-          ]
+          practice: practiceObj,
+          quizPool: builtQuizPool
         };
         expanded.push(lessonObj);
       }
