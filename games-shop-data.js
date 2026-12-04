@@ -377,6 +377,7 @@ function buildShopCatalogV9() {
     mk('wd-4', 'world', '🏖️', 'Praia Tropical', 1200, 'raro', 'Sol, mar azul e castelo de areia na Praia Tropical!', { exactPrice: true, bgImg: './world-praia.jpg', bgCss: 'linear-gradient(180deg, #7DD3FC 0%, #FDE68A 100%)' }),
     mk('wd-5', 'world', '🌲', 'Floresta Mágica', 1500, 'lendario', 'Você desbloqueou a Floresta Mágica com vaga-lumes!', { exactPrice: true, bgImg: './world-floresta.jpg', bgCss: 'linear-gradient(180deg, #A7F3D0 0%, #059669 100%)' }),
     mk('wd-6', 'world', '🏰', 'Castelo das Estrelas', 2000, 'lendario', 'Um castelo mágico acima das nuvens brilhantes!', { exactPrice: true, bgImg: './world-castelo.jpg', bgCss: 'linear-gradient(180deg, #DDD6FE 0%, #FBCFE8 100%)' }),
-    mk('wd-7', 'world', '🚀', 'Estação Espacial', 2500, 'lendario', 'Conquista épica! Bem-vinda à Estação Espacial!', { exactPrice: true, bgImg: './world-espaco.jpg', bgCss: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 100%)', dark: true })
+    mk('wd-7', 'world', '🚀', 'Estação Espacial', 2500, 'lendario', 'Conquista épica! Bem-vindos à Estação Espacial!', { exactPrice: true, bgImg: './world-espaco.jpg', bgCss: 'linear-gradient(180deg, #1E1B4B 0%, #312E81 100%)', dark: true }),
+    mk('wd-8', 'world', '🎢', 'Parque Beto Carrero', 3500, 'lendario', 'Conquista suprema! Bem-vindos ao Parque Beto Carrero com castelo e montanha-russa!', { exactPrice: true, bgImg: './world-beto-carrero.jpg', bgCss: 'linear-gradient(180deg, #93C5FD 0%, #FDE047 100%)' })
   ];
 }
