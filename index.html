@@ -11,37 +11,44 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Think &amp; Play" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #DB2777;
-      --primary-dark: #9D174D;
-      --secondary: #2563EB;
-      --bg-soft: #FDF2F8;
-      --card-border: #FBCFE8;
+      --primary: #BE185D;
+      --primary-dark: #831843;
+      --secondary: #1D4ED8;
+      --success: #15803D;
+      --bg-soft: #F4F7FB;
+      --surface: #FFFFFF;
+      --card-border: #E2E8F0;
       --text-main: #1E293B;
       --text-muted: #475569;
       --scale: 1;
     }
 
     body.theme-liz {
-      --primary: #7C3AED;
-      --primary-dark: #5B21B6;
-      --secondary: #DB2777;
-      --bg-soft: #F5F3FF;
-      --card-border: #DDD6FE;
-      --scale: 1.08;
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --secondary: #BE185D;
+      --bg-soft: #F0FDFA;
+      --card-border: #99F6E4;
+      --scale: 1.06;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    h1, h2, h3, .brand-title, .liz-giant-btn { font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif; }
 
     body {
       background: var(--bg-soft);
       color: var(--text-main);
       font-size: 16px;
       line-height: 1.48;
-      padding-bottom: 52px;
+      padding-bottom: 86px;
       transition: background 0.25s ease;
     }
+    ::selection { background: #FDE047; color: #1E293B; }
 
     /* Cabeçalho fixo em 16px (nunca muda de tamanho ao alternar Ester <-> Liz) */
     header {
@@ -113,13 +120,13 @@
 
     /* Animação do Botão Principal Único (Fim do "Onde que clica, pai?") */
     @keyframes ctaGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(219, 39, 119, 0.35); }
-      50% { transform: scale(1.03); box-shadow: 0 8px 24px rgba(219, 39, 119, 0.55); }
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16); }
+      50% { transform: scale(1.03); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26); }
     }
     body.theme-liz .btn-pulse { animation: ctaGlowLiz 1.8s infinite; }
     @keyframes ctaGlowLiz {
-      0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(124, 58, 237, 0.38); }
-      50% { transform: scale(1.04); box-shadow: 0 8px 24px rgba(124, 58, 237, 0.62); }
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16); }
+      50% { transform: scale(1.04); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28); }
     }
     .btn-pulse { animation: ctaGlow 1.8s infinite; }
 
@@ -151,21 +158,21 @@
     .weekly-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0 8px; }
     .w-day-slot {
       background: #F1F5F9; border: 2px solid #CBD5E1; border-radius: 12px; padding: 6px 2px;
-      text-align: center; font-weight: 900; font-size: 0.78em; color: #64748B; position: relative;
+      text-align: center; font-weight: 900; font-size: 0.78rem; color: #475569; position: relative;
     }
-    .w-day-slot.filled { background: #DCFCE7; border-color: #16A34A; color: #166534; }
-    .w-day-slot.min-goal { border-color: #F59E0B; }
-    .w-day-slot.max-goal { border-color: #7C3AED; }
-    .w-day-slot.filled.max-goal { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+    .w-day-slot.filled { background: #DCFCE7; border-color: #15803D; color: #14532D; }
+    .w-day-slot.min-goal { border-color: #D97706; }
+    .w-day-slot.max-goal { border-color: #1D4ED8; }
+    .w-day-slot.filled.max-goal { background: #FEF3C7; border-color: #B45309; color: #78350F; }
 
     /* ⭐ PAINEL SUPER VISÍVEL DA META DO DIA (2 PASSOS: MISSÃO + REVISÃO) */
     .today-hub-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft) 100%);
-      border: 3px solid var(--primary); border-radius: 22px; padding: 18px;
-      margin-bottom: 16px; box-shadow: 0 8px 24px rgba(219, 39, 119, 0.14);
+      background: #FFFFFF;
+      border: 2.5px solid var(--primary); border-radius: 22px; padding: 18px;
+      margin-bottom: 16px; box-shadow: 0 8px 22px rgba(131, 24, 67, 0.1);
     }
-    body.theme-liz .today-hub-card { box-shadow: 0 8px 24px rgba(124, 58, 237, 0.16); }
-    .today-hub-card.all-done { border-color: #16A34A; background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%); }
+    body.theme-liz .today-hub-card { box-shadow: 0 8px 22px rgba(109, 40, 217, 0.12); }
+    .today-hub-card.all-done { border-color: #15803D; background: #F0FDF4; }
     .today-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
     .today-step-box {
       background: #FFFFFF; border: 2px solid var(--card-border); border-radius: 18px; padding: 14px;
@@ -180,15 +187,15 @@
       border-radius: 18px; padding: 15px 16px; color: #FFFFFF;
       display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .special-influx { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
-    .special-simulado { background: linear-gradient(135deg, #D97706, #EA580C); }
+    .special-influx { background: #1E40AF; }
+    .special-simulado { background: #9A3412; }
 
     /* Banner Casinha & Lojinha (Avatar Real da Logo!) */
     .cantinho-banner {
-      background: linear-gradient(135deg, #EC4899, #8B5CF6); color: #FFFFFF;
+      background: linear-gradient(135deg, #BE185D, #1E40AF); color: #FFFFFF;
       border-radius: 20px; padding: 15px 18px; margin-bottom: 16px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.24);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
     }
     .cantinho-preview { display: flex; align-items: center; gap: 12px; }
     .cantinho-avatar-thumb {
@@ -271,7 +278,6 @@
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       gap: 12px; margin-bottom: 14px; position: relative; overflow: hidden;
     }
-    .studio-stage.dark-world { color: #FFFFFF; }
     .house-props-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
     .room-prop-btn {
       background: rgba(255,255,255,0.9); border: 2px solid rgba(15,23,42,0.1); border-radius: 14px;
@@ -352,10 +358,10 @@
       background: var(--primary-dark); color: #FFFFFF; border: none; padding: 8px 13px; border-radius: 999px;
       font-weight: 700; font-size: 0.86em; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .audio-btn.speaking { background: #059669; }
+    .audio-btn.speaking { background: #047857; }
     .audio-btn.turtle { background: #0F766E; }
-    .audio-btn.pt-btn { background: #2563EB; }
-    .audio-btn-mini { padding: 6px 10px; font-size: 0.78em; flex-shrink: 0; }
+    .audio-btn.pt-btn { background: #1D4ED8; }
+    .audio-btn-mini { padding: 6px 10px; font-size: 0.8rem; flex-shrink: 0; }
 
     .option-row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
     .option-btn {
@@ -363,11 +369,12 @@
       background: #FFFFFF; font-size: 1em; font-weight: 800; cursor: pointer; transition: all 0.15s;
     }
     .option-btn:hover { border-color: var(--primary); background: var(--bg-soft); }
-    .option-btn.correct { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .option-btn.correct { background: #DCFCE7; border-color: #15803D; color: #14532D; }
     .option-btn.wrong { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+    .option-btn.speaking-now, .lp-card.speaking-now { border-color: #047857 !important; background: #ECFDF5 !important; box-shadow: 0 0 0 3px rgba(4,120,87,0.28); }
     body.theme-liz .option-btn { padding: 18px 16px; font-size: 1.12em; }
 
-    .why-box { background: #EFF6FF; border-left: 4px solid var(--secondary); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 0.92em; color: #1E3A8A; }
+    .why-box { background: #EFF6FF; border: 2px solid #93C5FD; padding: 12px 14px; border-radius: 14px; margin-top: 10px; font-size: 0.92em; color: #1E3A8A; }
     .chunk-card { border: 2px solid var(--card-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; background: #FFFFFF; }
     .interactive-lab { background: #F8FAFC; border: 2px solid var(--card-border); border-radius: 16px; padding: 14px; margin-top: 10px; }
     .lab-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -443,7 +450,7 @@
     .match-pair-1 { background: #FCE7F3; border-color: #DB2777; }
     .match-pair-2 { background: #DBEAFE; border-color: #2563EB; }
     .match-pair-3 { background: #DCFCE7; border-color: #16A34A; }
-    .match-pair-4 { background: #EDE9FE; border-color: #7C3AED; }
+    .match-pair-4 { background: #FCE7F3; border-color: #BE185D; }
     .match-pair-5 { background: #FEF3C7; border-color: #D97706; }
 
     .cw-grid-wrap { display: flex; justify-content: center; margin: 12px 0; }
@@ -491,9 +498,10 @@
     .file-upload-wrap input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
       background: #0F172A; color: #FFF; padding: 11px 18px; border-radius: 999px;
       font-weight: 700; font-size: 14px; z-index: 250; display: none; max-width: calc(100vw - 32px); text-align: center;
+      box-shadow: 0 8px 22px rgba(15,23,42,0.28);
     }
     .hidden { display: none !important; }
 
@@ -514,7 +522,7 @@
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;
       transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
     }
-    .login-profile-btn:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 22px rgba(79,70,229,0.16); }
+    .login-profile-btn:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 22px rgba(15,23,42,0.14); }
     .login-profile-btn img { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
     .login-profile-btn.demo-card { border-color: #F59E0B; background: linear-gradient(180deg, #FFFBEB, #FFF); }
     .login-profile-btn.demo-card img { border-color: #F59E0B; }
@@ -532,7 +540,7 @@
     }
     .numpad-btn:active { transform: translateY(2px); box-shadow: none; }
     .numpad-btn.action-btn { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; font-size: 1.05em; }
-    .numpad-btn.ok-btn { background: #16A34A; color: #FFF; border-color: #15803D; font-size: 1.05em; box-shadow: 0 3px 0 #15803D; }
+    .numpad-btn.ok-btn { background: #15803D; color: #FFF; border-color: #166534; font-size: 1.05em; box-shadow: 0 3px 0 #166534; }
     .emoji-pad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 0 auto 14px; }
     .emoji-pad-btn {
       padding: 16px 8px; border-radius: 20px; border: 3px solid #FBCFE8; background: #FFF;
@@ -569,9 +577,9 @@
 
     /* Card Destaque Prova de Sábado */
     .exam-hero-banner {
-      background: linear-gradient(135deg, #1D4ED8 0%, #7C3AED 55%, #DB2777 100%);
+      background: linear-gradient(135deg, #1E3A8A 0%, #0F766E 55%, #831843 100%);
       color: #FFF; border-radius: 22px; padding: 18px; margin-bottom: 14px;
-      box-shadow: 0 12px 26px rgba(79,70,229,0.26); border: 2.5px solid #FDE047;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.18); border: 2.5px solid #FDE047;
     }
     .exam-progress-bar { background: rgba(255,255,255,0.28); height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0; }
     .exam-progress-fill { background: #FDE047; height: 100%; transition: width 0.3s ease; }
@@ -579,8 +587,8 @@
     /* Trimestres (12 Meses) */
     .trimester-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
     .trimester-tab {
-      padding: 8px 6px; border-radius: 12px; border: 2px solid var(--card-border);
-      background: #F8FAFC; font-weight: 800; font-size: 0.78em; cursor: pointer; text-align: center;
+      min-height: 44px; padding: 8px 6px; border-radius: 12px; border: 2px solid var(--card-border);
+      background: #F8FAFC; font-weight: 800; font-size: 0.8rem; cursor: pointer; text-align: center;
     }
     .trimester-tab.active { background: var(--primary); color: #FFF; border-color: var(--primary-dark); }
 
@@ -591,29 +599,72 @@
     }
     .unscramble-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
     .word-chip-btn {
-      padding: 10px 14px; border-radius: 14px; border: 2px solid #CBD5E1; background: #FFF;
+      min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 2px solid #CBD5E1; background: #FFF;
       font-weight: 900; font-size: 0.96em; cursor: pointer; color: #0F172A; box-shadow: 0 3px 0 #CBD5E1;
     }
-    .word-chip-btn.placed { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; box-shadow: 0 3px 0 #93C5FD; }
+    .word-chip-btn.placed { background: #DBEAFE; border-color: #1D4ED8; color: #1E3A8A; box-shadow: 0 3px 0 #93C5FD; }
     .word-chip-btn.used { opacity: 0.35; pointer-events: none; }
-    .ws-grid { display: grid; gap: 4px; justify-content: center; margin: 12px auto; user-select: none; }
+    .ws-grid { display: grid; gap: 4px; width: 100%; max-width: 356px; margin: 12px auto; user-select: none; }
     .ws-cell {
-      width: 38px; height: 38px; border-radius: 9px; border: 2px solid #CBD5E1; background: #FFF;
-      font-weight: 900; font-size: 1.02em; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 100%; aspect-ratio: 1 / 1; min-height: 36px; border-radius: 9px; border: 2px solid #CBD5E1; background: #FFF;
+      font-weight: 900; font-size: clamp(0.86rem, 3.6vw, 1.05rem); cursor: pointer; display: flex; align-items: center; justify-content: center;
       color: #1E293B;
     }
-    .ws-cell.selected { background: #FEF08A; border-color: #CA8A04; transform: scale(1.06); }
-    .ws-cell.found { background: #BBF7D0; border-color: #16A34A; color: #14532D; }
+    .ws-cell.selected { background: #FEF08A; border-color: #B45309; transform: scale(1.04); }
+    .ws-cell.found { background: #BBF7D0; border-color: #15803D; color: #14532D; }
     .dialog-line-box {
-      background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px; padding: 10px 12px;
+      width: 100%; text-align: left; background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px; padding: 10px 12px;
       margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .dialog-line-box.active-line { border-color: var(--primary); background: #EFF6FF; }
     .dialog-blank-slot {
       display: inline-block; min-width: 82px; padding: 3px 10px; border-radius: 999px;
-      border: 2px dashed #6366F1; background: #FFF; font-weight: 900; color: #1D4ED8; text-align: center;
+      border: 2px dashed #4338CA; background: #FFF; font-weight: 900; color: #1E40AF; text-align: center;
     }
-    .dialog-blank-slot.ok { border-style: solid; border-color: #16A34A; background: #DCFCE7; color: #166534; }
+    .dialog-blank-slot.ok { border-style: solid; border-color: #15803D; background: #DCFCE7; color: #14532D; }
+
+    /* ==================== v12.0 BOTTOM NAV, LIVRO INFANTIL & A11Y ==================== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(8px);
+      border-top: 2px solid var(--card-border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 20px rgba(15,23,42,0.08);
+    }
+    body.focus-mode .bottom-nav, body.theme-liz .bottom-nav, body.login-open .bottom-nav { display: none !important; }
+    .bottom-nav-btn {
+      min-height: 48px; border: none; background: transparent; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-weight: 800; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;
+    }
+    .bottom-nav-btn .bn-ic { font-size: 1.25rem; line-height: 1; }
+    .bottom-nav-btn.active { background: #FCE7F3; color: var(--primary-dark); }
+    .cw-clue-row.active-clue { background: #FEF3C7; border-radius: 10px; padding: 6px 8px; border: 1.5px solid #F59E0B; }
+    .dad-tabs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .dad-tab-btn {
+      min-height: 44px; border-radius: 12px; border: 2px solid var(--card-border); background: #F8FAFC;
+      font-weight: 800; font-size: 0.84rem; color: var(--text-main); cursor: pointer;
+    }
+    .dad-tab-btn.active { background: var(--primary); color: #FFF; border-color: var(--primary-dark); }
+    .pin-error-box {
+      margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: #FEE2E2; border: 1.5px solid #FCA5A5;
+      color: #991B1B; font-weight: 800; font-size: 0.86rem;
+    }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .pin-shake { animation: pinShake 0.28s ease; }
+    .lang-pill-tag {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 7px; border-radius: 999px; font-size: 0.76rem; font-weight: 900;
+      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.45);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
 
     /* ==================== v11.0 UX MOBILE-FIRST, CARROSSEL, TARTARUGA GLOBAL & TOUCH >=44PX ==================== */
     body.login-open { overflow: hidden; height: 100vh; }
@@ -651,9 +702,9 @@
 
     /* Liz Giant Primary Play Card (Above the Fold!) */
     .liz-play-hero {
-      background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+      background: linear-gradient(135deg, #9D174D 0%, #BE185D 100%);
       color: #FFFFFF; border-radius: 24px; padding: 20px 16px; margin-bottom: 14px;
-      text-align: center; box-shadow: 0 12px 28px rgba(124,58,237,0.3);
+      text-align: center; box-shadow: 0 12px 28px rgba(15,23,42,0.22);
       border: 3px solid #FDE047;
     }
     .liz-giant-btn {
@@ -704,12 +755,11 @@
       .star-badge { padding: 5px 9px; font-size: 13px; }
       .worlds-grid { grid-template-columns: repeat(2, 1fr); }
       .memory-grid { grid-template-columns: repeat(3, 1fr); }
-      .cw-cell { width: 40px; height: 40px; }
-      .ws-cell { width: 39px; height: 39px; font-size: 0.96em; }
+      .cw-cell { width: 42px; height: 42px; }
       .avatar-frame { width: 116px; height: 116px; }
       .login-profiles-grid { grid-template-columns: 1fr; }
       .trimester-tabs { grid-template-columns: repeat(2, 1fr); }
-      .profile-btn { padding: 6px 9px; font-size: 12.5px; min-height: 40px; }
+      .profile-btn { padding: 6px 10px; font-size: 12.5px; min-height: 44px; }
     }
   </style>
 </head>
@@ -746,10 +796,11 @@
       </div>
 
       <div id="login-step-ester" class="hidden">
-        <img src="./avatar-ester.jpg" alt="Ester" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid var(--primary); margin-top:8px;" />
-        <h3 style="color:var(--primary-dark); margin-top:6px;">🔐 Senha da Ester</h3>
-        <p style="font-size:0.84em; color:var(--text-muted);">Digite sua data de aniversário (8 números)</p>
+        <img src="./avatar-ester.jpg" alt="Ester" width="76" height="76" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid var(--primary); margin-top:8px;" />
+        <h2 style="color:var(--primary-dark); margin-top:6px; font-size:1.25rem;">🔐 Senha da Ester</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Digite os 8 números e toque em <strong>Entrar</strong></p>
         <div id="ester-pin-display" class="pin-display-box">_ _ / _ _ / _ _ _ _</div>
+        <div id="ester-pin-error" class="pin-error-box hidden" role="alert"></div>
         <div class="numpad-grid">
           <button type="button" class="numpad-btn" onclick="tapEsterDigit('1')">1</button>
           <button type="button" class="numpad-btn" onclick="tapEsterDigit('2')">2</button>
@@ -768,9 +819,9 @@
       </div>
 
       <div id="login-step-liz" class="hidden">
-        <img src="./avatar-liz.jpg" alt="Liz" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid #EC4899; margin-top:8px;" />
-        <h3 style="color:#BE185D; margin-top:6px;">🦋 Senha Mágica da Liz</h3>
-        <p style="font-size:0.88em; color:var(--text-muted);">Toque nos <strong>3 desenhinhos secretos</strong> na ordem!</p>
+        <img src="./avatar-liz.jpg" alt="Liz" width="76" height="76" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid #EC4899; margin-top:8px;" />
+        <h2 style="color:#9D174D; margin-top:6px; font-size:1.25rem;">🦋 Senha Mágica da Liz</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted);">Toque nos <strong>3 desenhinhos secretos</strong> na ordem!</p>
         <div id="liz-pin-display" class="pin-display-box" style="font-size:2em; letter-spacing:10px;">⬜ ⬜ ⬜</div>
         <div id="liz-emoji-pad" class="emoji-pad-grid"></div>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
@@ -781,19 +832,19 @@
       </div>
 
       <div id="login-step-demo" class="hidden">
-        <img src="./avatar-demo.jpg" alt="Demo" style="width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #F59E0B; margin-top:8px;" />
-        <h3 style="color:#92400E; margin-top:6px;">✨ Modo Visitante (Demo)</h3>
-        <p style="font-size:0.85em; color:var(--text-muted); margin-bottom:12px;">Escolha uma faixa etária para testar o Think &amp; Play com <strong>300 ⭐ de demonstração</strong> (100% isolado, sem alterar dados da família!):</p>
+        <img src="./avatar-demo.jpg" alt="Demo" width="78" height="78" style="width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #F59E0B; margin-top:8px;" />
+        <h2 style="color:#92400E; margin-top:6px; font-size:1.25rem;">✨ Modo Visitante (Demo)</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">Escolha uma faixa etária para testar o Think &amp; Play com <strong>300 ⭐ de demonstração</strong> (100% isolado, sem alterar dados da família!):</p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
           <button type="button" class="login-profile-btn demo-card" onclick="startDemoProfile('demo7')">
             <span style="font-size:2.2em;">👧</span>
             <strong>Demo 7 anos</strong>
-            <span style="font-size:0.75em; color:#78350F;">1º–2º ano • Inglês, Jogos &amp; Trilhas</span>
+            <span style="font-size:0.78rem; color:#78350F;">1º–2º ano • Inglês, Jogos &amp; Trilhas</span>
           </button>
           <button type="button" class="login-profile-btn demo-card" onclick="startDemoProfile('demo4')">
             <span style="font-size:2.2em;">🧒</span>
             <strong>Demo 4 anos</strong>
-            <span style="font-size:0.75em; color:#78350F;">Pré-escola • Áudio &amp; Tartaruga</span>
+            <span style="font-size:0.78rem; color:#78350F;">Pré-escola • Áudio &amp; Tartaruga</span>
           </button>
         </div>
         <button type="button" class="btn-outline" onclick="backToLoginChoose()">← Voltar</button>
@@ -803,12 +854,12 @@
 
   <header>
     <div class="brand-row">
-      <div class="brand-pill" onclick="showHomeView()" title="Início">
-        <img id="brand-header-img" src="./family-art.jpg" alt="Think &amp; Play" class="brand-avatar" />
+      <button type="button" class="brand-pill" style="background:none; border:none; padding:0; text-align:left;" onclick="showHomeView()" aria-label="Voltar ao Início">
+        <img id="brand-header-img" src="./family-art.jpg" alt="Think &amp; Play" width="38" height="34" class="brand-avatar" />
         <span class="brand-title">✨ Think &amp; Play</span>
-      </div>
+      </button>
       <div id="family-profile-switcher" class="active-profile-chip">
-        <img id="hdr-active-avatar" src="./avatar-ester.jpg" alt="Perfil ativo" />
+        <img id="hdr-active-avatar" src="./avatar-ester.jpg" alt="Perfil ativo" width="28" height="28" />
         <span id="hdr-active-name">Ester (7a)</span>
       </div>
       <div id="demo-profile-switcher" class="profile-switcher hidden">
@@ -818,24 +869,25 @@
     </div>
     <div class="header-stats">
       <span id="sync-status-pill" class="sync-pill hidden">☁️</span>
-      <button id="btn-install-pwa" type="button" class="install-btn hidden" onclick="triggerPWAInstall()">📲</button>
+      <button id="btn-install-pwa" type="button" class="install-btn hidden" aria-label="Instalar aplicativo" onclick="triggerPWAInstall()">📲</button>
       <span id="star-counter" class="star-badge">⭐ 0</span>
-      <button type="button" class="dad-gate-btn" style="background:#EFF6FF; color:#1D4ED8;" title="Trocar Perfil" onclick="openLoginScreen()">🔄<span class="dad-lbl-txt"> Trocar</span></button>
-      <button id="btn-dad-gate" type="button" class="dad-gate-btn" title="Área do Papai" onclick="openDadGate()">🔒<span class="dad-lbl-txt"> Papai</span></button>
+      <button id="btn-switch-profile" type="button" class="dad-gate-btn" style="background:#EFF6FF; color:#1E40AF;" aria-label="Trocar de perfil" title="Trocar Perfil" onclick="openLoginScreen()">🔄<span class="dad-lbl-txt"> Trocar</span></button>
+      <button id="btn-demo-exit" type="button" class="dad-gate-btn hidden" style="background:#FEF3C7; color:#78350F;" aria-label="Sair do modo Demo" onclick="openLoginScreen()">🚪 Sair</button>
+      <button id="btn-dad-gate" type="button" class="dad-gate-btn" aria-label="Área do Papai e Mamãe" title="Área do Papai" onclick="openDadGate()">🔒<span class="dad-lbl-txt"> Papai</span></button>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== 1. HOME VIEW v11.0 (MOBILE-FIRST ABOVE-THE-FOLD!) ==================== -->
+    <!-- ==================== 1. HOME VIEW v12.0 (4 ABAS CALMAS + ACIMA DA DOBRA!) ==================== -->
     <section id="home-view">
-      <!-- 0º Card de Boas-Vindas do Modo Demo (?demo=1 — 5 segundos de clareza!) -->
+      <!-- 0º Card de Boas-Vindas do Modo Demo (?demo=1) -->
       <div id="demo-welcome-card" class="demo-welcome-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
           <div>
             <strong style="color:#92400E; font-size:0.96em;">✨ Bem-vindo ao Think &amp; Play (Modo Demo)</strong>
-            <p style="font-size:0.82em; color:#78350F; margin-top:2px;">App educativo para 4 e 7 anos (7 mundos, voz nativa e lojinha). Você tem <strong>300 ⭐ grátis</strong> para testar sem salvar na nuvem — troque <strong>7a / 4a</strong> no topo!</p>
+            <p style="font-size:0.84rem; color:#78350F; margin-top:2px;">App educativo para 4 e 7 anos (7 mundos, voz nativa e lojinha). Você tem <strong>300 ⭐ grátis</strong> para testar sem salvar na nuvem — troque <strong>7a / 4a</strong> no topo!</p>
           </div>
-          <button type="button" style="background:none; border:none; font-size:1.1em; font-weight:900; color:#92400E; cursor:pointer; min-width:36px; min-height:36px;" onclick="document.getElementById('demo-welcome-card').classList.add('hidden')">✕</button>
+          <button type="button" aria-label="Fechar boas-vindas" style="background:none; border:none; font-size:1.1em; font-weight:900; color:#92400E; cursor:pointer; min-width:44px; min-height:44px;" onclick="document.getElementById('demo-welcome-card').classList.add('hidden')">✕</button>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
           <button type="button" class="btn-primary" style="padding:8px 12px; font-size:0.84em; min-height:44px;" onclick="startDailyMissionNow()">▶️ Testar Aula</button>
@@ -844,151 +896,150 @@
         </div>
       </div>
 
-      <!-- 1º Saudação Compacta + Humor (62px — deixa o CTA principal 100% acima da dobra!) -->
+      <!-- 1º Saudação Compacta + Humor (Visível em Todas as Abas da Home) -->
       <div class="family-hero">
-        <img id="hero-main-img" src="./family-art.jpg" alt="Think &amp; Play" class="family-hero-img" />
+        <img id="hero-main-img" src="./family-art.jpg" alt="Think &amp; Play" width="62" height="62" class="family-hero-img" />
         <div class="family-hero-body">
-          <h2 id="hero-greeting">Oi, Ester!</h2>
+          <h1 id="hero-greeting" style="font-size:1.14rem; color:var(--primary-dark); line-height:1.22;">Oi, Ester!</h1>
           <div id="hero-mood-strip" class="mood-strip"></div>
         </div>
-        <button id="hero-audio-btn" type="button" class="audio-btn audio-btn-mini" data-speak="Oi!" data-lang="pt-BR" title="Ouvir">🔊</button>
+        <button id="hero-audio-btn" type="button" class="audio-btn audio-btn-mini" data-speak="Oi!" data-lang="pt-BR" aria-label="Ouvir saudação" title="Ouvir">🔊</button>
       </div>
 
       <!-- 2Aº CARTÃO GIGANTE EXCLUSIVO DA LIZ (4 ANOS — ACIMA DA DOBRA, ZERO DÚVIDA!) -->
       <div id="liz-primary-cta" class="liz-play-hero hidden"></div>
 
-      <!-- 2Bº ⭐ META DE HOJE (ESTER / DEMO 7a — ACIMA DA DOBRA!) -->
-      <div id="today-hub-card" class="today-hub-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong id="today-hub-title" style="font-size:1.08em; color:var(--primary-dark);">⭐ Meta de Hoje (0 de 2)</strong>
-          <span id="today-box-reward-tag" style="font-size:0.78em; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px; border:1.5px solid #F59E0B;">🎁 2/2 = 1 Caixa Surpresa!</span>
-        </div>
-        <div class="progress-track" style="height:10px; margin-top:8px;">
-          <div id="today-progress-fill" class="progress-fill" style="width:0%;"></div>
-        </div>
-        <div id="today-steps-grid" class="today-steps-grid"></div>
-      </div>
-
-      <!-- 3º 🏆 TRILHA ESPECIAL PROVA DE SÁBADO (ESTER / EXEMPLO DEMO 7a) -->
-      <div id="exam-saturday-card" class="exam-hero-banner">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
-          <div style="flex:1; min-width:200px;">
-            <span id="exam-badge-tag" style="font-size:0.74em; font-weight:900; background:#FDE047; color:#713F12; padding:3px 9px; border-radius:999px;">🔥 ESPECIAL PROVA DE SÁBADO • inFlux Book 1</span>
-            <h3 id="exam-hero-title" style="font-size:1.1em; margin-top:6px;">🏆 Missão Prova de Sábado (Unit 3 &amp; Unit 4)</h3>
-            <p id="exam-hero-sub" style="font-size:0.83em; opacity:0.95; margin-top:3px;">Frutas &amp; Verduras, Perto/Longe, Brinquedos, 11–20 + Simulado!</p>
+      <!-- ABA HOJE (ESTER / DEMO 7a) -->
+      <div id="home-pane-hoje" data-home-pane="hoje">
+        <div id="today-hub-card" class="today-hub-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 id="today-hub-title" style="font-size:1.08rem; color:var(--primary-dark);">⭐ Meta de Hoje (0 de 2)</h2>
+            <span id="today-box-reward-tag" style="font-size:0.8rem; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px; border:1.5px solid #F59E0B;">🎁 2/2 = 1 Caixa Surpresa!</span>
           </div>
-          <button id="btn-open-exam-track" type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openExamTrackView()">🚀 Abrir Trilha</button>
-        </div>
-        <div class="exam-progress-bar"><div id="exam-progress-fill" class="exam-progress-fill" style="width:0%;"></div></div>
-        <div id="exam-progress-label" style="font-size:0.8em; font-weight:800; opacity:0.95;">0 de 8 etapas concluídas</div>
-      </div>
-
-      <!-- 4º 🏠 CASINHA & 🛍️ LOJINHA (COM SCRIM DE ALTO CONTRASTE SOBRE O CENÁRIO ILUSTRADO!) -->
-      <div id="home-cantinho-banner" class="cantinho-banner has-world-bg">
-        <div class="cantinho-preview">
-          <div class="cantinho-avatar-thumb">
-            <img id="home-avatar-img" src="./avatar-ester.jpg" alt="Meu Avatar" />
-            <span id="home-avatar-hat" class="cantinho-mini-hat">🎀</span>
+          <div class="progress-track" style="height:10px; margin-top:8px;">
+            <div id="today-progress-fill" class="progress-fill" style="width:0%;"></div>
           </div>
-          <div class="cantinho-text-glass">
-            <h3 id="home-cantinho-title" style="font-size:1.02em; margin-bottom:2px; color:#FFFFFF;">🏠 Minha Casinha &amp; Lojinha</h3>
-            <p id="home-cantinho-sub" style="font-size:0.8em; color:#F1F5F9;">Troque roupas, pets e 7 Mundos Ilustrados!</p>
-            <div id="home-mystery-pill" class="mystery-pill hidden">🎁 Caixa Surpresa pronta!</div>
+          <div id="today-steps-grid" class="today-steps-grid"></div>
+        </div>
+
+        <div id="exam-saturday-card" class="exam-hero-banner">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+              <span id="exam-badge-tag" style="font-size:0.78rem; font-weight:900; background:#FDE047; color:#713F12; padding:3px 10px; border-radius:999px; display:inline-block;">🔥 ESPECIAL PROVA DE SÁBADO • inFlux Book 1</span>
+              <h2 id="exam-hero-title" style="font-size:1.12rem; margin-top:6px;">🏆 Missão Prova de Sábado (Unit 3 &amp; Unit 4)</h2>
+              <p id="exam-hero-sub" style="font-size:0.85rem; opacity:0.96; margin-top:3px;">Frutas &amp; Verduras, Perto/Longe, Brinquedos, 11–20 + Simulado!</p>
+            </div>
+            <button id="btn-open-exam-track" type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openExamTrackView()">🚀 Abrir Trilha</button>
+          </div>
+          <div class="exam-progress-bar"><div id="exam-progress-fill" class="exam-progress-fill" style="width:0%;"></div></div>
+          <div id="exam-progress-label" style="font-size:0.82rem; font-weight:800;">0 de 8 etapas concluídas</div>
+        </div>
+
+        <div id="weekly-top-card" class="weekly-top-card">
+          <div class="weekly-header-row">
+            <h2 style="color:#92400E; font-size:1rem;">🏆 Meta da Semana (Mín. 5 • Máx. 7)</h2>
+            <span id="weekly-status-badge" style="font-size:0.84rem; font-weight:800; color:var(--primary-dark);">0/7 dias</span>
+          </div>
+          <div class="progress-track" style="height:12px;">
+            <div id="weekly-bar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, #D97706, #15803D);"></div>
+          </div>
+          <div id="weekly-dots" class="weekly-dots"></div>
+          <div id="reward-banner" style="font-size:0.84rem; font-weight:800; color:#78350F;"></div>
+        </div>
+      </div>
+
+      <!-- ABA TRILHAS (7 MUNDOS + SIMULADO DA SEMANA) -->
+      <div id="home-pane-trilhas" data-home-pane="trilhas">
+        <div class="card">
+          <h2 id="worlds-section-title" class="section-title">🗺️ 7 Mundos (Trilhas de 12 Meses)</h2>
+          <p id="worlds-section-sub" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:8px;">
+            48 missões progressivas por mundo para o ano inteiro — incluindo <strong>💛 Emoções &amp; Mente Saudável</strong>!
+          </p>
+          <div id="worlds-grid" class="worlds-grid"></div>
+        </div>
+
+        <div id="special-secondary-row" class="special-row">
+          <div id="simulado-card" class="special-banner special-simulado">
+            <div>
+              <h2 style="font-size:1.05rem;">📝 Simulado da Semana</h2>
+              <p id="simulado-desc" style="font-size:0.84rem; opacity:0.96; margin-top:3px;">Todas as 7 matérias juntas valendo até +100 ⭐!</p>
+            </div>
+            <button id="btn-start-simulado" type="button" class="games-entry-btn" style="min-height:44px;" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btn-open-studio" type="button" class="games-entry-btn" style="min-height:44px;" onclick="openRoomView('casinha')">🏠 Casinha</button>
-          <button type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openRoomView('loja')">🛍️ Lojinha</button>
+      </div>
+
+      <!-- ABA CASINHA & LOJINHA -->
+      <div id="home-pane-casinha" data-home-pane="casinha">
+        <div id="home-cantinho-banner" class="cantinho-banner has-world-bg">
+          <div class="cantinho-preview">
+            <div class="cantinho-avatar-thumb">
+              <img id="home-avatar-img" src="./avatar-ester.jpg" alt="Meu Avatar" width="66" height="66" />
+              <span id="home-avatar-hat" class="cantinho-mini-hat">🎀</span>
+            </div>
+            <div class="cantinho-text-glass">
+              <h2 id="home-cantinho-title" style="font-size:1.04rem; margin-bottom:2px; color:#FFFFFF;">🏠 Minha Casinha &amp; Lojinha</h2>
+              <p id="home-cantinho-sub" style="font-size:0.82rem; color:#F1F5F9;">Troque roupas, pets e 7 Mundos Ilustrados!</p>
+              <div id="home-mystery-pill" class="mystery-pill hidden">🎁 Caixa Surpresa pronta!</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-open-studio" type="button" class="games-entry-btn" style="min-height:44px;" onclick="openRoomView('casinha')">🏠 Casinha</button>
+            <button type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openRoomView('loja')">🛍️ Lojinha</button>
+          </div>
         </div>
       </div>
 
-      <!-- 5º 🗺️ EXPLORAR POR TEMA — 7 MUNDOS × 12 MESES! -->
-      <div class="card">
-        <div id="worlds-section-title" class="section-title">🗺️ 7 Mundos (Trilhas de 12 Meses)</div>
-        <p id="worlds-section-sub" style="font-size:0.84em; color:var(--text-muted); margin-bottom:8px;">
-          48 missões progressivas por mundo para o ano inteiro — incluindo <strong>💛 Emoções &amp; Mente Saudável</strong>!
-        </p>
-        <div id="worlds-grid" class="worlds-grid"></div>
-      </div>
-
-      <!-- 6º 🎮 OFICINA DE JOGOS + ATALHOS -->
-      <div class="games-entry-banner">
-        <div>
-          <h3>🎮 Oficina de Jogos</h3>
-          <p id="games-banner-sub" style="font-size:0.85em; opacity:0.95;">Caça-Palavras, Desembaralhe, Diálogo, 22 Cruzadinhas, Memória e mais!</p>
-        </div>
-        <button type="button" class="games-entry-btn" style="min-height:44px;" onclick="openGamesHub()">🎮 Abrir Jogos</button>
-      </div>
-
-      <div id="special-secondary-row" class="special-row">
-        <div id="influx-quick-card" class="special-banner special-influx">
+      <!-- ABA JOGOS (ATALHO PARA OFICINA) -->
+      <div id="home-pane-jogos" data-home-pane="jogos">
+        <div class="games-entry-banner">
           <div>
-            <strong style="font-size:1.02em;">🧩 Jogos da Prova inFlux</strong>
-            <p style="font-size:0.82em; opacity:0.95; margin-top:3px;">Desembaralhe Frases (p. 108), Caça-Palavras &amp; Diálogo Perto/Longe!</p>
+            <h2 style="font-size:1.12rem;">🎮 Oficina de Jogos</h2>
+            <p id="games-banner-sub" style="font-size:0.86rem; opacity:0.96;">Caça-Palavras, Desembaralhe, Diálogo, 22 Cruzadinhas, Memória e mais!</p>
           </div>
-          <button type="button" class="games-entry-btn" style="min-height:44px;" onclick="openGamesHub(); startUnscrambleGame();">🧩 Treinar Agora</button>
+          <button type="button" class="games-entry-btn" style="min-height:44px;" onclick="openGamesHub()">🎮 Abrir Jogos</button>
         </div>
-        <div id="simulado-card" class="special-banner special-simulado">
-          <div>
-            <strong style="font-size:1.02em;">📝 Simulado da Semana</strong>
-            <p id="simulado-desc" style="font-size:0.82em; opacity:0.95; margin-top:3px;">Todas as 7 matérias juntas valendo até +100 ⭐!</p>
-          </div>
-          <button id="btn-start-simulado" type="button" class="games-entry-btn" style="min-height:44px;" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
-        </div>
-      </div>
-
-      <!-- 7º 🏆 META DA SEMANA (ABAIXO DOS CTAS PRINCIPAIS — ZERO BLOQUEIO NA 1ª DOBRA!) -->
-      <div id="weekly-top-card" class="weekly-top-card">
-        <div class="weekly-header-row">
-          <strong style="color:#92400E; font-size:0.98em;">🏆 Meta da Semana (Mín. 5 • Máx. 7)</strong>
-          <span id="weekly-status-badge" style="font-size:0.82em; font-weight:800; color:var(--primary-dark);">0/7 dias</span>
-        </div>
-        <div class="progress-track" style="height:12px;">
-          <div id="weekly-bar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, #F59E0B, #16A34A);"></div>
-        </div>
-        <div id="weekly-dots" class="weekly-dots"></div>
-        <div id="reward-banner" style="font-size:0.82em; font-weight:800; color:#78350F;"></div>
       </div>
     </section>
 
-    <!-- ==================== 1B. EXAM TRACK VIEW (TRILHA ESPECIAL PROVA DE SÁBADO) ==================== -->
+    <!-- ==================== 1B. EXAM TRACK VIEW ==================== -->
     <section id="exam-view" class="hidden">
       <div class="focus-top-bar">
-        <button type="button" class="focus-close-btn" onclick="showHomeView()">←</button>
+        <button type="button" class="focus-close-btn" aria-label="Voltar ao Início" onclick="showHomeView()">←</button>
         <strong style="flex:1; color:var(--primary-dark);">🏆 Missão Prova de Sábado (inFlux)</strong>
         <span id="exam-star-pill" class="star-badge">⭐ 0</span>
       </div>
       <div id="exam-content" class="card"></div>
     </section>
 
-    <!-- ==================== 2. WORLD TRAIL VIEW (TRILHA VISUAL COM CADEADOS) ==================== -->
+    <!-- ==================== 2. WORLD TRAIL VIEW ==================== -->
     <section id="world-view" class="hidden">
       <div class="focus-top-bar">
-        <button type="button" class="focus-close-btn" onclick="showHomeView()">←</button>
+        <button type="button" class="focus-close-btn" aria-label="Voltar ao Início" onclick="showHomeView()">←</button>
         <strong id="world-nav-title" style="flex:1; color:var(--primary-dark);"></strong>
         <span id="world-star-pill" class="star-badge">⭐ 0</span>
       </div>
       <div id="world-content" class="card"></div>
     </section>
 
-    <!-- ==================== 3. ESTÚDIO AVATAR WORLD & LOJINHA (132 ITENS) ==================== -->
+    <!-- ==================== 3. ESTÚDIO AVATAR WORLD & LOJINHA ==================== -->
     <section id="room-view" class="hidden">
       <div class="focus-top-bar">
-        <button type="button" class="focus-close-btn" onclick="showHomeView()">←</button>
+        <button type="button" class="focus-close-btn" aria-label="Voltar ao Início" onclick="showHomeView()">←</button>
         <strong id="room-nav-title" style="flex:1; color:var(--primary-dark);">🏠 Minha Casinha</strong>
         <span id="room-star-pill" class="star-badge">⭐ 0</span>
       </div>
       <div id="room-content" class="card"></div>
     </section>
 
-    <!-- ==================== 4. SESSION VIEW (AULA / REVISÃO / SIMULADO MINIMALISTA + TARTARUGA GLOBAL) ==================== -->
+    <!-- ==================== 4. SESSION VIEW ==================== -->
     <section id="session-view" class="hidden">
       <div class="focus-top-bar">
-        <button type="button" class="focus-close-btn" onclick="confirmExitSession()">✕</button>
+        <button type="button" class="focus-close-btn" aria-label="Sair da sessão" onclick="requestExitSession()">✕</button>
         <div class="focus-progress-track"><div id="focus-progress-fill" class="focus-progress-fill" style="width:20%;"></div></div>
-        <button id="session-turtle-toggle" type="button" class="turtle-toggle-btn" onclick="toggleGlobalTurtleMode()" title="Falar mais devagar">🐢</button>
+        <button id="session-turtle-toggle" type="button" class="turtle-toggle-btn" aria-label="Alternar modo tartaruga devagar" onclick="toggleGlobalTurtleMode()" title="Falar mais devagar">🐢</button>
         <span id="focus-star-pill" class="star-badge">⭐ 0</span>
-        <button type="button" class="focus-help-btn" title="Ajuda rápida" onclick="toggleFocusHelp()">?</button>
+        <button type="button" class="focus-help-btn" aria-label="Ajuda rápida" title="Ajuda rápida" onclick="toggleFocusHelp()">?</button>
       </div>
       <div id="focus-help-drawer" class="why-box hidden" style="margin-bottom:10px;"></div>
       <div id="session-content" class="card"></div>
@@ -997,157 +1048,188 @@
     <!-- ==================== 5. GAMES VIEW ==================== -->
     <section id="games-view" class="hidden">
       <div class="focus-top-bar">
-        <button id="games-back-btn" type="button" class="focus-close-btn" onclick="gamesBack()">←</button>
+        <button id="games-back-btn" type="button" class="focus-close-btn" aria-label="Voltar" onclick="gamesBack()">←</button>
         <strong id="games-nav-title" style="flex:1; color:var(--primary-dark);">🎮 Oficina de Jogos</strong>
+        <button id="games-turtle-toggle" type="button" class="turtle-toggle-btn" aria-label="Alternar modo tartaruga devagar" onclick="toggleGlobalTurtleMode()" title="Falar mais devagar">🐢</button>
         <span id="games-star-pill" class="star-badge">⭐ 0</span>
       </div>
       <div id="games-content" class="card"></div>
     </section>
   </main>
 
-  <!-- ==================== MODAL CONFIRMAÇÃO DE COMPRA NA LOJINHA (v10.0) ==================== -->
-  <div id="buy-confirm-modal" class="modal-backdrop">
+  <!-- ==================== BARRA INFERIOR 4 ABAS (ESTER / DEMO 7a) ==================== -->
+  <nav id="ester-bottom-nav" class="bottom-nav hidden" aria-label="Navegação principal">
+    <button type="button" class="bottom-nav-btn active" data-tab="hoje" onclick="setHomeTab('hoje')">
+      <span class="bn-ic">🏠</span><span>Hoje</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="trilhas" onclick="setHomeTab('trilhas')">
+      <span class="bn-ic">🗺️</span><span>Trilhas</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="jogos" onclick="openGamesHub()">
+      <span class="bn-ic">🎮</span><span>Jogos</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="casinha" onclick="openRoomView('casinha')">
+      <span class="bn-ic">🛍️</span><span>Casinha</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL CONFIRMAÇÃO DE SAÍDA DA SESSÃO ==================== -->
+  <div id="exit-confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exit-confirm-title">
+    <div class="modal-box" style="max-width:400px; text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:6px;">🛑</div>
+      <h2 id="exit-confirm-title" style="color:var(--primary-dark); font-size:1.25rem; margin-bottom:6px;">Sair agora?</h2>
+      <p style="font-size:0.94rem; color:#334155; font-weight:700; margin-bottom:14px;">Se sair agora, o progresso desta rodada será perdido.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" style="flex:1; min-width:140px;" onclick="closeExitConfirmModal()">▶️ Continuar</button>
+        <button type="button" class="danger-btn" style="flex:1; min-width:120px; padding:12px 14px;" onclick="confirmExitSession()">🚪 Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONFIRMAÇÃO DE COMPRA NA LOJINHA ==================== -->
+  <div id="buy-confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="buy-confirm-title">
     <div class="modal-box" style="max-width:410px; text-align:center;">
       <div id="buy-confirm-preview" style="font-size:3.2em; margin-bottom:6px;">🛍️</div>
-      <h3 id="buy-confirm-title" style="color:var(--primary-dark); margin-bottom:6px;">Confirmar Compra?</h3>
+      <h2 id="buy-confirm-title" style="color:var(--primary-dark); font-size:1.25rem; margin-bottom:6px;">Confirmar Compra?</h2>
       <p id="buy-confirm-desc" style="font-size:0.95em; color:#334155; font-weight:700; margin-bottom:14px;"></p>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button type="button" class="btn-primary" style="background:#16A34A; flex:1; min-width:140px;" onclick="confirmBuyPendingItem()">✅ Sim, comprar!</button>
+        <button type="button" class="btn-primary" style="background:#15803D; flex:1; min-width:140px;" onclick="confirmBuyPendingItem()">✅ Sim, comprar!</button>
         <button type="button" class="danger-btn" style="flex:1; min-width:120px; padding:12px 14px;" onclick="closeBuyConfirmModal()">❌ Cancelar</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL PIN DE SEGURANÇA DO PERFIL ==================== -->
-  <div id="pin-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:380px; text-align:center;">
-      <img id="pin-avatar-img" src="./avatar-ester.jpg" alt="Perfil" style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--primary); margin-bottom:8px;" />
-      <h3 id="pin-modal-title" style="color:var(--primary-dark); margin-bottom:6px;">🔐 Senha da Ester</h3>
-      <p style="font-size:0.86em; color:var(--text-muted); margin-bottom:12px;">Digite a senha de 4 números para proteger suas estrelinhas e sua casinha!</p>
-      <input type="password" inputmode="numeric" maxlength="6" id="pin-input" class="dad-field" placeholder="••••" style="text-align:center; font-size:1.4em; letter-spacing:8px; font-weight:900;" />
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
-        <button type="button" class="btn-primary" onclick="submitProfilePin()">🔓 Entrar</button>
-        <button type="button" class="btn-outline" onclick="enterGuestMode()">👤 Visitante</button>
-        <button type="button" class="btn-outline" onclick="closePinModal()">Cancelar</button>
-      </div>
-      <p style="font-size:0.75em; color:var(--text-muted); margin-top:10px;">Padrão inicial: dia+mês de nascimento (Ester 0408 • Liz 2803). Editável no <strong>🔒 Modo Papai</strong>.</p>
-    </div>
-  </div>
-
   <!-- ==================== MODAL MODO PAPAI ==================== -->
-  <div id="dad-modal" class="modal-backdrop">
+  <div id="dad-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dad-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 style="color:var(--primary-dark); font-size:1.22em;">🛠️ Área do Papai &amp; Mamãe</h2>
+        <h2 id="dad-modal-title" style="color:var(--primary-dark); font-size:1.22em;">🛠️ Área do Papai &amp; Mamãe</h2>
         <button type="button" class="btn-outline" onclick="closeDadModal()">Fechar ✕</button>
       </div>
 
       <div id="dad-gate-step">
-        <p style="margin-bottom:10px; font-weight:600;">Confirme que você é um adulto resolvendo a conta:</p>
+        <label for="math-answer-input" style="display:block; margin-bottom:10px; font-weight:700;">Confirme que você é um adulto resolvendo a conta:</label>
         <p id="math-challenge-text" style="font-size:1.3em; font-weight:800; margin-bottom:10px;"></p>
         <div style="display:flex; gap:8px;">
-          <input type="number" id="math-answer-input" style="padding:10px; border-radius:10px; border:2px solid #CBD5E1; width:120px; font-size:1.1em;" />
+          <input type="number" id="math-answer-input" onkeydown="if(event.key==='Enter') verifyDadGate()" style="padding:10px; border-radius:10px; border:2px solid #CBD5E1; width:130px; font-size:1.1em;" />
           <button type="button" class="btn-primary" onclick="verifyDadGate()">Entrar</button>
         </div>
       </div>
 
       <div id="dad-panel-content" class="hidden">
-        <!-- 1. Radar Progressivo Automático por Data de Nascimento -->
-        <div class="dad-section">
-          <h4 style="margin-bottom:8px;">🧭 Radar de Desenvolvimento (<span id="dad-stats-name"></span>)</h4>
-          <div id="dad-analytics-box"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-weight:800; font-size:0.9rem; color:var(--text-muted);">Perfil no painel:</span>
+          <div style="display:flex; gap:6px;">
+            <button id="dad-pick-ester" type="button" class="profile-btn" onclick="setDadInspectProfile('ester')">👧 Ester</button>
+            <button id="dad-pick-liz" type="button" class="profile-btn" onclick="setDadInspectProfile('liz')">🧒 Liz</button>
+          </div>
         </div>
 
-        <!-- 2. Segurança / PIN dos Perfis -->
-        <div class="dad-section">
-          <h4 style="margin-bottom:6px;">🔐 Proteção por Senha (PIN) das Contas</h4>
-          <label style="display:flex; align-items:center; gap:8px; font-size:0.86em; font-weight:700; margin-bottom:8px; cursor:pointer;">
-            <input type="checkbox" id="pin-enabled-toggle" onchange="savePinSettings()" />
-            <span>Exigir PIN ao trocar de conta (protege as estrelas se compartilhar o link)</span>
-          </label>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div>
-              <label style="font-size:0.78em; font-weight:700;">PIN Ester (padrão 04082019):</label>
-              <input type="text" id="pin-ester-input" class="dad-field" maxlength="10" />
+        <div class="dad-tabs-row">
+          <button type="button" class="dad-tab-btn active" data-dad-tab="progresso" onclick="setDadTab('progresso')">🧭 Progresso</button>
+          <button type="button" class="dad-tab-btn" data-dad-tab="contas" onclick="setDadTab('contas')">🔐 Contas &amp; Voz</button>
+          <button type="button" class="dad-tab-btn" data-dad-tab="sync" onclick="setDadTab('sync')">☁️ Sync &amp; Backup</button>
+        </div>
+
+        <div id="dad-pane-progresso">
+          <div class="dad-section">
+            <h3 style="font-size:1rem; margin-bottom:8px;">🧭 Radar de Desenvolvimento (<span id="dad-stats-name"></span>)</h3>
+            <div id="dad-analytics-box"></div>
+          </div>
+          <div class="dad-section">
+            <h3 style="font-size:1rem; margin-bottom:6px;">🎁 Vale-Recompensa da Semana (<span id="dad-profile-name"></span>)</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="reward-input" aria-label="Vale-recompensa da semana" style="flex:1; padding:9px; border-radius:10px; border:2px solid #CBD5E1;" />
+              <button type="button" class="btn-secondary" onclick="saveRewardText()">Salvar</button>
             </div>
-            <div>
-              <label style="font-size:0.78em; font-weight:700;">Emojis Liz (padrão 🦋🌈⭐):</label>
-              <input type="text" id="pin-liz-input" class="dad-field" maxlength="12" />
+            <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" onclick="resetWeeklyGoal()">🔄 Iniciar Nova Semana</button>
+              <button type="button" class="btn-outline" onclick="downloadICS()">📥 Lembrete (.ics)</button>
             </div>
           </div>
-          <div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.8em; color:#78350F;">
-            <strong>✨ Link Visitante/Demo para compartilhar:</strong><br/>
-            <code>https://gleal895.github.io/think-and-play/?demo=1</code>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" onclick="savePinSettings()">💾 Salvar Senhas</button>
-            <button type="button" class="btn-outline" onclick="copyDemoLink()">📋 Copiar Link Demo</button>
-            <button type="button" class="btn-outline" onclick="lockProfilesNow()">🔒 Voltar p/ Tela Inicial</button>
+          <div>
+            <h3 style="font-size:1rem; margin-bottom:6px;">📜 Histórico Recente</h3>
+            <div id="history-list" style="max-height:160px; overflow-y:auto; font-size:0.86em;"></div>
           </div>
         </div>
 
-        <!-- 3. Vale-Recompensa & Semana -->
-        <div class="dad-section">
-          <h4 style="margin-bottom:6px;">🎁 Vale-Recompensa da Semana (<span id="dad-profile-name"></span>)</h4>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="reward-input" style="flex:1; padding:9px; border-radius:10px; border:2px solid #CBD5E1;" />
-            <button type="button" class="btn-secondary" onclick="saveRewardText()">Salvar</button>
-          </div>
-          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-outline" onclick="resetWeeklyGoal()">🔄 Iniciar Nova Semana</button>
-            <button type="button" class="btn-outline" onclick="downloadICS()">📥 Lembrete (.ics)</button>
-          </div>
-        </div>
-
-        <!-- 4. Voz Neural (Inglês + Espanhol + Português — 0 Tokens no Reuso) -->
-        <div class="dad-section">
-          <h4 style="margin-bottom:6px;">🎙️ Voz Neural Natural (PT / EN / ES — Cache 0 Tokens)</h4>
-          <label style="display:flex; align-items:center; gap:8px; font-size:0.86em; font-weight:700; margin-bottom:6px; cursor:pointer;">
-            <input type="checkbox" id="neural-tts-toggle" onchange="saveVoicePref()" />
-            <span>✨ Usar Voz Neural Gemini TTS + Cache 0 Tokens</span>
-          </label>
-          <p id="audio-cache-stats" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;"></p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <button type="button" class="audio-btn audio-btn-mini" data-speak="What are these? They are books!" data-lang="en-US">🇺🇸 Testar EN</button>
-            <button type="button" class="audio-btn audio-btn-mini" style="background:#DC2626;" data-speak="¡Hola! Hay tres libros en la mesa." data-lang="es-ES">🇪🇸 Testar ES</button>
-            <button type="button" class="audio-btn audio-btn-mini pt-btn" data-speak="Vamos brincar e aprender no Think and Play!" data-lang="pt-BR">🇧🇷 Testar PT</button>
-            <button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.78em;" onclick="clearLocalAudioCache()">🧹 Limpar Cache</button>
-          </div>
-        </div>
-
-        <!-- 5. Sincronização Compacta entre Casas -->
-        <div class="dad-section">
-          <h4 style="margin-bottom:6px;">☁️ Sincronização entre Casas (Código da Família)</h4>
-          <input type="url" id="sync-url-input" class="dad-field" placeholder="URL do Web App (Google Apps Script)..." />
-          <input type="text" id="sync-code-input" class="dad-field" placeholder="Código Secreto da Família" />
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" onclick="saveSyncSettings()">💾 Salvar &amp; Sincronizar</button>
-            <button type="button" class="btn-outline" onclick="pullCloudState(true)">🔄 Puxar da Nuvem</button>
-          </div>
-          <p id="sync-detail-text" style="font-size:0.8em; color:var(--text-muted); margin-top:6px;"></p>
-        </div>
-
-        <!-- 6. Backup & Histórico -->
-        <div class="dad-section">
-          <h4 style="margin-bottom:6px;">💾 Backup Local</h4>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" onclick="exportBackup()">⬇️ Exportar (.json)</button>
-            <div class="file-upload-wrap">
-              <button type="button" class="btn-outline">⬆️ Importar (.json)</button>
-              <input type="file" accept=".json" onchange="importBackup(event)" />
+        <div id="dad-pane-contas" class="hidden">
+          <div class="dad-section">
+            <h3 style="font-size:1rem; margin-bottom:6px;">🔐 Proteção por Senha (PIN) das Contas</h3>
+            <label for="pin-enabled-toggle" style="display:flex; align-items:center; gap:8px; font-size:0.86em; font-weight:700; margin-bottom:8px; cursor:pointer;">
+              <input type="checkbox" id="pin-enabled-toggle" onchange="savePinSettings()" />
+              <span>Exigir PIN ao trocar de conta</span>
+            </label>
+            <div style="display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:10px;">
+              <div>
+                <label for="pin-ester-input" style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Novo PIN da Ester (deixe vazio para manter atual):</label>
+                <input type="password" inputmode="numeric" id="pin-ester-input" class="dad-field" maxlength="10" placeholder="Digite só se quiser trocar" />
+              </div>
+              <div>
+                <span style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Nova Senha de Emojis da Liz (toque 3 emojis se quiser trocar):</span>
+                <div id="dad-liz-pin-preview" style="font-size:1.35rem; margin-bottom:6px;">Manter atual</div>
+                <div id="dad-liz-emoji-picker" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;"></div>
+                <button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.8rem;" onclick="clearDadLizDraftPin()">Limpar seleção</button>
+              </div>
             </div>
-            <button type="button" class="danger-btn" onclick="factoryResetApp()">⚠️ Resetar Padrão</button>
+            <div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.82rem; color:#78350F;">
+              <strong>✨ Link Visitante/Demo para compartilhar:</strong><br/>
+              <code>https://gleal895.github.io/think-and-play/?demo=1</code>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" onclick="savePinSettings()">💾 Salvar Senhas</button>
+              <button type="button" class="btn-outline" onclick="copyDemoLink()">📋 Copiar Link Demo</button>
+              <button type="button" class="btn-outline" onclick="lockProfilesNow()">🔒 Voltar p/ Tela Inicial</button>
+            </div>
+          </div>
+
+          <div class="dad-section">
+            <h3 style="font-size:1rem; margin-bottom:6px;">🎙️ Voz Neural Natural (PT / EN / ES — Cache 0 Tokens)</h3>
+            <label for="neural-tts-toggle" style="display:flex; align-items:center; gap:8px; font-size:0.86em; font-weight:700; margin-bottom:6px; cursor:pointer;">
+              <input type="checkbox" id="neural-tts-toggle" onchange="saveVoicePref()" />
+              <span>✨ Usar Voz Neural Gemini TTS + Cache 0 Tokens</span>
+            </label>
+            <p id="audio-cache-stats" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;"></p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="What are these? They are books!" data-lang="en-US">EN • Testar</button>
+              <button type="button" class="audio-btn audio-btn-mini" style="background:#B91C1C;" data-speak="¡Hola! Hay tres libros en la mesa." data-lang="es-ES">ES • Testar</button>
+              <button type="button" class="audio-btn audio-btn-mini pt-btn" data-speak="Vamos brincar e aprender no Think and Play!" data-lang="pt-BR">PT • Testar</button>
+              <button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.8rem;" onclick="clearLocalAudioCache()">🧹 Limpar Cache</button>
+            </div>
           </div>
         </div>
-        <div>
-          <h4 style="margin-bottom:6px;">📜 Histórico Recente</h4>
-          <div id="history-list" style="max-height:160px; overflow-y:auto; font-size:0.86em;"></div>
+
+        <div id="dad-pane-sync" class="hidden">
+          <div class="dad-section">
+            <h3 style="font-size:1rem; margin-bottom:6px;">☁️ Sincronização entre Casas</h3>
+            <label for="sync-url-input" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px;">URL do Web App:</label>
+            <input type="url" id="sync-url-input" class="dad-field" placeholder="URL do Web App (Google Apps Script)..." />
+            <label for="sync-code-input" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px;">Código Secreto da Família:</label>
+            <input type="password" id="sync-code-input" class="dad-field" placeholder="Código Secreto da Família" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" onclick="saveSyncSettings()">💾 Salvar &amp; Sincronizar</button>
+              <button type="button" class="btn-outline" onclick="pullCloudState(true)">🔄 Puxar da Nuvem</button>
+            </div>
+            <p id="sync-detail-text" style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;"></p>
+          </div>
+
+          <div class="dad-section">
+            <h3 style="font-size:1rem; margin-bottom:6px;">💾 Backup Local</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" onclick="exportBackup()">⬇️ Exportar (.json)</button>
+              <div class="file-upload-wrap">
+                <button type="button" class="btn-outline">⬆️ Importar (.json)</button>
+                <input type="file" accept=".json" aria-label="Importar arquivo JSON de backup" onchange="importBackup(event)" />
+              </div>
+              <button type="button" class="danger-btn" onclick="factoryResetApp()">⚠️ Resetar Padrão</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./curriculum-languages.js"></script>
   <script src="./curriculum-core.js"></script>
@@ -1243,7 +1325,8 @@
       return {
         name: meta.name,
         birthDate: meta.birthDate,
-        pin: meta.defaultPin,
+        pinHash: meta.defaultPinHash || '',
+        pinLength: meta.defaultPinLength || 0,
         stars: isDemo ? 300 : 0,
         gamesPlayed: 0,
         dailyGameStars: {}, // { 'YYYY-MM-DD': number } — teto +40 ⭐/dia nos jogos livres!
@@ -1310,7 +1393,8 @@
         const sameWeek = old.weeklyKey === curWeek;
         out.profiles[pid] = {
           ...base,
-          pin: old.pin || base.pin,
+          pinHash: old.pinHash || (old.pin ? tpHashPin(old.pin) : base.pinHash),
+          pinLength: Number(old.pinLength) || (old.pin ? Array.from(old.pin).length : base.pinLength),
           stars: Number(old.stars) || 0,
           gamesPlayed: Number(old.gamesPlayed) || 0,
           dailyGameStars: old.dailyGameStars && typeof old.dailyGameStars === 'object' ? old.dailyGameStars : {},
@@ -1376,20 +1460,20 @@
     let activeSession = null;
     let gameState = null;
 
-    /* ==================== HUMOR & SAÚDE DO AVATAR POR STREAK ==================== */
+    /* ==================== HUMOR & SAÚDE DO AVATAR (ACOLHEDOR NOS 2 DIAS DE DESCANSO!) ==================== */
     function getAvatarHealthInfo(prof) {
       const today = getTodayStr();
       const gap = prof.lastActiveDate ? daysBetweenDates(prof.lastActiveDate, today) : 0;
       if (!prof.lastActiveDate || gap === 0) {
-        return { pct: 100, hearts: '❤️❤️❤️❤️❤️', mood: '😄 Radiante!', color: '#166534', msg: 'Energia cheia hoje!' };
+        return { pct: 100, hearts: '❤️❤️❤️❤️❤️', mood: '😄 Radiante!', color: '#15803D', msg: 'Energia cheia hoje!' };
       }
       if (gap === 1) {
-        return { pct: 80, hearts: '❤️❤️❤️❤️🤍', mood: '🙂 Com saudades', color: '#B45309', msg: 'Faça sua missão hoje para encher o coração!' };
+        return { pct: 100, hearts: '❤️❤️❤️❤️❤️', mood: '🌙 Descansando bem!', color: '#92400E', msg: 'Dia de descanso combinado na meta 5/7! Pronta quando quiser!' };
       }
       if (gap === 2) {
-        return { pct: 60, hearts: '❤️❤️❤️🤍🤍', mood: '😟 Meio tristinha', color: '#C2410C', msg: 'Vamos brincar hoje para alegrar seu avatar!' };
+        return { pct: 90, hearts: '❤️❤️❤️❤️💛', mood: '🌻 Pronta pra brincar!', color: '#B45309', msg: 'Dois dias de folga! Que tal uma missão rapidinha hoje?' };
       }
-      return { pct: 40, hearts: '❤️❤️🤍🤍🤍', mood: '😢 Precisando de carinho', color: '#991B1B', msg: '1 missão hoje recupera 100% da saúde!' };
+      return { pct: 75, hearts: '❤️❤️❤️💛💛', mood: '💛 Que saudade!', color: '#92400E', msg: '1 missão hoje deixa tudo radiante de novo!' };
     }
 
     function registerActivityToday(prof) {
@@ -1539,10 +1623,12 @@
 
     function stopAllSpeech() {
       clearTimeout(activeSpeechFallbackTimer);
+      clearTimeout(window._seqHighlightTimer);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (activeHtmlAudio) { try { activeHtmlAudio.pause(); } catch (e) {} activeHtmlAudio = null; }
       if (activeAudioUrl) { URL.revokeObjectURL(activeAudioUrl); activeAudioUrl = null; }
       if (activeSpeechBtn) restoreSpeechButton(activeSpeechBtn);
+      document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
     }
 
     function normalizeLang(lang) {
@@ -1602,10 +1688,13 @@
     }
 
     function updateTurtleToggleUI() {
-      const btn = document.getElementById('session-turtle-toggle');
-      if (!btn) return;
-      btn.classList.toggle('active', globalTurtleMode);
-      btn.textContent = globalTurtleMode ? '🐢 ON' : '🐢';
+      ['session-turtle-toggle', 'games-turtle-toggle'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.classList.toggle('active', globalTurtleMode);
+        btn.textContent = globalTurtleMode ? '🐢 ON' : '🐢';
+        btn.setAttribute('aria-pressed', globalTurtleMode ? 'true' : 'false');
+      });
     }
 
     function speakWithBrowserFallback(cleanText, normLang, btnEl, customRate) {
@@ -1675,12 +1764,71 @@
     }
 
     document.addEventListener('click', (e) => {
+      const seqBtn = e.target.closest('[data-speak-options]');
+      if (seqBtn) {
+        e.stopPropagation(); e.preventDefault();
+        if (seqBtn === activeSpeechBtn && seqBtn.classList.contains('speaking')) { stopAllSpeech(); return; }
+        speakOptionsSequentially(seqBtn);
+        return;
+      }
       const btn = e.target.closest('[data-speak]');
       if (!btn) return;
       e.stopPropagation(); e.preventDefault();
+      if (btn === activeSpeechBtn && btn.classList.contains('speaking')) { stopAllSpeech(); return; }
       const rate = btn.dataset.rate ? parseFloat(btn.dataset.rate) : null;
       speakText(btn.dataset.speak, btn.dataset.lang || 'pt-BR', btn, rate);
     }, true);
+
+    async function speakOptionsSequentially(triggerBtn) {
+      let items = [];
+      try { items = JSON.parse(triggerBtn.dataset.speakOptions || '[]'); } catch (e) {}
+      const cards = Array.from(document.querySelectorAll('#session-content .option-btn, #games-content .lp-card'));
+      if (!items.length || !cards.length) return;
+      stopAllSpeech();
+      if (!triggerBtn.dataset.origHtml) triggerBtn.dataset.origHtml = triggerBtn.innerHTML;
+      activeSpeechBtn = triggerBtn;
+      triggerBtn.classList.add('speaking');
+      triggerBtn.textContent = '⏹️ Parar';
+      const mySeq = ++speechRequestSeq;
+      for (let i = 0; i < items.length; i++) {
+        if (mySeq !== speechRequestSeq) break;
+        cards.forEach(c => c.classList.remove('speaking-now'));
+        if (cards[i]) cards[i].classList.add('speaking-now');
+        const txt = `Opção ${i + 1}: ${stripEmojisForSpeech(items[i])}`;
+        await new Promise(res => {
+          if (!('speechSynthesis' in window)) { setTimeout(res, 1100); return; }
+          const u = new SpeechSynthesisUtterance(txt);
+          u.lang = 'pt-BR';
+          u.rate = globalTurtleMode ? 0.68 : 0.84;
+          const v = pickBestVoice('pt-BR');
+          if (v) u.voice = v;
+          u.onend = res;
+          u.onerror = res;
+          window.speechSynthesis.speak(u);
+          window._seqHighlightTimer = setTimeout(res, 4200);
+        });
+      }
+      if (mySeq === speechRequestSeq) {
+        cards.forEach(c => c.classList.remove('speaking-now'));
+        restoreSpeechButton(triggerBtn);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('exit-confirm-modal')?.classList.contains('open')) closeExitConfirmModal();
+        else if (document.getElementById('buy-confirm-modal')?.classList.contains('open')) closeBuyConfirmModal();
+        else if (document.getElementById('dad-modal')?.classList.contains('open')) closeDadModal();
+      }
+    });
+    ['exit-confirm-modal', 'buy-confirm-modal', 'dad-modal'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', (e) => {
+        if (e.target.id !== id) return;
+        if (id === 'exit-confirm-modal') closeExitConfirmModal();
+        else if (id === 'buy-confirm-modal') closeBuyConfirmModal();
+        else if (id === 'dad-modal') closeDadModal();
+      });
+    });
 
     /* ==================== PIN DE SEGURANÇA & NAVEGAÇÃO ==================== */
     function showToast(msg) {
@@ -1792,8 +1940,28 @@
       document.getElementById('login-step-demo').classList.remove('hidden');
     }
 
+    function verifyPinMatch(pid, entered) {
+      const prof = state.profiles[pid] || {};
+      const meta = PROFILE_META[pid] || {};
+      const expectedHash = prof.pinHash || meta.defaultPinHash || '';
+      return tpHashPin(String(entered || '').trim()) === expectedHash;
+    }
+
+    function resolveLizEmojiSeq() {
+      const prof = state.profiles.liz || {};
+      const targetHash = prof.pinHash || PROFILE_META.liz.defaultPinHash;
+      for (const a of LIZ_PIN_EMOJIS) {
+        for (const b of LIZ_PIN_EMOJIS) {
+          for (const c of LIZ_PIN_EMOJIS) {
+            if (tpHashPin(a + b + c) === targetHash) return [a, b, c];
+          }
+        }
+      }
+      return ['🦋', '🌈', '⭐'];
+    }
+
     function renderEsterPinDisplay() {
-      const expectedLen = (state.profiles.ester.pin || '04082019').length;
+      const expectedLen = Number(state.profiles.ester?.pinLength || PROFILE_META.ester.defaultPinLength || 8);
       const chars = esterPinBuffer.split('');
       if (expectedLen === 8) {
         const d = i => chars[i] || '_';
@@ -1803,22 +1971,28 @@
       }
     }
 
+    function hideEsterPinError() {
+      const err = document.getElementById('ester-pin-error');
+      if (err) { err.classList.add('hidden'); err.textContent = ''; }
+    }
+
     function tapEsterDigit(d) {
-      const expected = state.profiles.ester.pin || PROFILE_META.ester.defaultPin;
-      if (esterPinBuffer.length >= expected.length) return;
+      hideEsterPinError();
+      const maxLen = Number(state.profiles.ester?.pinLength || PROFILE_META.ester.defaultPinLength || 8);
+      if (esterPinBuffer.length >= maxLen) return;
       esterPinBuffer += String(d);
       renderEsterPinDisplay();
-      if (esterPinBuffer.length === expected.length) setTimeout(submitEsterPin, 120);
     }
 
     function clearEsterPin() {
+      hideEsterPinError();
       esterPinBuffer = esterPinBuffer.slice(0, -1);
       renderEsterPinDisplay();
     }
 
     function submitEsterPin() {
-      const expected = (state.profiles.ester.pin || PROFILE_META.ester.defaultPin).trim();
-      if (esterPinBuffer === expected) {
+      if (verifyPinMatch('ester', esterPinBuffer)) {
+        hideEsterPinError();
         isGuestSession = false;
         unlockedSessionProfiles.ester = true;
         try { sessionStorage.setItem('tp_unlocked_profile', 'ester'); } catch (e) {}
@@ -1826,14 +2000,18 @@
         switchProfile('ester');
         showToast('🔓 Bem-vinda, Ester!');
       } else {
-        showToast('❌ Senha incorreta! Dica: data de aniversário (DDMMAAAA).');
-        esterPinBuffer = '';
-        renderEsterPinDisplay();
+        const box = document.getElementById('ester-pin-display');
+        const err = document.getElementById('ester-pin-error');
+        if (box) { box.classList.remove('pin-shake'); void box.offsetWidth; box.classList.add('pin-shake'); }
+        if (err) {
+          err.textContent = '❌ Senha incorreta! Use ⌫ Apagar para corrigir ou tente de novo.';
+          err.classList.remove('hidden');
+        }
       }
     }
 
     function renderLizEmojiPad() {
-      const expectedSeq = Array.from(state.profiles.liz.pin || PROFILE_META.liz.defaultPin);
+      const expectedSeq = resolveLizEmojiSeq();
       const slots = [0, 1, 2].map(i => lizPinBuffer[i] || '⬜').join(' ');
       document.getElementById('liz-pin-display').textContent = slots;
       const hintNext = lizPinMisses >= 2 ? expectedSeq[lizPinBuffer.length] : null;
@@ -1842,13 +2020,13 @@
     }
 
     function tapLizEmoji(em) {
-      const expectedSeq = Array.from(state.profiles.liz.pin || PROFILE_META.liz.defaultPin);
-      if (lizPinBuffer.length >= expectedSeq.length) return;
+      const expectedLen = 3;
+      if (lizPinBuffer.length >= expectedLen) return;
       lizPinBuffer.push(em);
       renderLizEmojiPad();
-      if (lizPinBuffer.length === expectedSeq.length) {
+      if (lizPinBuffer.length === expectedLen) {
         setTimeout(() => {
-          if (lizPinBuffer.join('') === expectedSeq.join('')) {
+          if (verifyPinMatch('liz', lizPinBuffer.join(''))) {
             isGuestSession = false;
             unlockedSessionProfiles.liz = true;
             lizPinMisses = 0;
@@ -1901,9 +2079,18 @@
       openLoginAuth(pid);
     }
 
-    function submitProfilePin() { submitEsterPin(); }
-    function enterGuestMode() { closePinModal(); openDemoPicker(); document.body.classList.add('login-open'); document.getElementById('login-screen').classList.remove('hidden'); }
-    function closePinModal() { pendingPinProfile = null; document.getElementById('pin-modal').classList.remove('open'); }
+    let currentHomeTab = 'hoje';
+    function setHomeTab(tab = 'hoje') {
+      currentHomeTab = tab;
+      const isLiz = isYoungProfile();
+      ['hoje', 'trilhas', 'casinha', 'jogos'].forEach(t => {
+        const pane = document.getElementById(`home-pane-${t}`);
+        if (pane) pane.classList.toggle('hidden', !isLiz && t !== tab);
+      });
+      document.querySelectorAll('#ester-bottom-nav .bottom-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+    }
 
     function switchProfile(pid) {
       stopAllSpeech();
@@ -1916,6 +2103,9 @@
       document.getElementById('family-profile-switcher').classList.toggle('hidden', isGuestSession);
       document.getElementById('demo-profile-switcher').classList.toggle('hidden', !isGuestSession);
       document.getElementById('btn-dad-gate').classList.toggle('hidden', isGuestSession);
+      document.getElementById('btn-switch-profile').classList.toggle('hidden', isGuestSession);
+      document.getElementById('btn-demo-exit').classList.toggle('hidden', !isGuestSession);
+      document.getElementById('ester-bottom-nav').classList.toggle('hidden', isYoungProfile(pid));
       document.getElementById('brand-header-img').src = isGuestSession ? './avatar-demo.jpg' : './family-art.jpg';
       if (isGuestSession) {
         document.getElementById('btn-demo7').classList.toggle('active', pid === 'demo7');
@@ -1957,6 +2147,7 @@
       const expectedLvl = getExpectedLevelForAge(age);
 
       updateStarCounter();
+      setHomeTab(isLiz ? 'hoje' : currentHomeTab);
 
       // Demo Welcome Strip apenas em modo Visitante (?demo=1)
       const demoCard = document.getElementById('demo-welcome-card');
@@ -2137,14 +2328,17 @@
           ? `
             <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
             <div class="world-big-title">${escapeHTML(w.shortTitle)}</div>
-            <div class="world-daily-badge">${doneTodayW ? '✅ Feito hoje!' : '▶️ Tocar'}</div>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+              <span class="world-daily-badge">${doneTodayW ? '✅ Feito hoje!' : '▶️ Tocar'}</span>
+              <span class="audio-btn audio-btn-mini" data-speak="${escapeHTML(w.shortTitle)}" data-lang="pt-BR" role="button" tabindex="0" aria-label="Ouvir ${escapeHTML(w.shortTitle)}" style="min-height:36px; min-width:36px; padding:4px 8px;">🔊</span>
+            </div>
           `
           : `
             <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
             <div class="world-big-title">${escapeHTML(w.title)}</div>
             <span class="world-level-pill" style="color:${w.color};">N${curLvl} • ${lvlState}</span>
-            <div class="world-mini-bar"><div class="world-mini-fill" style="width:${Math.max(doneTodayW ? 100 : 0, Math.round((doneCount / Math.max(1, wLessons.length)) * 100))}%; background:${doneTodayW ? '#16A34A' : w.color};"></div></div>
-            <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 hoje' : '📌 0/1 hoje'} • ${doneCount}/${wLessons.length}</div>
+            <div class="world-mini-bar" title="Progresso anual: ${doneCount} de ${wLessons.length}"><div class="world-mini-fill" style="width:${Math.round((doneCount / Math.max(1, wLessons.length)) * 100)}%; background:${w.color};"></div></div>
+            <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 hoje' : '📌 0/1 hoje'} • ${doneCount}/${wLessons.length} (${Math.round((doneCount / Math.max(1, wLessons.length)) * 100)}%)</div>
           `;
         worldsEl.appendChild(btn);
       });
@@ -2262,6 +2456,7 @@
       const pid = state.activeProfile;
       const prof = state.profiles[pid];
       const meta = PROFILE_META[pid] || PROFILE_META.ester;
+      const isLiz = isYoungProfile(pid);
       const w = WORLDS_V9.find(x => x.id === activeWorldId) || WORLDS_V9[0];
       const age = calcAgeFromDOB(prof.birthDate);
       const expectedLvl = getExpectedLevelForAge(age);
@@ -2269,8 +2464,41 @@
       const wLessons = getWorldLessons(w.id);
       const nextLesson = getNextUnlockedLessonInWorld(prof, w.id);
 
-      document.getElementById('world-nav-title').textContent = `${w.emoji} ${w.title}`;
+      document.getElementById('world-nav-title').textContent = `${w.emoji} ${isLiz ? w.shortTitle : w.title}`;
       updateStarCounter();
+
+      if (isLiz) {
+        const lizList = wLessons.slice(0, 6);
+        const lizNodes = lizList.map(l => {
+          const done = isLessonCompleted(prof, l.id);
+          const unlocked = isLessonUnlocked(prof, l);
+          const isCurrent = nextLesson && nextLesson.id === l.id && !done;
+          const cls = done ? 'completed' : (isCurrent ? 'current' : 'locked');
+          const clickAttr = unlocked
+            ? `onclick="tryStartWorldLesson('${l.id}', '${w.id}')"`
+            : `onclick="showToast('🔒 Faça a lição que está brilhando antes!')"`;
+          return `
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="trail-node ${cls}" style="flex:1; margin-bottom:0;" ${clickAttr}>
+                ${isCurrent ? `<img src="${meta.avatarImg}" alt="Você está aqui" width="42" height="42" class="trail-avatar-marker" />` : `<span style="font-size:1.7em; width:42px; text-align:center;">${done ? '✅' : (unlocked ? l.emoji : '🔒')}</span>`}
+                <div style="flex:1; min-width:0;">
+                  <strong style="display:block; font-size:1.02rem;">${escapeHTML(l.title)}</strong>
+                </div>
+                <span style="font-weight:900; font-size:1.05rem;">${isCurrent ? '▶️' : (done ? '🔁' : '🔒')}</span>
+              </button>
+              <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir ${escapeHTML(l.title)}" data-speak="${escapeHTML(l.title)}" data-lang="pt-BR">🔊</button>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('world-content').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h2 style="font-size:1.2rem; color:var(--primary-dark);">${w.emoji} ${escapeHTML(w.shortTitle)}</h2>
+            ${renderAudioPair(`Mundo ${w.shortTitle}! Toque no botão que tem a sua fotinha para brincar!`, 'pt-BR', '🔊 Ouvir')}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">${lizNodes}</div>
+        `;
+        return;
+      }
 
       const triLabels = [
         { t: 1, label: 'T1 • Meses 1–3', months: [1, 2, 3] },
@@ -2477,33 +2705,46 @@
       }
     }
 
+    let previewTryOnId = null;
+    function tryOnShopItem(itemId) {
+      previewTryOnId = (previewTryOnId === itemId) ? null : itemId;
+      const item = SHOP_CATALOG.find(i => i.id === itemId);
+      if (item && previewTryOnId) {
+        lastRoomMessage = `👀 Experimentando: ${item.emoji} ${item.name}!`;
+        speakText(item.name, 'pt-BR');
+      }
+      renderRoomView();
+    }
+
     function renderRoomView() {
       const pid = state.activeProfile;
       const prof = state.profiles[pid];
       const meta = PROFILE_META[pid];
+      const isLiz = isYoungProfile(pid);
       const av = prof.avatar || getDefaultAvatarV9();
       const health = getAvatarHealthInfo(prof);
 
       document.getElementById('room-nav-title').textContent = studioMode === 'loja' ? '🛍️ Lojinha das Estrelinhas' : `🏠 ${meta.roomTitle}`;
       updateStarCounter();
 
-      const worldObj = SHOP_CATALOG.find(i => i.id === av.world) || SHOP_CATALOG.find(i => i.id === 'wd-1');
-      const headObj = SHOP_CATALOG.find(i => i.id === av.head);
-      const hairObj = SHOP_CATALOG.find(i => i.id === av.hair);
-      const makeupObj = SHOP_CATALOG.find(i => i.id === av.makeup);
-      const outfitObj = SHOP_CATALOG.find(i => i.id === av.outfit);
-      const petObj = SHOP_CATALOG.find(i => i.id === av.pet);
+      const previewObj = previewTryOnId ? SHOP_CATALOG.find(i => i.id === previewTryOnId) : null;
+      const worldObj = (previewObj?.cat === 'world' ? previewObj : null) || SHOP_CATALOG.find(i => i.id === av.world) || SHOP_CATALOG.find(i => i.id === 'wd-1');
+      const headObj = (previewObj?.cat === 'head' ? previewObj : null) || SHOP_CATALOG.find(i => i.id === av.head);
+      const hairObj = (previewObj?.cat === 'hair' ? previewObj : null) || SHOP_CATALOG.find(i => i.id === av.hair);
+      const makeupObj = (previewObj?.cat === 'makeup' ? previewObj : null) || SHOP_CATALOG.find(i => i.id === av.makeup);
+      const outfitObj = (previewObj?.cat === 'outfit' ? previewObj : null) || SHOP_CATALOG.find(i => i.id === av.outfit);
+      const petObj = (previewObj?.cat === 'pet' ? previewObj : null) || SHOP_CATALOG.find(i => i.id === av.pet);
       const houseObjs = (av.house || []).map(id => SHOP_CATALOG.find(i => i.id === id)).filter(Boolean);
 
       const propsHTML = houseObjs.map(it => `
         <button type="button" class="room-prop-btn" onclick="speakText('${escapeHTML(it.sound)}','pt-BR'); lastRoomMessage='${escapeHTML(it.emoji + ' ' + it.name + ': ' + it.sound)}'; renderRoomView();">
           <span style="font-size:1.9em;">${it.emoji}</span>
-          <span style="font-size:0.7em; font-weight:800;">${escapeHTML(it.name)}</span>
+          <span style="font-size:0.76rem; font-weight:800;">${escapeHTML(it.name)}</span>
         </button>
       `).join('');
 
       const catButtonsHTML = SHOP_CATEGORIES.map(c => `
-        <button type="button" class="icon-cat-btn ${studioCat === c.id ? 'active' : ''}" onclick="studioCat='${c.id}'; renderRoomView();">
+        <button type="button" class="icon-cat-btn ${studioCat === c.id ? 'active' : ''}" onclick="studioCat='${c.id}'; previewTryOnId=null; ${isLiz ? `speakText('${escapeHTML(c.label)}','pt-BR');` : ''} renderRoomView();">
           <span class="big-ic">${c.emoji}</span>
           <span>${c.label}</span>
         </button>
@@ -2514,40 +2755,48 @@
         ? itemsInCat.map(it => {
             const owned = av.ownedIds.includes(it.id);
             const equipped = it.cat === 'house' ? (av.house || []).includes(it.id) : av[it.cat] === it.id;
+            const isTrying = previewTryOnId === it.id;
             const rarityLbl = it.rarity === 'lendario' ? '🌟 Lendário' : (it.rarity === 'raro' ? '💎 Raro' : '✨ Comum');
             const progPct = (!owned && it.price > 0) ? Math.min(100, Math.round((prof.stars / it.price) * 100)) : 0;
             return `
-              <button type="button" class="shop-item-card ${equipped ? 'equipped' : (owned ? 'owned' : '')} rarity-${it.rarity}" onclick="buyOrEquipItem('${it.id}')">
+              <div class="shop-item-card ${equipped ? 'equipped' : (owned ? 'owned' : '')} rarity-${it.rarity}" style="cursor:default;">
                 <span class="rarity-tag">${rarityLbl}</span>
-                ${it.bgImg ? `<img src="${it.bgImg}" alt="${escapeHTML(it.name)}" class="world-shop-thumb" />` : `<span style="font-size:2.1em;">${it.emoji}</span>`}
+                ${it.bgImg ? `<img src="${it.bgImg}" alt="${escapeHTML(it.name)}" loading="lazy" class="world-shop-thumb" />` : `<span style="font-size:2.1em;">${it.emoji}</span>`}
                 <strong>${escapeHTML(it.name)}</strong>
                 ${equipped
-                  ? `<span style="color:var(--primary-dark); font-weight:900;">✅ Usando</span>`
+                  ? `<button type="button" class="btn-outline" style="width:100%; min-height:44px; font-size:0.82rem;" onclick="buyOrEquipItem('${it.id}')">✅ Usando</button>`
                   : (owned
-                    ? `<span style="color:#166534; font-weight:800;">Toque p/ usar</span>`
-                    : `<span class="price-pill">⭐ ${it.price}</span>${prof.stars < it.price ? `<div class="shop-prog-bar" title="${prof.stars}/${it.price} ⭐"><div class="shop-prog-fill" style="width:${progPct}%;"></div></div>` : ''}`)}
-              </button>
+                    ? `<button type="button" class="btn-secondary" style="width:100%; min-height:44px; font-size:0.82rem;" onclick="buyOrEquipItem('${it.id}')">Usar agora</button>`
+                    : `
+                      <button type="button" class="btn-primary" style="width:100%; min-height:44px; font-size:0.84rem;" onclick="buyOrEquipItem('${it.id}')">⭐ ${it.price} Comprar</button>
+                      <div style="display:flex; gap:4px; width:100%; margin-top:2px;">
+                        ${it.cat !== 'house' ? `<button type="button" class="btn-outline" style="flex:1; min-height:40px; padding:4px 6px; font-size:0.78rem;" onclick="tryOnShopItem('${it.id}')">${isTrying ? '✖️ Tirar' : '👀 Provar'}</button>` : ''}
+                        <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir ${escapeHTML(it.name)}" data-speak="${escapeHTML(it.name)}" data-lang="pt-BR">🔊</button>
+                      </div>
+                      ${prof.stars < it.price ? `<div class="shop-prog-bar" title="${prof.stars}/${it.price} ⭐"><div class="shop-prog-fill" style="width:${progPct}%;"></div></div>` : ''}
+                    `)}
+              </div>
             `;
           }).join('')
         : `<p style="grid-column:1/-1; text-align:center; padding:16px; color:var(--text-muted); font-weight:700;">Nenhum item comprado nesta categoria ainda — clique em <strong>🛍️ Lojinha</strong> para escolher!</p>`;
 
-      const stageBgStyle = worldObj?.bgImg ? `background-image:url('${worldObj.bgImg}');` : `background:${worldObj?.bgCss || '#FDF2F8'};`;
+      const stageBgStyle = worldObj?.bgImg ? `background-image:url('${worldObj.bgImg}');` : `background:${worldObj?.bgCss || '#FFFBF2'};`;
       document.getElementById('room-content').innerHTML = `
-        <div class="studio-stage has-world-bg ${worldObj?.dark ? 'dark-world' : ''}" style="${stageBgStyle}">
-          <div style="display:flex; justify-content:space-between; width:100%; font-size:0.8em; font-weight:900; background:rgba(255,255,255,0.88); color:#1E293B; padding:5px 10px; border-radius:999px;">
-            <span>${worldObj ? worldObj.emoji + ' ' + escapeHTML(worldObj.name) : '🏠 Quarto'}</span>
-            <span>${health.hearts} ${health.mood}</span>
+        <div class="studio-stage has-world-bg" style="${stageBgStyle}">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; width:100%; font-size:0.8rem; font-weight:900; background:rgba(255,255,255,0.92); color:#1E293B; padding:6px 10px; border-radius:999px;">
+            <span>${worldObj ? worldObj.emoji + ' ' + escapeHTML(worldObj.name) : '🏠 Quarto'}${previewObj ? ' (👀 Prévia)' : ''}</span>
+            <span>🛋️ Objetos: ${(av.house || []).length}/6 • ${health.hearts}</span>
           </div>
           <div class="house-props-grid">${propsHTML}</div>
           <div class="avatar-portrait-wrap">
-            <div class="avatar-frame" onclick="speakText('Oi! Eu sou a ${escapeHTML(prof.name)}! ${escapeHTML(health.mood)}', 'pt-BR')">
-              <img src="${meta.avatarImg}" alt="${escapeHTML(prof.name)}" />
+            <button type="button" class="avatar-frame" aria-label="Ouvir avatar ${escapeHTML(prof.name)}" onclick="speakText('Oi! Eu sou a ${escapeHTML(prof.name)}! ${escapeHTML(health.mood)}', 'pt-BR')">
+              <img src="${meta.avatarImg}" alt="${escapeHTML(prof.name)}" width="132" height="132" />
               ${headObj && !headObj.starter ? `<span class="av-overlay-head">${headObj.emoji}</span>` : `<span class="av-overlay-head">${headObj ? headObj.emoji : ''}</span>`}
               ${hairObj && !hairObj.starter ? `<span class="av-overlay-hair">${hairObj.emoji}</span>` : ''}
               ${makeupObj && !makeupObj.starter ? `<span class="av-overlay-makeup">${makeupObj.emoji}</span>` : ''}
               ${outfitObj && !outfitObj.starter ? `<span class="av-overlay-outfit">${outfitObj.emoji}</span>` : ''}
-            </div>
-            ${petObj ? `<button type="button" class="avatar-pet-btn" onclick="speakText('${escapeHTML(petObj.sound)}','pt-BR')">${petObj.emoji}</button>` : ''}
+            </button>
+            ${petObj ? `<button type="button" class="avatar-pet-btn" aria-label="Ouvir mascote ${escapeHTML(petObj.name)}" onclick="speakText('${escapeHTML(petObj.sound)}','pt-BR')">${petObj.emoji}</button>` : ''}
           </div>
           <div class="room-speech-bubble">${escapeHTML(lastRoomMessage || `✨ Toque na ${prof.name}, no pet ou nos objetos da casinha!`)}</div>
         </div>
@@ -2680,9 +2929,23 @@
       el.classList.toggle('hidden');
     }
 
+    function requestExitSession() {
+      if (activeSession && activeSession.step < 5 && activeSession.type !== 'done') {
+        document.getElementById('exit-confirm-modal')?.classList.add('open');
+        return;
+      }
+      confirmExitSession();
+    }
+
+    function closeExitConfirmModal() {
+      document.getElementById('exit-confirm-modal')?.classList.remove('open');
+    }
+
     function confirmExitSession() {
+      closeExitConfirmModal();
       stopAllSpeech();
       activeSession = null;
+      try { sessionStorage.removeItem('tp_active_session'); } catch (e) {}
       if (activeWorldId === 'exam') openExamTrackView();
       else if (activeWorldId) openWorldView(activeWorldId);
       else showHomeView();
@@ -2924,7 +3187,7 @@
       } else if (s === 3) {
         const q = activeSession.quizList[activeSession.quizIndex];
         if (!q) { activeSession.step = 4; renderSessionStep(); return; }
-        const allOptsSpeak = q.shuffledOptions.map((o, i) => `Opção ${i + 1}: ${stripEmojisForSpeech(o.pt || o.speak || o.text)}`).join('. ');
+        const optsSpeakList = q.shuffledOptions.map(o => o.pt || o.speak || o.text);
         const optsHTML = q.shuffledOptions.map((opt, idx) => {
           let cls = 'option-btn';
           if (q.answered && opt.text === q.correctText) cls += ' correct';
@@ -2933,20 +3196,20 @@
             <div class="option-row">
               <button type="button" class="${cls}" ${q.answered ? 'disabled' : ''} onclick="answerUnifiedQuestion(${idx})">
                 <div>${escapeHTML(opt.text)}</div>
-                ${(q.answered && opt.pt) ? `<div style="font-size:0.78em; font-weight:600; color:var(--text-muted);">${escapeHTML(opt.pt)}</div>` : ''}
+                ${(q.answered && opt.pt) ? `<div style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">${escapeHTML(opt.pt)}</div>` : ''}
               </button>
-              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(opt.speak || opt.text)}" data-lang="${escapeHTML(opt.lang || 'pt-BR')}">🔊</button>
+              <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir opção ${idx + 1}" data-speak="${escapeHTML(opt.speak || opt.text)}" data-lang="${escapeHTML(opt.lang || 'pt-BR')}">🔊</button>
             </div>
           `;
         }).join('');
 
         container.innerHTML = `
-          <div style="font-size:0.82em; font-weight:800; color:var(--text-muted); margin-bottom:6px;">Desafio ${activeSession.quizIndex + 1} de ${activeSession.quizList.length}</div>
+          <div style="font-size:0.84rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">Desafio ${activeSession.quizIndex + 1} de ${activeSession.quizList.length}</div>
           ${q.sceneHTML || ''}
           <p style="font-weight:800; font-size:1.08em; margin-bottom:10px;">${escapeHTML(q.q)}</p>
           <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             ${renderAudioPair(q.q, q.qLang || 'pt-BR', '🔊 Ouvir', false)}
-            ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini turtle" data-speak="${escapeHTML(allOptsSpeak)}" data-lang="pt-BR">🔊 Ouvir Opções</button>` : ''}
+            ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini turtle" data-speak-options="${escapeHTML(JSON.stringify(optsSpeakList))}">🔊 Ouvir Opções</button>` : ''}
           </div>
           <div>${optsHTML}</div>
           ${!q.answered ? `
@@ -3002,7 +3265,8 @@
           <div class="celebration-card">
             <div class="celebration-icon">🎉⭐🏆</div>
             <h2 style="color:var(--primary-dark); margin-bottom:6px;">Parabéns, ${escapeHTML(prof.name)}!</h2>
-            <p style="font-size:1.06em; margin-bottom:14px;">Você ganhou <strong>+${activeSession.earnedFinal} estrelas</strong>!</p>
+            <p style="font-size:1.06em; margin-bottom:8px;">Você ganhou <strong>+${activeSession.earnedFinal} estrelas</strong>!</p>
+            ${activeSession.idkBonus ? `<p style="font-size:0.86rem; color:#854D0E; font-weight:800; margin-bottom:12px;">Inclui +${activeSession.idkBonus} ⭐ de bônus por honestidade!</p>` : ''}
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
               ${celebBtn}
               <button type="button" class="btn-outline" style="min-height:48px;" onclick="openRoomView('loja')">🛍️ Ir para a Lojinha</button>
@@ -3118,9 +3382,11 @@
       const today = getTodayStr();
       const accuracy = activeSession.quizList.length ? activeSession.correctFirstTry / activeSession.quizList.length : 1;
 
-      // Estrelas proporcionais (inibe chute!)
-      let earned = Math.max(6, Math.round(15 - activeSession.wrongTriesTotal * 2));
-      if (accuracy === 1 && activeSession.wrongTriesTotal === 0) earned = 18; // bônus perfeição!
+      // Estrelas proporcionais (inibe chute!) + bônus honestidade!
+      let baseEarned = Math.max(6, Math.round(15 - activeSession.wrongTriesTotal * 2));
+      if (accuracy === 1 && activeSession.wrongTriesTotal === 0) baseEarned = 18;
+      const idkBonus = activeSession.idkCount || 0;
+      const earned = baseEarned + idkBonus;
 
       const days = feeling === 'hard' || accuracy < 0.5 ? 1 : (feeling === 'easy' && accuracy === 1 ? 10 : 4);
       const st = days === 1 ? 'red' : (days === 10 ? 'green' : 'yellow');
@@ -3135,6 +3401,7 @@
 
       prof.stars += earned;
       activeSession.earnedFinal = earned;
+      activeSession.idkBonus = idkBonus;
       registerActivityToday(prof);
       prof.history.unshift({ date: new Date().toLocaleDateString('pt-BR'), topic: l.title, stars: earned });
       saveState(state);
@@ -3174,25 +3441,25 @@
       if (!gameState || gameState.mode === 'hub') {
         navTitle.textContent = '🎮 Oficina de Jogos';
         const extraTiles = isLiz
-          ? `<button type="button" class="game-tile" onclick="startVisualSeqGame()"><span style="font-size:2.2em;">🧩</span><strong>Monta-Sequência (15 Histórias!)</strong><span style="font-size:0.82em; color:var(--text-muted);">Com áudio + Modo Tartaruga!</span></button>`
+          ? `<button type="button" class="game-tile" onclick="startVisualSeqGame()"><span style="font-size:2.2em;">🧩</span><strong>Monta-História (15 Figuras!)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Com voz devagarinha!</span></button>`
           : `
-            <button type="button" class="game-tile" style="border-color:#F59E0B; background:#FFFBEB;" onclick="startUnscrambleGame()"><span style="font-size:2.2em;">🧩</span><strong>Desembaralhe a Frase (inFlux!)</strong><span style="font-size:0.82em; color:#92400E;">Frases da p. 108, Unit 3 &amp; Unit 4!</span></button>
-            <button type="button" class="game-tile" style="border-color:#2563EB; background:#EFF6FF;" onclick="startWordSearchGame(0)"><span style="font-size:2.2em;">🔍</span><strong>Caça-Palavras (10 Tabuleiros!)</strong><span style="font-size:0.82em; color:#1E40AF;">Frutas, Verduras, Brinquedos, 11–20 &amp; Emoções!</span></button>
-            <button type="button" class="game-tile" style="border-color:#7C3AED; background:#F5F3FF;" onclick="startDialogGame(0)"><span style="font-size:2.2em;">💬</span><strong>Complete o Diálogo &amp; Perto/Longe</strong><span style="font-size:0.82em; color:#5B21B6;">pp. 68, 74, 76 e 108 do livro da Ester!</span></button>
-            <button type="button" class="game-tile" onclick="startCrosswordGame(0)"><span style="font-size:2.2em;">🔤</span><strong>22 Cruzadinhas (incl. Brinquedos p. 91)</strong><span style="font-size:0.82em; color:var(--text-muted);">Prova Sábado, Inglês, Espanhol &amp; Escola!</span></button>
+            <button type="button" class="game-tile" style="border-color:#F59E0B; background:#FFFBEB;" onclick="startUnscrambleGame()"><span style="font-size:2.2em;">🧩</span><strong>Desembaralhe a Frase (inFlux!)</strong><span style="font-size:0.84rem; color:#92400E;">Frases da p. 108, Unit 3 &amp; Unit 4!</span></button>
+            <button type="button" class="game-tile" style="border-color:#2563EB; background:#EFF6FF;" onclick="startWordSearchGame(0)"><span style="font-size:2.2em;">🔍</span><strong>Caça-Palavras (10 Tabuleiros!)</strong><span style="font-size:0.84rem; color:#1E40AF;">Frutas, Verduras, Brinquedos, 11–20 &amp; Emoções!</span></button>
+            <button type="button" class="game-tile" style="border-color:#0F766E; background:#F0FDFA;" onclick="startDialogGame(0)"><span style="font-size:2.2em;">💬</span><strong>Complete o Diálogo &amp; Perto/Longe</strong><span style="font-size:0.84rem; color:#115E59;">pp. 68, 74, 76 e 108 do livro de Inglês!</span></button>
+            <button type="button" class="game-tile" onclick="startCrosswordGame(0)"><span style="font-size:2.2em;">🔤</span><strong>22 Cruzadinhas (incl. Brinquedos p. 91)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Prova Sábado, Inglês, Espanhol &amp; Escola!</span></button>
           `;
 
         content.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <div class="section-title" style="margin:0;">🎮 Escolha um Jogo!</div>
-            <span style="font-size:0.8em; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px;">⭐ Jogos hoje: ${Math.min(DAILY_GAME_STAR_CAP, gStarsToday)}/${DAILY_GAME_STAR_CAP}</span>
+            <h2 class="section-title" style="margin:0;">🎮 Escolha um Jogo!</h2>
+            <span style="font-size:0.82rem; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px;">⭐ Jogos hoje: ${Math.min(DAILY_GAME_STAR_CAP, gStarsToday)}/${DAILY_GAME_STAR_CAP}</span>
           </div>
           <div class="games-hub-grid">
             ${extraTiles}
-            <button type="button" class="game-tile" onclick="startListenPointGame('all')"><span style="font-size:2.2em;">👂</span><strong>Listen &amp; Point (EN + ES)</strong><span style="font-size:0.82em; color:var(--text-muted);">Ouça, use 🐢 Devagar e descubra!</span></button>
-            <button type="button" class="game-tile" onclick="startMemoryGame('ingles')"><span style="font-size:2.2em;">🃏</span><strong>Memória Multidisciplinar</strong><span style="font-size:0.82em; color:var(--text-muted);">Inglês, Prova inFlux, Espanhol, Contas e Ciências!</span></button>
-            <button type="button" class="game-tile" onclick="startFlipCardsGame('all')"><span style="font-size:2.2em;">🔄</span><strong>Flashcards Viráveis</strong><span style="font-size:0.82em; color:var(--text-muted);">Áudio nativo + significado em português!</span></button>
-            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.82em; color:var(--text-muted);">Unit 3, Unit 4, Espanhol, Matemática &amp; Ciências!</span></button>
+            <button type="button" class="game-tile" onclick="startListenPointGame('all')"><span style="font-size:2.2em;">👂</span><strong>${isLiz ? 'Ouvir e Tocar (Figuras)' : 'Listen &amp; Point (EN + ES)'}</strong><span style="font-size:0.84rem; color:var(--text-muted);">Ouça, use 🐢 Devagar e descubra!</span></button>
+            <button type="button" class="game-tile" onclick="startMemoryGame('ingles')"><span style="font-size:2.2em;">🃏</span><strong>${isLiz ? 'Jogo da Memória' : 'Memória Multidisciplinar'}</strong><span style="font-size:0.84rem; color:var(--text-muted);">${isLiz ? 'Combine os pares com figuras!' : 'Inglês, Prova inFlux, Espanhol, Contas e Ciências!'}</span></button>
+            <button type="button" class="game-tile" onclick="startFlipCardsGame('all')"><span style="font-size:2.2em;">🔄</span><strong>${isLiz ? 'Cartinhas Mágicas' : 'Flashcards Viráveis'}</strong><span style="font-size:0.84rem; color:var(--text-muted);">Áudio nativo + significado em português!</span></button>
+            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.84rem; color:var(--text-muted);">${isLiz ? 'Ligue cada desenho ao seu par!' : 'Unit 3, Unit 4, Espanhol, Matemática &amp; Ciências!'}</span></button>
           </div>
         `;
         return;
@@ -3392,8 +3659,11 @@
           addStars(8, true, true);
           showToast('🏆 Caça-Palavras Completo! (+8 ⭐ bônus!)');
         }
+      } else if (gameState.selected.length === 2 && !hit) {
+        showToast('🔎 Toque na 1ª e última letra da palavra (ou siga letra por letra)!');
       } else if (gameState.selected.length >= 10) {
         gameState.selected = [];
+        showToast('🧹 Seleção limpa! Toque na 1ª e última letra da palavra.');
       }
       renderGamesView();
     }
@@ -3402,6 +3672,8 @@
       const list = typeof WORDSEARCH_PUZZLES_V10 !== 'undefined' ? WORDSEARCH_PUZZLES_V10 : [];
       const p = gameState.puzzle;
       const doneAll = gameState.foundWords.length === gameState.placements.length;
+      const placedSet = new Set(gameState.placements.map(pl => pl.word.toUpperCase()));
+      const visibleWords = p.words.filter(w => placedSet.has(w.word.toUpperCase()));
       navTitle.textContent = `🔍 Caça-Palavras (${gameState.idx + 1}/${list.length})`;
       let gridHTML = '';
       for (let r = 0; r < p.size; r++) {
@@ -3409,28 +3681,28 @@
           const key = `${r},${c}`;
           const isFound = gameState.foundCells.has(key);
           const isSel = gameState.selected.includes(key);
-          gridHTML += `<button type="button" class="ws-cell ${isFound ? 'found' : ''} ${isSel ? 'selected' : ''}" onclick="tapWordSearchCell(${r},${c})">${gameState.grid[r][c]}</button>`;
+          gridHTML += `<button type="button" class="ws-cell ${isFound ? 'found' : ''} ${isSel ? 'selected' : ''}" aria-label="Letra ${gameState.grid[r][c]}, linha ${r + 1} coluna ${c + 1}" onclick="tapWordSearchCell(${r},${c})">${gameState.grid[r][c]}</button>`;
         }
       }
-      const wordsHTML = p.words.map(w => {
-        const found = gameState.foundWords.includes(w.word);
-        return `<span style="padding:6px 10px; border-radius:999px; font-size:0.84em; font-weight:900; border:2px solid ${found ? '#16A34A' : '#CBD5E1'}; background:${found ? '#DCFCE7' : '#FFF'}; color:${found ? '#166534' : '#334155'}; text-decoration:${found ? 'line-through' : 'none'};">${found ? '✅ ' : ''}${escapeHTML(w.word)} (${escapeHTML(w.clue)})</span>`;
+      const wordsHTML = visibleWords.map(w => {
+        const found = gameState.foundWords.includes(w.word.toUpperCase()) || gameState.foundWords.includes(w.word);
+        return `<span style="padding:6px 10px; border-radius:999px; font-size:0.84rem; font-weight:900; border:2px solid ${found ? '#15803D' : '#CBD5E1'}; background:${found ? '#DCFCE7' : '#FFF'}; color:${found ? '#14532D' : '#334155'}; text-decoration:${found ? 'line-through' : 'none'};">${found ? '✅ ' : ''}${escapeHTML(w.word)} (${escapeHTML(w.clue)})</span>`;
       }).join('');
 
       content.classList.add('ws-card-tight');
       content.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
-            <span style="font-size:0.78em; font-weight:900; color:var(--primary-dark);">${escapeHTML(p.cat)}</span>
+            <span style="font-size:0.8rem; font-weight:900; color:var(--primary-dark);">${escapeHTML(p.cat)}</span>
             <h3 style="font-size:1.08em;">${escapeHTML(p.title)}</h3>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
-            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
+            <button type="button" class="btn-outline" aria-label="Tabuleiro anterior" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" aria-label="Próximo tabuleiro" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
           </div>
         </div>
-        <p style="font-size:0.82em; color:var(--text-muted); margin-bottom:6px;">Toque na <strong>primeira</strong> e na <strong>última letra</strong> (ou em todas as letras) de cada palavra!</p>
-        <div class="ws-grid" style="grid-template-columns:repeat(${p.size}, auto);">${gridHTML}</div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">Toque na <strong>primeira</strong> e na <strong>última letra</strong> (ou em todas as letras) de cada palavra!</p>
+        <div class="ws-grid" style="grid-template-columns:repeat(${p.size}, minmax(0, 1fr));">${gridHTML}</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:12px 0;">${wordsHTML}</div>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
           ${gameState.selected.length ? `<button type="button" class="btn-outline" onclick="gameState.selected=[]; renderGamesView();">🧹 Limpar seleção</button>` : ''}
@@ -3481,20 +3753,20 @@
         const parts = ln.text.split('____');
         const speakFull = ln.text.replace('____', val || ln.blank);
         return `
-          <div class="dialog-line-box ${!gameState.done && gameState.activeLine === i ? 'active-line' : ''}" onclick="if(!gameState.filled[${i}]){ gameState.activeLine=${i}; renderGamesView(); }">
-            <div style="font-size:0.94em; font-weight:800; color:#1E293B; flex:1; min-width:170px;">
+          <div class="dialog-line-box ${!gameState.done && gameState.activeLine === i ? 'active-line' : ''}">
+            <button type="button" style="background:none; border:none; padding:0; text-align:left; font-size:0.94em; font-weight:800; color:#1E293B; flex:1; min-width:170px; cursor:pointer; min-height:44px;" onclick="if(!gameState.filled[${i}]){ gameState.activeLine=${i}; renderGamesView(); }">
               <span style="color:var(--primary-dark);">${escapeHTML(ln.speaker)}:</span>
               ${escapeHTML(parts[0])}<span class="dialog-blank-slot ${val ? 'ok' : ''}">${val ? escapeHTML(val) : '_____'}</span>${escapeHTML(parts[1] || '')}
-            </div>
+            </button>
             <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(speakFull)}" data-lang="${escapeHTML(d.lang)}" title="Ouvir frase">🔊</button>
+              <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir frase" data-speak="${escapeHTML(speakFull)}" data-lang="${escapeHTML(d.lang)}" title="Ouvir frase">🔊</button>
               ${val ? '<span>✅</span>' : ''}
             </div>
           </div>
         `;
       }).join('');
 
-      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" style="min-height:44px;" onclick="pickDialogWord('${escapeHTML(w)}')">${escapeHTML(w)}</button>`).join('');
+      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" style="min-height:44px;" data-dialog-word="${escapeHTML(w)}" onclick="pickDialogWord(this.dataset.dialogWord)">${escapeHTML(w)}</button>`).join('');
 
       content.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -3817,6 +4089,30 @@
       return Math.max(3, 15 - (gameState.hintsUsed || 0) * 2);
     }
 
+    function onCrosswordFocus(key) {
+      if (!gameState || gameState.mode !== 'crossword') return;
+      gameState.activeKey = key;
+      const [rr, cc] = key.split('-').map(Number);
+      const matchingWord = (gameState.puzzle.words || []).find(w => {
+        if (w.dir === 'H') return rr === w.r && cc >= w.c && cc < w.c + w.answer.length;
+        return cc === w.c && rr >= w.r && rr < w.r + w.answer.length;
+      });
+      document.querySelectorAll('.cw-clue-row').forEach(el => {
+        el.classList.toggle('active-clue', matchingWord && Number(el.dataset.cwNum) === matchingWord.num && el.dataset.cwDir === matchingWord.dir);
+      });
+    }
+
+    function onCrosswordKeyDown(key, e) {
+      if (e.key === 'Backspace' && !e.target.value) {
+        const curIdx = gameState.orderKeys.indexOf(key);
+        if (curIdx > 0) {
+          const prevKey = gameState.orderKeys[curIdx - 1];
+          const prevEl = document.getElementById(`cw-${prevKey}`);
+          if (prevEl) { prevEl.focus(); e.preventDefault(); }
+        }
+      }
+    }
+
     function onCrosswordInput(key, el) {
       const val = (el.value || '').replace(/[^a-zA-Z]/g, '').slice(-1).toUpperCase();
       el.value = val; gameState.values[key] = val; gameState.checked = false;
@@ -3875,7 +4171,7 @@
             if (gameState.solved || (gameState.checked && val === gameState.solution[k])) cls += ' ok';
             else if (gameState.checked && val !== gameState.solution[k]) cls += ' err';
             else if (gameState.hintedKeys[k]) cls += ' hinted';
-            cells += `<div class="cw-cell">${gameState.numbers[k] ? `<span class="cw-num">${gameState.numbers[k]}</span>` : ''}<input id="cw-${k}" class="${cls}" maxlength="1" autocomplete="off" value="${escapeHTML(val)}" oninput="onCrosswordInput('${k}', this)" /></div>`;
+            cells += `<div class="cw-cell">${gameState.numbers[k] ? `<span class="cw-num">${gameState.numbers[k]}</span>` : ''}<input id="cw-${k}" class="${cls}" maxlength="1" autocomplete="off" aria-label="Letra ${r + 1},${c + 1}" value="${escapeHTML(val)}" onfocus="onCrosswordFocus('${k}')" onkeydown="onCrosswordKeyDown('${k}', event)" oninput="onCrosswordInput('${k}', this)" /></div>`;
           } else cells += `<div class="cw-cell empty"></div>`;
         }
       }
@@ -3888,11 +4184,11 @@
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
           <button type="button" class="btn-outline" ${gameState.hintsUsed >= gameState.maxHints ? 'disabled style="opacity:0.5;"' : ''} onclick="giveCrosswordHint()">💡 1 Letra (-2 ⭐)</button>
           <button type="button" class="btn-secondary" onclick="checkCrossword()">✅ Conferir</button>
-          <button type="button" class="btn-primary" onclick="startCrosswordGame(${gameState.puzzleIdx + 1})">🔄 Próxima (${((gameState.puzzleIdx + 1) % CROSSWORD_PUZZLES_V9.length) + 1}/20)</button>
+          <button type="button" class="btn-primary" onclick="startCrosswordGame(${gameState.puzzleIdx + 1})">🔄 Próxima (${((gameState.puzzleIdx + 1) % CROSSWORD_PUZZLES_V9.length) + 1}/${CROSSWORD_PUZZLES_V9.length})</button>
         </div>
         ${gameState.solved ? `<div class="lab-feedback ok" style="margin-top:10px;">🎉 Incrível! Você ganhou +${prize} ⭐!</div>` : ''}
         <div class="cw-clues">
-          ${puz.words.map(w => `<div class="cw-clue-row"><span>${w.num}. (${w.dir === 'H' ? '➡️' : '⬇️'}) ${escapeHTML(w.clue)}</span><button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(w.speak)}" data-lang="${w.lang || 'en-US'}">🔊</button></div>`).join('')}
+          ${puz.words.map(w => `<div class="cw-clue-row" data-cw-num="${w.num}" data-cw-dir="${w.dir}"><span>${w.num}. (${w.dir === 'H' ? '➡️' : '⬇️'}) ${escapeHTML(w.clue)}</span><button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir pista ${w.num}" data-speak="${escapeHTML(w.speak)}" data-lang="${w.lang || 'en-US'}">🔊</button></div>`).join('')}
         </div>
       `;
     }
@@ -3950,38 +4246,76 @@
     }
 
     /* ==================== MODO PAPAI: RADAR DOB + PIN + VOZ + SYNC COMPACTO ==================== */
+    let dadInspectPid = 'ester';
+    let dadLizDraftPin = [];
     function openDadGate() {
-      const a = Math.floor(Math.random() * 8) + 4, b = Math.floor(Math.random() * 8) + 3;
-      gateExpectedAnswer = a + b;
-      document.getElementById('math-challenge-text').textContent = `Quanto é ${a} + ${b}?`;
+      const a = Math.floor(Math.random() * 4) + 6, b = Math.floor(Math.random() * 3) + 7, c = Math.floor(Math.random() * 6) + 3;
+      gateExpectedAnswer = a * b + c;
+      document.getElementById('math-challenge-text').textContent = `Quanto é (${a} × ${b}) + ${c}?`;
       document.getElementById('math-answer-input').value = '';
       document.getElementById('dad-gate-step').classList.remove('hidden');
       document.getElementById('dad-panel-content').classList.add('hidden');
       document.getElementById('dad-modal').classList.add('open');
+      setTimeout(() => document.getElementById('math-answer-input')?.focus(), 60);
     }
     function verifyDadGate() {
-      if (parseInt(document.getElementById('math-answer-input').value, 10) !== gateExpectedAnswer) { showToast('Resposta incorreta.'); return; }
+      if (parseInt(document.getElementById('math-answer-input').value, 10) !== gateExpectedAnswer) { showToast('❌ Resposta incorreta.'); return; }
+      dadInspectPid = state.activeProfile === 'liz' ? 'liz' : 'ester';
       document.getElementById('dad-gate-step').classList.add('hidden');
       document.getElementById('dad-panel-content').classList.remove('hidden');
+      setDadTab('progresso');
       renderDadPanel();
     }
     function closeDadModal() { document.getElementById('dad-modal').classList.remove('open'); }
 
+    function setDadInspectProfile(pid) {
+      dadInspectPid = pid === 'liz' ? 'liz' : 'ester';
+      renderDadPanel();
+    }
+
+    function setDadTab(tab = 'progresso') {
+      ['progresso', 'contas', 'sync'].forEach(t => {
+        document.getElementById(`dad-pane-${t}`)?.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('#dad-panel-content .dad-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.dadTab === tab);
+      });
+    }
+
+    function renderDadLizEmojiPicker() {
+      const prevEl = document.getElementById('dad-liz-pin-preview');
+      if (prevEl) prevEl.textContent = dadLizDraftPin.length ? dadLizDraftPin.join(' ') + (dadLizDraftPin.length < 3 ? ' ...' : ' ✅') : 'Manter atual';
+      const box = document.getElementById('dad-liz-emoji-picker');
+      if (!box) return;
+      box.innerHTML = LIZ_PIN_EMOJIS.map(em => `<button type="button" class="btn-outline" style="min-width:44px; min-height:44px; font-size:1.3rem; padding:4px 8px;" onclick="pickDadLizEmoji('${em}')">${em}</button>`).join('');
+    }
+    function pickDadLizEmoji(em) {
+      if (dadLizDraftPin.length >= 3) dadLizDraftPin = [];
+      dadLizDraftPin.push(em);
+      renderDadLizEmojiPicker();
+    }
+    function clearDadLizDraftPin() {
+      dadLizDraftPin = [];
+      renderDadLizEmojiPicker();
+    }
+
     function toggleMilestoneCheck(key) {
-      const prof = state.profiles[state.activeProfile];
+      const prof = state.profiles[dadInspectPid] || state.profiles[state.activeProfile];
       prof.checkedMilestones[key] = !prof.checkedMilestones[key];
       saveState(state);
       renderDadAnalytics(prof);
     }
 
     function renderDadPanel() {
-      const prof = state.profiles[state.activeProfile];
+      const prof = state.profiles[dadInspectPid] || state.profiles[state.activeProfile];
+      document.getElementById('dad-pick-ester')?.classList.toggle('active', dadInspectPid === 'ester');
+      document.getElementById('dad-pick-liz')?.classList.toggle('active', dadInspectPid === 'liz');
       document.getElementById('dad-profile-name').textContent = prof.name;
       document.getElementById('dad-stats-name').textContent = prof.name;
       document.getElementById('reward-input').value = prof.rewardText;
       document.getElementById('pin-enabled-toggle').checked = Boolean(state.pinLockEnabled);
-      document.getElementById('pin-ester-input').value = state.profiles.ester.pin || PROFILE_META.ester.defaultPin;
-      document.getElementById('pin-liz-input').value = state.profiles.liz.pin || PROFILE_META.liz.defaultPin;
+      document.getElementById('pin-ester-input').value = '';
+      renderDadLizEmojiPicker();
       document.getElementById('neural-tts-toggle').checked = loadVoicePrefs().neuralEnabled !== false;
       renderDadAnalytics(prof);
       refreshAudioCacheStats();
@@ -4019,7 +4353,7 @@
 
       document.getElementById('dad-analytics-box').innerHTML = `
         <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:12px; padding:10px; margin-bottom:10px; font-size:0.83em; color:#1E3A8A;">
-          <strong>🎂 Idade Automática: ${age} anos (${prof.birthDate.split('-').reverse().join('/')}) • Meta Mínima: Nível ${expectedLvl}</strong><br/>
+          <strong>🎂 Idade: ${age} anos • Meta Mínima: Nível ${expectedLvl}</strong><br/>
           ${escapeHTML(stage.stageLabel)}
         </div>
         <div class="stats-grid">
@@ -4034,10 +4368,20 @@
 
     function savePinSettings() {
       state.pinLockEnabled = Boolean(document.getElementById('pin-enabled-toggle').checked);
-      const pe = (document.getElementById('pin-ester-input').value || '').trim();
-      const pl = (document.getElementById('pin-liz-input').value || '').trim();
-      if (pe) state.profiles.ester.pin = pe;
-      if (pl) state.profiles.liz.pin = pl;
+      const pe = (document.getElementById('pin-ester-input')?.value || '').replace(/\D/g, '').trim();
+      if (pe.length >= 4) {
+        state.profiles.ester.pinHash = tpHashPin(pe);
+        state.profiles.ester.pinLength = pe.length;
+        delete state.profiles.ester.pin;
+        document.getElementById('pin-ester-input').value = '';
+      }
+      if (dadLizDraftPin.length === 3) {
+        state.profiles.liz.pinHash = tpHashPin(dadLizDraftPin.join(''));
+        state.profiles.liz.pinLength = 3;
+        delete state.profiles.liz.pin;
+        dadLizDraftPin = [];
+        renderDadLizEmojiPicker();
+      }
       saveState(state);
       showToast('🔐 Configurações de PIN salvas!');
     }

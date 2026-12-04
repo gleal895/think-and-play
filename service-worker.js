@@ -1,4 +1,4 @@
-const CACHE_NAME = 'think-and-play-v11.0';
+const CACHE_NAME = 'think-and-play-v12.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,14 +11,7 @@ const CORE_ASSETS = [
   './family-art.jpg',
   './avatar-ester.jpg',
   './avatar-liz.jpg',
-  './avatar-demo.jpg',
-  './world-quarto.jpg',
-  './world-jardim.jpg',
-  './world-confeitaria.jpg',
-  './world-praia.jpg',
-  './world-floresta.jpg',
-  './world-castelo.jpg',
-  './world-espaco.jpg'
+  './avatar-demo.jpg'
 ];
 
 self.addEventListener('install', (event) => {

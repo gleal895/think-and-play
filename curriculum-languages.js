@@ -1,17 +1,28 @@
 /* ==========================================================================
-   THINK & PLAY v9.0 — MÓDULO 1: CONFIGURAÇÃO DOS 6 MUNDOS, MOTOR DE IDADE (DOB),
+   THINK & PLAY v12.0 — MÓDULO 1: CONFIGURAÇÃO DOS 7 MUNDOS, MOTOR DE IDADE,
    INGLÊS CAMBRIDGE (PRÉ-STARTERS → STARTERS + INFLUX → MOVERS → FLYERS)
    E ESPANHOL DELE ESCOLAR (PRIMEROS PASOS → A1 INICIAL → A1+ → A2)
    ========================================================================== */
 
 const LIZ_PIN_EMOJIS = ['🦋', '🌈', '⭐', '🌸', '🐶', '🍓'];
 
+function tpHashPin(pin) {
+  const s = 'tp12:' + String(pin || '');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return 'h12_' + (h >>> 0).toString(16).padStart(8, '0');
+}
+
 const PROFILE_META = {
   ester: {
     id: 'ester',
     name: 'Ester',
-    birthDate: '2019-08-04', // 04/08/2019
-    defaultPin: '04082019',
+    birthDate: '2019-08-01',
+    defaultPinHash: 'h12_564ef258',
+    defaultPinLength: 8,
     pinType: 'numeric',
     avatarImg: './avatar-ester.jpg',
     fallbackEmoji: '👧🏽',
@@ -20,8 +31,9 @@ const PROFILE_META = {
   liz: {
     id: 'liz',
     name: 'Liz',
-    birthDate: '2022-03-28', // 28/03/2022
-    defaultPin: '🦋🌈⭐',
+    birthDate: '2022-03-01',
+    defaultPinHash: 'h12_ab382591',
+    defaultPinLength: 3,
     pinType: 'emoji',
     avatarImg: './avatar-liz.jpg',
     fallbackEmoji: '🧒🏽',
@@ -31,7 +43,8 @@ const PROFILE_META = {
     id: 'demo7',
     name: 'Visitante (7 anos)',
     birthDate: '2019-06-15',
-    defaultPin: '',
+    defaultPinHash: '',
+    defaultPinLength: 0,
     pinType: 'none',
     avatarImg: './avatar-demo.jpg',
     fallbackEmoji: '🦉',
@@ -42,7 +55,8 @@ const PROFILE_META = {
     id: 'demo4',
     name: 'Visitante (4 anos)',
     birthDate: '2022-06-15',
-    defaultPin: '',
+    defaultPinHash: '',
+    defaultPinLength: 0,
     pinType: 'none',
     avatarImg: './avatar-demo.jpg',
     fallbackEmoji: '🦉',
