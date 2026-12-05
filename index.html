@@ -306,8 +306,9 @@
     }
     .avatar-strip-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
     .avatar-strip-info { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; font-weight: 800; color: var(--text-main); }
-    .avatar-strip .avatar-frame { width: 88px; height: 88px; border-radius: 22px; border: 3px solid var(--primary); box-shadow: 0 6px 14px rgba(15,23,42,0.14); }
-    .avatar-strip .avatar-frame img { border-radius: 18px; }
+    .avatar-strip .avatar-frame { width: 124px; height: 144px; border-radius: 24px; border: 3px solid var(--primary); box-shadow: 0 6px 14px rgba(15,23,42,0.14); padding: 4px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-soft) 100%); }
+    .avatar-strip .avatar-frame svg { width: 100%; height: 100%; display: block; }
+    .avatar-strip .avatar-frame img { border-radius: 18px; object-fit: cover; }
     .avatar-strip .av-overlay-head { font-size: 1.7em; top: -20px; }
     .avatar-strip .avatar-pet-btn { font-size: 2.2em; min-width: 56px; min-height: 56px; background: var(--bg-soft); border: 2px solid var(--card-border); }
     .avatar-portrait-wrap { position: relative; display: inline-flex; align-items: flex-end; gap: 14px; }
@@ -2830,6 +2831,168 @@
     }
 
     let previewTryOnId = null;
+    let showPhotoAvatar = false;
+    function renderDressUpAvatarSVG(pid, outfitId, hairId, makeupId, headId) {
+      const isLiz = isYoungProfile(pid);
+      const skin = '#B87652';
+      const skinShadow = '#9E5E3C';
+      const hairColors = {
+        'hr-6': ['#3B2314', '#A855F7'],
+        'hr-7': ['#3B2314', '#EC4899'],
+        'hr-9': ['#0F766E', '#2DD4BF'],
+        'hr-13': ['#EC4899', '#A855F7'],
+        'hr-14': ['#60A5FA', '#BFDBFE'],
+        'hr-18': ['#1E1B4B', '#6366F1']
+      };
+      const [hMain, hAccent] = hairColors[hairId] || ['#2E1A12', '#4A2C20'];
+      const twinPuffs = isLiz || ['hr-2', 'hr-3', 'hr-5', 'hr-15'].includes(hairId);
+      const longWaves = ['hr-7', 'hr-9', 'hr-13', 'hr-14', 'hr-18'].includes(hairId);
+
+      // 1. Cabelo atrás + Maria-chiquinha / Puffs
+      let hairBack = '';
+      if (longWaves) {
+        hairBack = `<path d="M26 42 Q18 78 24 106 Q36 108 42 96 L78 96 Q84 108 96 106 Q102 78 94 42 Z" fill="${hMain}"/><path d="M28 56 Q23 82 28 102" stroke="${hAccent}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M92 56 Q97 82 92 102" stroke="${hAccent}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      } else if (twinPuffs) {
+        hairBack = `<circle cx="24" cy="36" r="14" fill="${hMain}"/><circle cx="96" cy="36" r="14" fill="${hMain}"/><circle cx="24" cy="36" r="9" fill="${hAccent}" opacity="0.45"/><circle cx="96" cy="36" r="9" fill="${hAccent}" opacity="0.45"/>`;
+      } else {
+        hairBack = `<circle cx="60" cy="22" r="15" fill="${hMain}"/><circle cx="60" cy="21" r="9" fill="${hAccent}" opacity="0.4"/>`;
+      }
+
+      // 2. Roupa vestida no corpo (OUTFIT REAL!)
+      let outfitSvg = '';
+      if (outfitId === 'of-14') {
+        // Kimono de Artes Marciais (branco tradicional + gola preta cruzada + faixa preta/dourada!)
+        outfitSvg = `
+          <path d="M22 132 L30 92 L48 86 L72 86 L90 92 L98 132 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <path d="M16 112 L30 92 L36 114 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <path d="M104 112 L90 92 L84 114 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <path d="M46 86 L62 110 L74 86" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+          <rect x="33" y="109" width="54" height="7" rx="3" fill="#1E293B"/>
+          <path d="M55 114 L50 129 M65 114 L70 129" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="60" cy="112.5" r="4" fill="#F59E0B"/>
+        `;
+      } else if (outfitId === 'of-2' || outfitId === 'of-11' || outfitId === 'of-19' || outfitId === 'of-20') {
+        const dressMap = { 'of-2': ['#EC4899', '#FDE047'], 'of-11': ['#F472B6', '#FBBF24'], 'of-19': ['#A855F7', '#38BDF8'], 'of-20': ['#1E3A8A', '#FDE047'] };
+        const [dCol, dAcc] = dressMap[outfitId];
+        outfitSvg = `
+          <path d="M24 132 L34 90 L48 86 L72 86 L86 90 L96 132 Z" fill="${dCol}"/>
+          <path d="M48 86 Q60 95 72 86" fill="none" stroke="${dAcc}" stroke-width="3"/>
+          <circle cx="45" cy="114" r="3" fill="${dAcc}"/><circle cx="60" cy="106" r="3.5" fill="${dAcc}"/><circle cx="75" cy="116" r="3" fill="${dAcc}"/>
+        `;
+      } else if (outfitId === 'of-3' || outfitId === 'of-5' || outfitId === 'of-10') {
+        const coatCol = outfitId === 'of-10' ? '#0D9488' : '#FFFFFF';
+        const innerCol = outfitId === 'of-3' ? '#2563EB' : (outfitId === 'of-5' ? '#EF4444' : '#CCFBF1');
+        outfitSvg = `
+          <path d="M24 132 L32 90 L48 86 L72 86 L88 90 L96 132 Z" fill="${coatCol}" stroke="#CBD5E1" stroke-width="1.2"/>
+          <path d="M48 86 L60 108 L72 86 Z" fill="${innerCol}"/>
+          <rect x="66" y="106" width="12" height="12" rx="2" fill="#E2E8F0"/>
+        `;
+      } else if (outfitId === 'of-4') {
+        outfitSvg = `
+          <path d="M22 132 L30 90 L48 86 L72 86 L90 90 L98 132 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="48" y="98" width="24" height="16" rx="4" fill="#2563EB"/>
+          <circle cx="55" cy="106" r="3" fill="#FDE047"/><circle cx="65" cy="106" r="3" fill="#EF4444"/>
+        `;
+      } else if (outfitId === 'of-8') {
+        outfitSvg = `
+          <path d="M14 132 L26 90 L94 90 L106 132 Z" fill="#BE185D"/>
+          <path d="M26 132 L34 90 L48 86 L72 86 L86 90 L94 132 Z" fill="#1D4ED8"/>
+          <polygon points="60,94 63,101 70,101 64,105 66,112 60,108 54,112 56,105 50,101 57,101" fill="#FDE047"/>
+        `;
+      } else if (outfitId === 'of-16') {
+        outfitSvg = `
+          <ellipse cx="22" cy="100" rx="16" ry="20" fill="#BAE6FD" opacity="0.85" stroke="#38BDF8" stroke-width="1.5"/>
+          <ellipse cx="98" cy="100" rx="16" ry="20" fill="#BAE6FD" opacity="0.85" stroke="#38BDF8" stroke-width="1.5"/>
+          <path d="M28 132 L35 90 L48 86 L72 86 L85 90 L92 132 Z" fill="#F472B6"/>
+        `;
+      } else {
+        const teeMap = { 'of-6': '#F59E0B', 'of-7': '#F9A8D4', 'of-9': '#A78BFA', 'of-12': '#14B8A6', 'of-13': '#1E40AF', 'of-15': '#16A34A', 'of-17': '#92400E', 'of-18': '#1E293B' };
+        const teeCol = teeMap[outfitId] || (isLiz ? '#7C3AED' : '#BE185D');
+        outfitSvg = `
+          <path d="M24 132 L32 90 L48 86 L72 86 L88 90 L96 132 Z" fill="${teeCol}"/>
+          <path d="M48 86 Q60 94 72 86" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+        `;
+      }
+
+      // 3. Maquiagem no rosto
+      let makeupSvg = '';
+      if (makeupId && makeupId !== 'mk-1') {
+        if (makeupId === 'mk-6') {
+          makeupSvg = `<path d="M32 68 L41 67 M32 72 L41 71 M88 68 L79 67 M88 72 L79 71" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/><circle cx="60" cy="67" r="2.2" fill="#EC4899"/>`;
+        } else if (makeupId === 'mk-3' || makeupId === 'mk-9' || makeupId === 'mk-10' || makeupId === 'mk-13') {
+          makeupSvg = `<text x="35" y="70" font-size="9" text-anchor="middle">✨</text><text x="85" y="70" font-size="9" text-anchor="middle">✨</text>`;
+        } else if (makeupId === 'mk-8') {
+          makeupSvg = `<text x="39" y="71" font-size="9" text-anchor="middle">💖</text><text x="81" y="71" font-size="9" text-anchor="middle">💖</text>`;
+        } else if (makeupId === 'mk-5') {
+          makeupSvg = `<text x="83" y="69" font-size="10" text-anchor="middle">🦋</text>`;
+        } else if (makeupId === 'mk-7' || makeupId === 'mk-15') {
+          makeupSvg = `<path d="M41 53 Q47 48 53 53" stroke="#EC4899" stroke-width="2.5" fill="none"/><path d="M67 53 Q73 48 79 53" stroke="#3B82F6" stroke-width="2.5" fill="none"/>`;
+        } else {
+          makeupSvg = `<ellipse cx="40" cy="69" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.55"/><ellipse cx="80" cy="69" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.55"/>`;
+        }
+      }
+
+      // 4. Acessório de cabeça / óculos (VESTIDO NA CABEÇA OU NOS OLHOS!)
+      let headSvg = '';
+      if (headId === 'hd-1' || headId === 'hd-17') {
+        const bCol = headId === 'hd-17' ? '#38BDF8' : '#EC4899';
+        const bDark = headId === 'hd-17' ? '#0284C7' : '#BE185D';
+        const bx = twinPuffs ? 32 : 60, by = twinPuffs ? 26 : 16;
+        headSvg = `<g transform="translate(${bx},${by})"><path d="M0 0 L-13 -8 Q-16 0 -13 8 Z" fill="${bCol}" stroke="${bDark}" stroke-width="1.2"/><path d="M0 0 L13 -8 Q16 0 13 8 Z" fill="${bCol}" stroke="${bDark}" stroke-width="1.2"/><circle cx="0" cy="0" r="4" fill="#FDE047"/></g>`;
+      } else if (headId === 'hd-2' || headId === 'hd-18' || headId === 'hd-19') {
+        const cCol = headId === 'hd-19' ? '#38BDF8' : '#FBBF24';
+        headSvg = `<polygon points="40,28 45,14 53,22 60,11 67,22 75,14 80,28" fill="${cCol}" stroke="#B45309" stroke-width="1.5"/><circle cx="60" cy="18" r="2.2" fill="#EC4899"/>`;
+      } else if (headId === 'hd-3' || headId === 'hd-4' || headId === 'hd-14') {
+        const lensFill = headId === 'hd-3' ? '#1E293B' : (headId === 'hd-4' ? '#BAE6FD' : 'rgba(255,255,255,0.35)');
+        const frameCol = headId === 'hd-14' ? '#BE185D' : '#0F172A';
+        headSvg = `<rect x="37" y="52" width="19" height="13" rx="5" fill="${lensFill}" stroke="${frameCol}" stroke-width="2.2"/><rect x="64" y="52" width="19" height="13" rx="5" fill="${lensFill}" stroke="${frameCol}" stroke-width="2.2"/><line x1="56" y1="58" x2="64" y2="58" stroke="${frameCol}" stroke-width="2.2"/>`;
+      } else if (headId === 'hd-5') {
+        headSvg = `<path d="M29 55 Q29 22 60 22 Q91 22 91 55" fill="none" stroke="#1D4ED8" stroke-width="4.5"/><rect x="23" y="50" width="9" height="18" rx="4" fill="#EC4899"/><rect x="88" y="50" width="9" height="18" rx="4" fill="#EC4899"/>`;
+      } else if (headId === 'hd-8') {
+        headSvg = `<path d="M36 30 Q60 20 84 30" fill="none" stroke="#F472B6" stroke-width="3.5"/><polygon points="56,24 60,5 64,24" fill="#FDE047" stroke="#D97706" stroke-width="1.2"/>`;
+      } else if (headId === 'hd-9' || headId === 'hd-10') {
+        const earCol = headId === 'hd-9' ? '#1E293B' : '#FFFFFF';
+        headSvg = headId === 'hd-9'
+          ? `<polygon points="36,30 41,14 49,26" fill="${earCol}"/><polygon points="84,30 79,14 71,26" fill="${earCol}"/><polygon points="39,27 42,18 46,25" fill="#F9A8D4"/><polygon points="81,27 78,18 74,25" fill="#F9A8D4"/>`
+          : `<ellipse cx="46" cy="14" rx="5" ry="13" fill="#FFF" stroke="#CBD5E1"/><ellipse cx="74" cy="14" rx="5" ry="13" fill="#FFF" stroke="#CBD5E1"/><ellipse cx="46" cy="14" rx="2.5" ry="8" fill="#F9A8D4"/><ellipse cx="74" cy="14" rx="2.5" ry="8" fill="#F9A8D4"/>`;
+      } else if (headId === 'hd-6' || headId === 'hd-7' || headId === 'hd-11' || headId === 'hd-12' || headId === 'hd-15') {
+        const hatCol = headId === 'hd-6' ? '#FDE047' : (headId === 'hd-12' ? '#FFFFFF' : (headId === 'hd-15' ? '#2563EB' : '#1E293B'));
+        headSvg = `<ellipse cx="60" cy="27" rx="28" ry="6" fill="${hatCol}" stroke="#CBD5E1" stroke-width="1"/><path d="M40 27 Q44 10 60 10 Q76 10 80 27 Z" fill="${hatCol}"/>`;
+      } else if (headId === 'hd-13' || headId === 'hd-20') {
+        headSvg = `<path d="M35 28 Q60 15 85 28" fill="none" stroke="${headId === 'hd-20' ? '#F59E0B' : '#16A34A'}" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="24" r="3.5" fill="#EC4899"/><circle cx="60" cy="21" r="3.5" fill="#FDE047"/><circle cx="75" cy="24" r="3.5" fill="#38BDF8"/>`;
+      } else if (headId === 'hd-16') {
+        headSvg = `<line x1="60" y1="24" x2="60" y2="10" stroke="#64748B" stroke-width="3"/><circle cx="60" cy="8" r="4.5" fill="#38BDF8"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          ${hairBack}
+          <!-- Braços -->
+          <path d="M30 94 L18 118" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>
+          <path d="M90 94 L102 118" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>
+          <!-- Pescoço -->
+          <rect x="52" y="78" width="16" height="14" rx="6" fill="${skinShadow}"/>
+          <!-- Roupa vestida no corpo -->
+          ${outfitSvg}
+          <!-- Orelhas & Cabeça -->
+          <circle cx="31" cy="60" r="6" fill="${skin}"/>
+          <circle cx="89" cy="60" r="6" fill="${skin}"/>
+          <ellipse cx="60" cy="58" rx="28" ry="29" fill="${skin}"/>
+          <!-- Cabelo topo/franja -->
+          <path d="M32 52 Q33 27 60 27 Q87 27 88 52 Q76 38 60 40 Q44 38 32 52 Z" fill="${hMain}"/>
+          <!-- Olhos & Sorriso -->
+          <circle cx="47" cy="58" r="4.2" fill="#1E293B"/><circle cx="48.5" cy="56.5" r="1.4" fill="#FFF"/>
+          <circle cx="73" cy="58" r="4.2" fill="#1E293B"/><circle cx="74.5" cy="56.5" r="1.4" fill="#FFF"/>
+          <ellipse cx="40" cy="68" rx="4.5" ry="2.6" fill="#FB7185" opacity="0.35"/>
+          <ellipse cx="80" cy="68" rx="4.5" ry="2.6" fill="#FB7185" opacity="0.35"/>
+          ${makeupSvg}
+          <path d="M51 71 Q60 79 69 71" fill="none" stroke="#4A1D1F" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Acessório vestido na cabeça / olhos -->
+          ${headSvg}
+        </svg>
+      `;
+    }
+
     function tryOnShopItem(itemId) {
       previewTryOnId = (previewTryOnId === itemId) ? null : itemId;
       const item = SHOP_CATALOG.find(i => i.id === itemId);
@@ -2913,17 +3076,16 @@
         <div class="avatar-strip">
           <div class="avatar-strip-main">
             <button type="button" class="avatar-frame" aria-label="Ouvir avatar ${escapeHTML(prof.name)}" onclick="speakText('Oi! Eu sou a ${escapeHTML(prof.name)}! ${escapeHTML(health.mood)}', 'pt-BR')">
-              <img src="${meta.avatarImg}" alt="${escapeHTML(prof.name)}" width="88" height="88" />
-              ${headObj ? `<span class="av-overlay-head">${headObj.emoji}</span>` : ''}
-              ${hairObj && !hairObj.starter ? `<span class="av-overlay-hair">${hairObj.emoji}</span>` : ''}
-              ${makeupObj && !makeupObj.starter ? `<span class="av-overlay-makeup">${makeupObj.emoji}</span>` : ''}
-              ${outfitObj && !outfitObj.starter ? `<span class="av-overlay-outfit">${outfitObj.emoji}</span>` : ''}
+              ${showPhotoAvatar
+                ? `<img src="${meta.avatarImg}" alt="${escapeHTML(prof.name)}" width="112" height="112" style="width:100%; height:100%;" />`
+                : renderDressUpAvatarSVG(pid, outfitObj?.id || av.outfit, hairObj?.id || av.hair, makeupObj?.id || av.makeup, headObj?.id || av.head)}
             </button>
             ${petObj ? `<button type="button" class="avatar-pet-btn" aria-label="Ouvir mascote ${escapeHTML(petObj.name)}" onclick="speakText('${escapeHTML(petObj.sound)}','pt-BR')">${petObj.emoji}</button>` : ''}
             <div class="avatar-strip-info">
               <strong>${escapeHTML(prof.name)}</strong>
               <span>${health.hearts}</span>
               <span>🛋️ Objetos: ${(av.house || []).length}/6</span>
+              <button type="button" class="btn-outline" style="margin-top:4px; min-height:36px; padding:3px 9px; font-size:0.78rem;" onclick="showPhotoAvatar=!showPhotoAvatar; renderRoomView();">${showPhotoAvatar ? '👗 Ver Bonequinha' : '📷 Ver Foto'}</button>
             </div>
           </div>
           ${propsHTML ? `<div class="house-props-grid">${propsHTML}</div>` : ''}
