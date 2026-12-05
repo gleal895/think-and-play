@@ -1614,8 +1614,14 @@
       return String(str || '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, '').replace(/\s+/g, ' ').trim();
     }
 
+    const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbxzvDp3K9M7Q9vVnld0IJ4AYNeiqk5DJrpUlt-VtWX7z-HNFMu1NsJidil4XpZtv9H2/exec';
     function loadVoicePrefs() { try { return JSON.parse(localStorage.getItem(VOICE_PREF_KEY) || '{}'); } catch (e) { return {}; } }
-    function loadSyncCfg() { try { return JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{}'); } catch (e) { return {}; } }
+    function loadSyncCfg() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{}');
+        return { url: parsed.url || DEFAULT_SYNC_URL, code: parsed.code || '' };
+      } catch (e) { return { url: DEFAULT_SYNC_URL, code: '' }; }
+    }
 
     const AUDIO_DB_NAME = 'ThinkAndPlayAudioDB';
     const AUDIO_STORE_NAME = 'clips';
@@ -1689,16 +1695,28 @@
       return 'en-US';
     }
 
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
     function pickBestVoice(lang) {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       const base = normalizeLang(lang).slice(0, 2);
       const cands = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(base));
       if (!cands.length) return null;
-      const pat = base === 'en' ? /natural|neural|online|google us english|aria|jenny|samantha/i
-        : (base === 'es' ? /natural|neural|online|google español|helena|elena|paulina/i
-        : /natural|neural|online|google portugu|thalita|francisca|luciana/i);
-      return cands.sort((a, b) => (pat.test(b.name) ? 50 : 0) - (pat.test(a.name) ? 50 : 0))[0];
+      const rank = (v) => {
+        let s = 0;
+        if (/natural|neural|online/i.test(v.name)) s += 100;
+        if (/google/i.test(v.name)) s += 70;
+        if (base === 'en' && /aria|jenny|samantha|ava|emma|guy/i.test(v.name)) s += 40;
+        if (base === 'es' && /helena|elena|paulina|dalia|laura/i.test(v.name)) s += 40;
+        if (base === 'pt' && /thalita|francisca|luciana|raquel|antonio/i.test(v.name)) s += 40;
+        if (!v.localService) s += 20;
+        return s;
+      };
+      return cands.sort((a, b) => rank(b) - rank(a))[0];
     }
 
     function playBase64AudioClip(audioBase64, mimeType, btnEl, rate) {
@@ -1778,18 +1796,45 @@
       return 'pt-BR';
     }
 
-    function speakUtteranceAsync(txt, lang, rate) {
+    async function speakUtteranceAsync(txt, lang, rate, seqGuard = null) {
+      const clean = stripEmojisForSpeech(txt);
+      if (!clean) return;
+      const normLang = normalizeLang(lang);
+      const prefs = loadVoicePrefs();
+      const cfg = loadSyncCfg();
+      const useNeural = !isGuestSession && prefs.neuralEnabled !== false && Boolean(cfg.url && cfg.code);
+      const playbackRate = rate ? Math.max(0.65, Math.min(1.0, rate)) : (globalTurtleMode ? 0.72 : (isYoungProfile() ? 0.88 : 1.0));
+
+      if (useNeural && clean.length <= 260) {
+        const cacheKey = `${normLang}|${clean.toLowerCase()}`;
+        const cached = await idbGetAudio(cacheKey);
+        if (seqGuard !== null && seqGuard !== speechRequestSeq) return;
+        if (cached && cached.audioBase64) {
+          const played = await playBase64AudioClip(cached.audioBase64, cached.mimeType, null, playbackRate);
+          if (played) return;
+        }
+        const remote = await fetchNeuralTTSClip(clean, normLang);
+        if (seqGuard !== null && seqGuard !== speechRequestSeq) return;
+        if (remote && remote.audioBase64) {
+          await idbPutAudio(cacheKey, remote.audioBase64, remote.mimeType);
+          refreshAudioCacheStats();
+          const played = await playBase64AudioClip(remote.audioBase64, remote.mimeType, null, playbackRate);
+          if (played) return;
+        }
+      }
+
+      if (seqGuard !== null && seqGuard !== speechRequestSeq) return;
       return new Promise(res => {
-        if (!('speechSynthesis' in window) || !txt) { setTimeout(res, 600); return; }
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = normalizeLang(lang);
+        if (!('speechSynthesis' in window)) { setTimeout(res, 600); return; }
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = normLang;
         u.rate = rate || (globalTurtleMode ? 0.68 : (isYoungProfile() ? 0.82 : 0.92));
         const v = pickBestVoice(u.lang);
         if (v) u.voice = v;
         u.onend = res;
         u.onerror = res;
         window.speechSynthesis.speak(u);
-        activeSpeechFallbackTimer = setTimeout(res, Math.max(2500, txt.length * 95));
+        activeSpeechFallbackTimer = setTimeout(res, Math.max(2500, clean.length * 95));
       });
     }
 
@@ -1899,11 +1944,11 @@
         const txt = stripEmojisForSpeech(it.text);
         const itLang = normalizeLang(it.lang || 'pt-BR');
         if (itLang === 'pt-BR') {
-          await speakUtteranceAsync(`Opção ${i + 1}: ${txt}`, 'pt-BR', globalTurtleMode ? 0.68 : 0.84);
+          await speakUtteranceAsync(`Opção ${i + 1}: ${txt}`, 'pt-BR', globalTurtleMode ? 0.68 : 0.84, mySeq);
         } else {
-          await speakUtteranceAsync(`Opção ${i + 1}:`, 'pt-BR', globalTurtleMode ? 0.72 : 0.88);
+          await speakUtteranceAsync(`Opção ${i + 1}:`, 'pt-BR', globalTurtleMode ? 0.72 : 0.88, mySeq);
           if (mySeq !== speechRequestSeq) break;
-          await speakUtteranceAsync(txt, itLang, globalTurtleMode ? 0.68 : 0.84);
+          await speakUtteranceAsync(txt, itLang, globalTurtleMode ? 0.68 : 0.84, mySeq);
         }
       }
       if (mySeq === speechRequestSeq) {
@@ -1927,10 +1972,10 @@
             const chunk = part.replace(/^"|"$/g, '').trim();
             if (!chunk) continue;
             const chunkLang = isQ ? guessSpeechLang(chunk, worldId || 'ingles') : 'pt-BR';
-            await speakUtteranceAsync(chunk, chunkLang === 'pt-BR' && isQ ? foreignLang : chunkLang, globalTurtleMode ? 0.68 : 0.84);
+            await speakUtteranceAsync(chunk, chunkLang === 'pt-BR' && isQ ? foreignLang : chunkLang, globalTurtleMode ? 0.68 : 0.84, mySeq);
           }
         } else {
-          await speakUtteranceAsync(cleanQ, normLang, globalTurtleMode ? 0.68 : 0.84);
+          await speakUtteranceAsync(cleanQ, normLang, globalTurtleMode ? 0.68 : 0.84, mySeq);
         }
       }
       if (mySeq !== speechRequestSeq) return;
@@ -4689,7 +4734,11 @@
       const el = document.getElementById('audio-cache-stats');
       if (!el) return;
       const cnt = await idbCountAudio();
-      el.textContent = `📦 ${cnt} áudio(s) salvo(s) offline neste aparelho (0 tokens nas repetições + cache compartilhado na nuvem).`;
+      const cfg = loadSyncCfg();
+      const statusTxt = (cfg.url && cfg.code)
+        ? '✅ Voz Neural Gemini ATIVA!'
+        : '⚠️ Para ativar a Voz Neural Gemini neste aparelho, informe o Código da Família na aba Sync & Backup.';
+      el.textContent = `${statusTxt} • 📦 ${cnt} áudio(s) em cache offline (0 tokens no reuso).`;
     }
 
     function saveVoicePref() {
