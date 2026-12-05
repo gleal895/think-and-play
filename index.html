@@ -1838,6 +1838,59 @@
       });
     }
 
+    let _foreignLexiconCache = null;
+    function getForeignLexicon() {
+      if (_foreignLexiconCache) return _foreignLexiconCache;
+      const map = new Map();
+      const ptStop = new Set(['o','a','os','as','um','uma','de','do','da','dos','das','em','no','na','nos','nas','com','sem','por','para','que','qual','quais','como','onde','quando','quem','e','ou','mas','se','é','são','está','estão','tem','ter','ser','sim','não','mais','muito','bem','bom','boa','dia','dias','noite','tarde','sol','mar','cor','cores','casa','mesa','livro','gato','amigo','amiga','rosa','azul','verde','branco','preto','agora','aqui','ali','hoje','ontem','amanhã','eu','você','ele','ela','nós','meu','minha','seu','sua','este','esta','esse','essa','isso','isto','aquele','aquela','tudo','todos','todas','cada','outro','outra','fala','fale','ouça','ouvir','toque','diga','significa','ingles','inglês','espanhol','portugues','português','desenho','mostra','palavra','frase','fruta','frutas','verdura','animal','animais','brinquedo','número','opção','opções']);
+      const addWords = (str, lang) => {
+        String(str || '').toLowerCase().replace(/[^a-záéíóúñüç'\s-]/gi, ' ').split(/\s+/).forEach(w => {
+          if (w.length >= 2 && !ptStop.has(w) && !/[ãõçêô]/i.test(w)) map.set(w, lang);
+        });
+      };
+      if (typeof GAMES_VOCAB_BANK !== 'undefined') {
+        [...(GAMES_VOCAB_BANK.ester || []), ...(GAMES_VOCAB_BANK.liz || [])].forEach(it => addWords(it.target, it.lang || 'en-US'));
+      }
+      ['hello','hi','bye','goodbye','good','morning','afternoon','night','please','thank','thanks','you','sorry','yes','apple','banana','orange','pear','grape','strawberry','watermelon','pineapple','carrot','tomato','potato','eggplant','broccoli','onion','red','blue','yellow','green','pink','purple','black','white','brown','gray','grey','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','ball','doll','car','bike','kite','teddy','bear','puzzle','robot','train','game','book','pen','pencil','eraser','ruler','bag','desk','chair','dog','cat','bird','fish','lion','elephant','monkey','duck','cow','horse','pig','sheep','rabbit','frog','butterfly','sun','moon','star','rain','cloud','tree','flower','house','room','bed','table','door','window','mom','dad','sister','brother','baby','grandma','grandpa','friend','happy','sad','angry','scared','tired','hungry','thirsty','hot','cold','big','small','near','far','this','that','these','those','what','where','who','how','many','is','are','it','they','we','she','he','my','your'].forEach(w => map.set(w, 'en-US'));
+      ['hola','adiós','buenos','buenas','tardes','noches','gracias','favor','perdón','rojo','amarillo','morado','naranja','negro','blanco','marrón','perro','pájaro','pez','manzana','plátano','uva','fresa','silla','feliz','triste','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'].forEach(w => map.set(w, 'es-ES'));
+      _foreignLexiconCache = map;
+      return map;
+    }
+
+    function splitBilingualSegments(cleanText, normLang, worldId) {
+      if (normLang !== 'pt-BR') return [{ text: cleanText, lang: normLang }];
+      const foreignFallback = worldId === 'espanhol' ? 'es-ES' : 'en-US';
+      const lex = getForeignLexicon();
+      const rawParts = cleanText.split(/("[^"]{1,60}"|'[^']{2,60}')/g).filter(Boolean);
+      const out = [];
+      const pushSeg = (t, l) => {
+        const s = t.trim();
+        if (!s) return;
+        if (out.length && out[out.length - 1].lang === l) out[out.length - 1].text += ' ' + s;
+        else out.push({ text: s, lang: l });
+      };
+
+      for (const part of rawParts) {
+        if ((part.startsWith('"') && part.endsWith('"')) || (part.startsWith("'") && part.endsWith("'"))) {
+          const inner = part.slice(1, -1).trim();
+          if (!inner) continue;
+          const hasPtAcc = /[áéíóúâêôãõç]/i.test(inner);
+          const qLang = hasPtAcc ? 'pt-BR' : guessSpeechLang(inner, worldId || 'ingles');
+          pushSeg(inner, qLang === 'pt-BR' && !hasPtAcc ? foreignFallback : qLang);
+        } else {
+          const tokens = part.split(/(\s+)/);
+          for (const tok of tokens) {
+            if (!tok || /^\s+$/.test(tok)) continue;
+            const normTok = tok.toLowerCase().replace(/^[^a-záéíóúñüç]+|[^a-záéíóúñüç]+$/gi, '');
+            const lexLang = normTok ? lex.get(normTok) : null;
+            const isLikelyEn = lexLang || (/[a-z]/i.test(normTok) && !/[áéíóúâêôãõç]/i.test(normTok) && (/(th|sh|wh|oo|ee|ck|igh|tion)/i.test(normTok) || /'/.test(tok)));
+            pushSeg(tok, isLikelyEn ? (lexLang || foreignFallback) : 'pt-BR');
+          }
+        }
+      }
+      return out.length ? out : [{ text: cleanText, lang: normLang }];
+    }
+
     async function speakText(text, lang = 'en-US', btnEl = null, customRate = null) {
       const cleanText = stripEmojisForSpeech(text);
       if (!cleanText) return;
@@ -1848,25 +1901,17 @@
 
       const normLang = normalizeLang(lang);
       const worldId = activeSession?.lesson?.world || '';
-      const foreignLang = worldId === 'espanhol' ? 'es-ES' : 'en-US';
+      const segments = splitBilingualSegments(cleanText, normLang, worldId);
 
-      // Divide frases bilíngues com aspas (ex.: 'Como se diz "Apple" em português?') para nunca ler inglês com voz PT!
-      if (normLang === 'pt-BR' && /"([^"]{2,45})"/.test(cleanText)) {
-        const parts = cleanText.split(/("[^"]{2,45}")/g).filter(Boolean);
-        const hasForeignQuote = parts.some(p => p.startsWith('"') && !/[áéíóúâêôãõç]/i.test(p) && /[a-zA-Z]{2,}/.test(p));
-        if (hasForeignQuote) {
-          if (btnEl) { btnEl.classList.add('speaking'); btnEl.textContent = '🔊 Falando...'; }
-          for (const part of parts) {
-            if (mySeq !== speechRequestSeq) return;
-            const isQ = part.startsWith('"') && part.endsWith('"');
-            const chunk = part.replace(/^"|"$/g, '').trim();
-            if (!chunk) continue;
-            const chunkLang = isQ ? guessSpeechLang(chunk, worldId || 'ingles') : 'pt-BR';
-            await speakUtteranceAsync(chunk, chunkLang === 'pt-BR' && isQ ? foreignLang : chunkLang, customRate);
-          }
-          if (mySeq === speechRequestSeq && btnEl) restoreSpeechButton(btnEl);
-          return;
+      // Se houver múltiplos segmentos ou mistura de idiomas em frase PT-BR, lê cada parte na voz do idioma certo!
+      if (segments.length > 1 || (segments.length === 1 && segments[0].lang !== normLang)) {
+        if (btnEl) { btnEl.classList.add('speaking'); btnEl.textContent = '🔊 Falando...'; }
+        for (const seg of segments) {
+          if (mySeq !== speechRequestSeq) return;
+          await speakUtteranceAsync(seg.text, seg.lang, customRate, mySeq);
         }
+        if (mySeq === speechRequestSeq && btnEl) restoreSpeechButton(btnEl);
+        return;
       }
 
       const cacheKey = `${normLang}|${cleanText.toLowerCase()}`;
@@ -1962,20 +2007,11 @@
       const mySeq = ++speechRequestSeq;
       const cleanQ = stripEmojisForSpeech(qText);
       const normLang = normalizeLang(qLang || 'pt-BR');
-      const foreignLang = worldId === 'espanhol' ? 'es-ES' : 'en-US';
       if (cleanQ) {
-        if (normLang === 'pt-BR' && /"([^"]{2,45})"/.test(cleanQ)) {
-          const parts = cleanQ.split(/("[^"]{2,45}")/g).filter(Boolean);
-          for (const part of parts) {
-            if (mySeq !== speechRequestSeq) return;
-            const isQ = part.startsWith('"') && part.endsWith('"');
-            const chunk = part.replace(/^"|"$/g, '').trim();
-            if (!chunk) continue;
-            const chunkLang = isQ ? guessSpeechLang(chunk, worldId || 'ingles') : 'pt-BR';
-            await speakUtteranceAsync(chunk, chunkLang === 'pt-BR' && isQ ? foreignLang : chunkLang, globalTurtleMode ? 0.68 : 0.84, mySeq);
-          }
-        } else {
-          await speakUtteranceAsync(cleanQ, normLang, globalTurtleMode ? 0.68 : 0.84, mySeq);
+        const segments = splitBilingualSegments(cleanQ, normLang, worldId);
+        for (const seg of segments) {
+          if (mySeq !== speechRequestSeq) return;
+          await speakUtteranceAsync(seg.text, seg.lang, globalTurtleMode ? 0.68 : 0.84, mySeq);
         }
       }
       if (mySeq !== speechRequestSeq) return;
