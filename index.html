@@ -25,7 +25,7 @@
       --card-border: #F9A8D4;
       --text-main: #1E293B;
       --text-muted: #475569;
-      --scale: 1;
+      --scale: 1.08;
     }
 
     body.theme-liz {
@@ -34,7 +34,12 @@
       --secondary: #BE185D;
       --bg-soft: #FAF5FF;
       --card-border: #DDD6FE;
-      --scale: 1.06;
+      --scale: 1.12;
+    }
+
+    @media (min-width: 600px) {
+      :root { --scale: 1.2; }
+      body.theme-liz { --scale: 1.24; }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -278,13 +283,33 @@
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       gap: 12px; margin-bottom: 14px; position: relative; overflow: hidden;
     }
-    .house-props-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+    .house-props-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
     .room-prop-btn {
-      background: rgba(255,255,255,0.9); border: 2px solid rgba(15,23,42,0.1); border-radius: 14px;
-      padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: #FFFFFF; border: 2px solid var(--card-border); border-radius: 14px; min-height: 44px;
+      padding: 4px 10px; cursor: pointer; display: flex; flex-direction: row; align-items: center; gap: 6px;
       transition: transform 0.16s; color: #1E293B;
     }
-    .room-prop-btn:hover { transform: scale(1.08); }
+    .room-prop-btn:hover { transform: scale(1.05); }
+    /* v12.3: Mundo 100% visível — personagem e objetos ficam numa faixa ABAIXO do cenário */
+    .world-view-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px;
+      border: 3px solid var(--card-border); background-size: cover; background-position: center;
+      box-shadow: 0 8px 22px rgba(15,23,42,0.14); margin-bottom: 10px; overflow: hidden;
+    }
+    .world-view-chip {
+      position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,0.94); color: #1E293B;
+      font-weight: 900; font-size: 0.8rem; padding: 5px 11px; border-radius: 999px; box-shadow: 0 2px 8px rgba(15,23,42,0.18);
+    }
+    .avatar-strip {
+      background: #FFFFFF; border: 2px solid var(--card-border); border-radius: 20px; padding: 14px 12px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .avatar-strip-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .avatar-strip-info { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; font-weight: 800; color: var(--text-main); }
+    .avatar-strip .avatar-frame { width: 88px; height: 88px; border-radius: 22px; border: 3px solid var(--primary); box-shadow: 0 6px 14px rgba(15,23,42,0.14); }
+    .avatar-strip .avatar-frame img { border-radius: 18px; }
+    .avatar-strip .av-overlay-head { font-size: 1.7em; top: -20px; }
+    .avatar-strip .avatar-pet-btn { font-size: 2.2em; min-width: 56px; min-height: 56px; background: var(--bg-soft); border: 2px solid var(--card-border); }
     .avatar-portrait-wrap { position: relative; display: inline-flex; align-items: flex-end; gap: 14px; }
     .avatar-frame {
       position: relative; width: 132px; height: 132px; border-radius: 28px; background: #FFFFFF;
@@ -441,17 +466,15 @@
     .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .match-col { display: flex; flex-direction: column; gap: 8px; }
     .match-item {
-      background: #FFFFFF; border: 2px solid #CBD5E1; border-radius: 12px; padding: 10px 8px;
-      font-weight: 700; font-size: 0.86em; cursor: pointer; text-align: left;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 54px;
+      background: #FFFFFF; border: 2px solid #CBD5E1; border-radius: 12px; padding: 12px 10px;
+      font-weight: 800; font-size: 0.96em; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 58px;
     }
     .match-item.selected { border-color: var(--primary); background: var(--bg-soft); box-shadow: 0 0 0 2px var(--primary); }
     .match-item.wrong-flash { border-color: #DC2626; background: #FEE2E2; }
-    .match-pair-1 { background: #FCE7F3; border-color: #DB2777; }
-    .match-pair-2 { background: #DBEAFE; border-color: #2563EB; }
-    .match-pair-3 { background: #DCFCE7; border-color: #16A34A; }
-    .match-pair-4 { background: #FCE7F3; border-color: #BE185D; }
-    .match-pair-5 { background: #FEF3C7; border-color: #D97706; }
+    .match-pair-1, .match-pair-2, .match-pair-3, .match-pair-4, .match-pair-5, .match-pair-6 {
+      background: #DCFCE7; border-color: #15803D; color: #14532D;
+    }
 
     .cw-grid-wrap { display: flex; justify-content: center; margin: 12px 0; }
     .cw-grid { display: grid; gap: 4px; }
@@ -820,7 +843,7 @@
 
       <div id="login-step-liz" class="hidden">
         <img src="./avatar-liz.jpg" alt="Liz" width="76" height="76" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid #EC4899; margin-top:8px;" />
-        <h2 style="color:#6D28D9; margin-top:6px; font-size:1.25rem;">🦋 Senha Mágica da Liz</h2>
+        <h2 style="color:#9D174D; margin-top:6px; font-size:1.25rem;">🦋 Senha Mágica da Liz</h2>
         <p style="font-size:0.88rem; color:var(--text-muted);">Toque nos <strong>3 desenhinhos secretos</strong> na ordem!</p>
         <div id="liz-pin-display" class="pin-display-box" style="font-size:2em; letter-spacing:10px;">⬜ ⬜ ⬜</div>
         <div id="liz-emoji-pad" class="emoji-pad-grid"></div>
@@ -1335,6 +1358,7 @@
         lastDailyMissionDate: '',
         lastDailyReviewDate: '',
         lastDailyBoxDate: '',
+        lastWorldDate: {},
         dailyWorldDone: {},
         weeklyDaysDone: [],
         weeklyKey: getWeekKey(),
@@ -1403,6 +1427,7 @@
           lastDailyMissionDate: old.lastDailyMissionDate || '',
           lastDailyReviewDate: old.lastDailyReviewDate || '',
           lastDailyBoxDate: old.lastDailyBoxDate || '',
+          lastWorldDate: old.lastWorldDate && typeof old.lastWorldDate === 'object' ? old.lastWorldDate : {},
           dailyWorldDone: old.dailyWorldDone && typeof old.dailyWorldDone === 'object' ? old.dailyWorldDone : {},
           weeklyKey: curWeek,
           weeklyDaysDone: sameWeek && Array.isArray(old.weeklyDaysDone) ? old.weeklyDaysDone : [],
@@ -1542,20 +1567,45 @@
       return Boolean(prof.dailyWorldDone && prof.dailyWorldDone[today] && prof.dailyWorldDone[today][worldId]);
     }
 
-    function pickDailyMissionV9(prof) {
+    function pickDailyMissionQueue(prof) {
+      const today = getTodayStr();
+      const now = Date.now();
       const age = calcAgeFromDOB(prof.birthDate);
       const expectedLvl = getExpectedLevelForAge(age);
-      // Prioriza mundos abaixo do nível esperado da idade; depois equilibra os 6 mundos
+      const lastWorldDate = prof.lastWorldDate || {};
+      const lStatus = prof.lessonStatus || {};
+      const maxPerDay = isYoungProfile() ? 2 : 3; // Ester: 3 matérias/dia (fecha as 7 em <=3 dias!); Liz: 2/dia
+
       const candidates = WORLDS_V9.map(w => {
-        const next = getNextUnlockedLessonInWorld(prof, w.id);
+        const wLessons = getWorldLessons(w.id);
+        const nextNew = getNextUnlockedLessonInWorld(prof, w.id);
+        const dueReview = wLessons.find(l => {
+          const st = lStatus[l.id];
+          return st && (st.status === 'red' || (st.nextReviewAt && st.nextReviewAt <= now));
+        });
+        const lesson = dueReview || nextNew || wLessons[0];
         const curLvl = getCurrentWorldLevel(prof, w.id);
         const belowExpected = curLvl < expectedLvl ? 0 : 1;
-        const doneCount = getWorldLessons(w.id).filter(l => isLessonCompleted(prof, l.id)).length;
-        return { world: w, lesson: next, belowExpected, doneCount };
+        const doneCount = wLessons.filter(l => isLessonCompleted(prof, l.id)).length;
+        const lastD = lastWorldDate[w.id] || '';
+        const daysSince = lastD ? daysBetweenDates(lastD, today) : 99;
+        const doneToday = Boolean((prof.dailyWorldDone?.[today] || {})[w.id]);
+        return { world: w, lesson, isSrs: Boolean(dueReview), belowExpected, doneCount, daysSince, doneToday };
       }).filter(c => c.lesson);
 
-      candidates.sort((a, b) => (a.belowExpected - b.belowExpected) || (a.doneCount - b.doneCount));
-      return candidates[0] || null;
+      candidates.sort((a, b) =>
+        (a.doneToday - b.doneToday) ||
+        ((a.daysSince >= 3 ? 0 : 1) - (b.daysSince >= 3 ? 0 : 1)) ||
+        ((a.isSrs ? 0 : 1) - (b.isSrs ? 0 : 1)) ||
+        (b.daysSince - a.daysSince) ||
+        (a.belowExpected - b.belowExpected) ||
+        (a.doneCount - b.doneCount)
+      );
+      return candidates.slice(0, maxPerDay);
+    }
+
+    function pickDailyMissionV9(prof) {
+      return pickDailyMissionQueue(prof)[0] || null;
     }
 
     /* ==================== VOZ NEURAL (PT / EN / ES + MODO TARTARUGA 0 TOKENS!) ==================== */
@@ -1714,6 +1764,34 @@
       setTimeout(() => window.speechSynthesis.speak(u), 35);
     }
 
+    function guessSpeechLang(text, worldId, explicitLang) {
+      if (explicitLang) return normalizeLang(explicitLang);
+      const t = String(text || '').trim();
+      if (!t) return 'pt-BR';
+      if (/[áéíóúâêôãõçÁÉÍÓÚÂÊÔÃÕÇ]/.test(t)) return (worldId === 'espanhol' && /[ñ¿¡]/i.test(t)) ? 'es-ES' : 'pt-BR';
+      if (worldId === 'espanhol') return 'es-ES';
+      if (worldId === 'ingles' || worldId === 'exam') {
+        const ptWords = /\b(o|a|os|as|um|uma|de|do|da|em|no|na|com|para|que|qual|como|onde|é|são|sim|não|vermelho|azul|amarelo|verde|maçã|cachorro|gato)\b/i;
+        if (!ptWords.test(t) && /[a-zA-Z]{2,}/.test(t)) return 'en-US';
+      }
+      return 'pt-BR';
+    }
+
+    function speakUtteranceAsync(txt, lang, rate) {
+      return new Promise(res => {
+        if (!('speechSynthesis' in window) || !txt) { setTimeout(res, 600); return; }
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = normalizeLang(lang);
+        u.rate = rate || (globalTurtleMode ? 0.68 : (isYoungProfile() ? 0.82 : 0.92));
+        const v = pickBestVoice(u.lang);
+        if (v) u.voice = v;
+        u.onend = res;
+        u.onerror = res;
+        window.speechSynthesis.speak(u);
+        activeSpeechFallbackTimer = setTimeout(res, Math.max(2500, txt.length * 95));
+      });
+    }
+
     async function speakText(text, lang = 'en-US', btnEl = null, customRate = null) {
       const cleanText = stripEmojisForSpeech(text);
       if (!cleanText) return;
@@ -1723,6 +1801,28 @@
       if (btnEl) activeSpeechBtn = btnEl;
 
       const normLang = normalizeLang(lang);
+      const worldId = activeSession?.lesson?.world || '';
+      const foreignLang = worldId === 'espanhol' ? 'es-ES' : 'en-US';
+
+      // Divide frases bilíngues com aspas (ex.: 'Como se diz "Apple" em português?') para nunca ler inglês com voz PT!
+      if (normLang === 'pt-BR' && /"([^"]{2,45})"/.test(cleanText)) {
+        const parts = cleanText.split(/("[^"]{2,45}")/g).filter(Boolean);
+        const hasForeignQuote = parts.some(p => p.startsWith('"') && !/[áéíóúâêôãõç]/i.test(p) && /[a-zA-Z]{2,}/.test(p));
+        if (hasForeignQuote) {
+          if (btnEl) { btnEl.classList.add('speaking'); btnEl.textContent = '🔊 Falando...'; }
+          for (const part of parts) {
+            if (mySeq !== speechRequestSeq) return;
+            const isQ = part.startsWith('"') && part.endsWith('"');
+            const chunk = part.replace(/^"|"$/g, '').trim();
+            if (!chunk) continue;
+            const chunkLang = isQ ? guessSpeechLang(chunk, worldId || 'ingles') : 'pt-BR';
+            await speakUtteranceAsync(chunk, chunkLang === 'pt-BR' && isQ ? foreignLang : chunkLang, customRate);
+          }
+          if (mySeq === speechRequestSeq && btnEl) restoreSpeechButton(btnEl);
+          return;
+        }
+      }
+
       const cacheKey = `${normLang}|${cleanText.toLowerCase()}`;
       const playbackRate = customRate
         ? Math.max(0.65, Math.min(1.0, customRate))
@@ -1794,19 +1894,16 @@
         if (mySeq !== speechRequestSeq) break;
         cards.forEach(c => c.classList.remove('speaking-now'));
         if (cards[i]) cards[i].classList.add('speaking-now');
-        const txt = `Opção ${i + 1}: ${stripEmojisForSpeech(items[i])}`;
-        await new Promise(res => {
-          if (!('speechSynthesis' in window)) { setTimeout(res, 1100); return; }
-          const u = new SpeechSynthesisUtterance(txt);
-          u.lang = 'pt-BR';
-          u.rate = globalTurtleMode ? 0.68 : 0.84;
-          const v = pickBestVoice('pt-BR');
-          if (v) u.voice = v;
-          u.onend = res;
-          u.onerror = res;
-          window.speechSynthesis.speak(u);
-          window._seqHighlightTimer = setTimeout(res, 4200);
-        });
+        const it = typeof items[i] === 'object' ? items[i] : { text: items[i], lang: 'pt-BR' };
+        const txt = stripEmojisForSpeech(it.text);
+        const itLang = normalizeLang(it.lang || 'pt-BR');
+        if (itLang === 'pt-BR') {
+          await speakUtteranceAsync(`Opção ${i + 1}: ${txt}`, 'pt-BR', globalTurtleMode ? 0.68 : 0.84);
+        } else {
+          await speakUtteranceAsync(`Opção ${i + 1}:`, 'pt-BR', globalTurtleMode ? 0.72 : 0.88);
+          if (mySeq !== speechRequestSeq) break;
+          await speakUtteranceAsync(txt, itLang, globalTurtleMode ? 0.68 : 0.84);
+        }
       }
       if (mySeq === speechRequestSeq) {
         cards.forEach(c => c.classList.remove('speaking-now'));
@@ -2181,7 +2278,9 @@
         : `${greet} ${health.msg}`;
       document.getElementById('hero-audio-btn').dataset.speak = heroSpeak;
 
-      const dailyPick = pickDailyMissionV9(prof);
+      const dailyQueue = pickDailyMissionQueue(prof);
+      const dailyPick = dailyQueue[0] || null;
+      const bundleBadges = dailyQueue.map(c => `${c.world.emoji} ${escapeHTML(c.world.shortTitle)}${c.isSrs ? ' 🔁' : ''}`).join(' • ');
 
       // 2A) CARTÃO GIGANTE EXCLUSIVO DA LIZ (ACIMA DA DOBRA — 1 ÚNICO BOTÃO PULSANTE!)
       const lizCtaEl = document.getElementById('liz-primary-cta');
@@ -2190,7 +2289,7 @@
         todayHubEl.classList.add('hidden');
         lizCtaEl.classList.remove('hidden');
         const nextAction = !missionDone
-          ? { emoji: dailyPick?.lesson?.emoji || '🌟', label: '▶️ BRINCAR AGORA!', sub: `${dailyPick?.world?.emoji || ''} ${dailyPick?.world?.shortTitle || 'Missão'} (+15 ⭐)`, fn: 'startDailyMissionNow()', speak: `Vamos brincar de ${dailyPick?.world?.shortTitle || 'aprender'}! Toque no botão amarelo grande!` }
+          ? { emoji: dailyPick?.lesson?.emoji || '🌟', label: '▶️ BRINCAR AGORA!', sub: `${dailyQueue.map(c => c.world.emoji + ' ' + c.world.shortTitle).join(' + ')} (+15 ⭐/aula)`, fn: 'startDailyMissionNow()', speak: `Vamos brincar de ${dailyPick?.world?.shortTitle || 'aprender'}! Toque no botão amarelo grande!` }
           : (!reviewDone
             ? { emoji: '⚡', label: '▶️ REVISÃO DIVERTIDA!', sub: 'Joguinho rápido com figuras (+20 ⭐)', fn: 'startDailyReviewNow()', speak: 'Agora vamos fazer a revisão divertida com figuras! Toque no botão amarelo!' }
             : { emoji: '🎉', label: '🎮 ABRIR JOGUINHOS!', sub: 'Meta de hoje completa! 2 de 2 ⭐', fn: 'openGamesHub()', speak: 'Parabéns! Você terminou tudo hoje! Toque no botão amarelo para abrir os joguinhos!' });
@@ -2224,8 +2323,8 @@
                 <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
                   <span style="font-size:2em;">${dailyPick?.lesson?.emoji || '⭐'}</span>
                   <div>
-                    <strong style="display:block; line-height:1.2;">${escapeHTML(dailyPick?.lesson?.title || 'Missão Especial')}</strong>
-                    <span style="font-size:0.78em; color:var(--text-muted);">${dailyPick?.world?.emoji || ''} ${escapeHTML(dailyPick?.world?.shortTitle || '')}</span>
+                    <strong style="display:block; line-height:1.2;">Ciclo de Hoje (${dailyQueue.length} matérias • máx 3 dias)</strong>
+                    <span style="font-size:0.82rem; color:var(--text-muted);">${bundleBadges}</span>
                   </div>
                 </div>
               </div>
@@ -2737,9 +2836,9 @@
       const houseObjs = (av.house || []).map(id => SHOP_CATALOG.find(i => i.id === id)).filter(Boolean);
 
       const propsHTML = houseObjs.map(it => `
-        <button type="button" class="room-prop-btn" onclick="speakText('${escapeHTML(it.sound)}','pt-BR'); lastRoomMessage='${escapeHTML(it.emoji + ' ' + it.name + ': ' + it.sound)}'; renderRoomView();">
-          <span style="font-size:1.9em;">${it.emoji}</span>
-          <span style="font-size:0.76rem; font-weight:800;">${escapeHTML(it.name)}</span>
+        <button type="button" class="room-prop-btn" aria-label="Ouvir ${escapeHTML(it.name)}" onclick="speakText('${escapeHTML(it.sound)}','pt-BR'); lastRoomMessage='${escapeHTML(it.emoji + ' ' + it.name + ': ' + it.sound)}'; renderRoomView();">
+          <span style="font-size:1.4em;">${it.emoji}</span>
+          <span style="font-size:0.78rem; font-weight:800;">${escapeHTML(it.name)}</span>
         </button>
       `).join('');
 
@@ -2782,22 +2881,27 @@
 
       const stageBgStyle = worldObj?.bgImg ? `background-image:url('${worldObj.bgImg}');` : `background:${worldObj?.bgCss || '#FFFBF2'};`;
       document.getElementById('room-content').innerHTML = `
-        <div class="studio-stage has-world-bg" style="${stageBgStyle}">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; width:100%; font-size:0.8rem; font-weight:900; background:rgba(255,255,255,0.92); color:#1E293B; padding:6px 10px; border-radius:999px;">
-            <span>${worldObj ? worldObj.emoji + ' ' + escapeHTML(worldObj.name) : '🏠 Quarto'}${previewObj ? ' (👀 Prévia)' : ''}</span>
-            <span>🛋️ Objetos: ${(av.house || []).length}/6 • ${health.hearts}</span>
-          </div>
-          <div class="house-props-grid">${propsHTML}</div>
-          <div class="avatar-portrait-wrap">
+        <div class="world-view-stage" style="${stageBgStyle}" role="img" aria-label="Cenário: ${escapeHTML(worldObj ? worldObj.name : 'Quarto')}">
+          <span class="world-view-chip">${worldObj ? worldObj.emoji + ' ' + escapeHTML(worldObj.name) : '🏠 Quarto'}${previewObj ? ' • 👀 Prévia' : ''}</span>
+        </div>
+
+        <div class="avatar-strip">
+          <div class="avatar-strip-main">
             <button type="button" class="avatar-frame" aria-label="Ouvir avatar ${escapeHTML(prof.name)}" onclick="speakText('Oi! Eu sou a ${escapeHTML(prof.name)}! ${escapeHTML(health.mood)}', 'pt-BR')">
-              <img src="${meta.avatarImg}" alt="${escapeHTML(prof.name)}" width="132" height="132" />
-              ${headObj && !headObj.starter ? `<span class="av-overlay-head">${headObj.emoji}</span>` : `<span class="av-overlay-head">${headObj ? headObj.emoji : ''}</span>`}
+              <img src="${meta.avatarImg}" alt="${escapeHTML(prof.name)}" width="88" height="88" />
+              ${headObj ? `<span class="av-overlay-head">${headObj.emoji}</span>` : ''}
               ${hairObj && !hairObj.starter ? `<span class="av-overlay-hair">${hairObj.emoji}</span>` : ''}
               ${makeupObj && !makeupObj.starter ? `<span class="av-overlay-makeup">${makeupObj.emoji}</span>` : ''}
               ${outfitObj && !outfitObj.starter ? `<span class="av-overlay-outfit">${outfitObj.emoji}</span>` : ''}
             </button>
             ${petObj ? `<button type="button" class="avatar-pet-btn" aria-label="Ouvir mascote ${escapeHTML(petObj.name)}" onclick="speakText('${escapeHTML(petObj.sound)}','pt-BR')">${petObj.emoji}</button>` : ''}
+            <div class="avatar-strip-info">
+              <strong>${escapeHTML(prof.name)}</strong>
+              <span>${health.hearts}</span>
+              <span>🛋️ Objetos: ${(av.house || []).length}/6</span>
+            </div>
           </div>
+          ${propsHTML ? `<div class="house-props-grid">${propsHTML}</div>` : ''}
           <div class="room-speech-bubble">${escapeHTML(lastRoomMessage || `✨ Toque na ${prof.name}, no pet ou nos objetos da casinha!`)}</div>
         </div>
 
@@ -2819,11 +2923,21 @@
     }
 
     /* ==================== ENGINE DE AULA MINIMALISTA + ANTI-CHUTE + REVISÃO + SIMULADO ==================== */
-    function startDailyMissionNow() {
+    function startDailyMissionNow(startIdx = 0) {
       const prof = state.profiles[state.activeProfile];
-      if (prof.lastDailyMissionDate === getTodayStr()) { showToast('✅ Missão do Dia já concluída! Explore os 6 Mundos!'); return; }
-      const pick = pickDailyMissionV9(prof);
-      if (pick && pick.lesson) startLesson(pick.lesson.id, 'dailyMission');
+      if (prof.lastDailyMissionDate === getTodayStr()) { showToast('✅ Missão do Dia já concluída! Explore os 7 Mundos!'); return; }
+      const queue = pickDailyMissionQueue(prof).filter(c => !c.doneToday);
+      const list = queue.length ? queue : pickDailyMissionQueue(prof);
+      const idx = Math.min(startIdx, Math.max(0, list.length - 1));
+      const pick = list[idx];
+      if (pick && pick.lesson) {
+        startLesson(pick.lesson.id, 'dailyMission');
+        if (activeSession) {
+          activeSession.dailyQueue = list.map(c => ({ lessonId: c.lesson.id, worldTitle: c.world.shortTitle, emoji: c.world.emoji }));
+          activeSession.dailyQueueIdx = idx;
+          activeSession.dailyQueueTotal = list.length;
+        }
+      }
     }
 
     function startInfluxExamTrainer() {
@@ -3187,18 +3301,23 @@
       } else if (s === 3) {
         const q = activeSession.quizList[activeSession.quizIndex];
         if (!q) { activeSession.step = 4; renderSessionStep(); return; }
-        const optsSpeakList = q.shuffledOptions.map(o => o.pt || o.speak || o.text);
+        const wId = activeSession.lesson?.world || '';
+        const optsSpeakList = q.shuffledOptions.map(o => ({
+          text: o.pt || o.speak || o.text,
+          lang: o.pt ? 'pt-BR' : guessSpeechLang(o.speak || o.text, wId, o.lang)
+        }));
         const optsHTML = q.shuffledOptions.map((opt, idx) => {
           let cls = 'option-btn';
           if (q.answered && opt.text === q.correctText) cls += ' correct';
           else if (!q.answered && q.selectedText === opt.text && opt.text !== q.correctText) cls += ' wrong';
+          const optLang = guessSpeechLang(opt.speak || opt.text, wId, opt.lang);
           return `
             <div class="option-row">
               <button type="button" class="${cls}" ${q.answered ? 'disabled' : ''} onclick="answerUnifiedQuestion(${idx})">
                 <div>${escapeHTML(opt.text)}</div>
-                ${(q.answered && opt.pt) ? `<div style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">${escapeHTML(opt.pt)}</div>` : ''}
+                ${(q.answered && opt.pt) ? `<div style="font-size:0.84rem; font-weight:600; color:var(--text-muted);">${escapeHTML(opt.pt)}</div>` : ''}
               </button>
-              <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir opção ${idx + 1}" data-speak="${escapeHTML(opt.speak || opt.text)}" data-lang="${escapeHTML(opt.lang || 'pt-BR')}">🔊</button>
+              <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir opção ${idx + 1}" data-speak="${escapeHTML(opt.speak || opt.text)}" data-lang="${escapeHTML(optLang)}">🔊</button>
             </div>
           `;
         }).join('');
@@ -3258,9 +3377,14 @@
         const examList = typeof EXAM_TRACK_V10 !== 'undefined' ? EXAM_TRACK_V10 : [];
         const curExamIdx = l.world === 'exam' ? examList.findIndex(x => x.id === l.id) : -1;
         const nextExam = (curExamIdx >= 0 && curExamIdx + 1 < examList.length) ? examList[curExamIdx + 1] : null;
+        const nextBundleItem = (activeSession.source === 'dailyMission' && Array.isArray(activeSession.dailyQueue) && (activeSession.dailyQueueIdx + 1) < activeSession.dailyQueue.length)
+          ? activeSession.dailyQueue[activeSession.dailyQueueIdx + 1]
+          : null;
         const celebBtn = nextExam
           ? `<button type="button" class="btn-primary btn-pulse" style="min-height:50px;" onclick="startLesson('${escapeHTML(nextExam.id)}', 'exam')">🚀 Próxima Etapa da Prova (${curExamIdx + 2}/${examList.length}) →</button>`
-          : `<button type="button" class="btn-primary btn-pulse" style="min-height:50px;" onclick="${l.world === 'exam' ? 'openExamTrackView()' : 'showHomeView()'}">${l.world === 'exam' ? '🏆 Ver Trilha da Prova' : '🏠 Continuar no Início'}</button>`;
+          : (nextBundleItem
+            ? `<button type="button" class="btn-primary btn-pulse" style="min-height:50px;" onclick="startDailyMissionNow(0)">➡️ Próxima Matéria (${activeSession.dailyQueueIdx + 2}/${activeSession.dailyQueueTotal}): ${nextBundleItem.emoji} ${escapeHTML(nextBundleItem.worldTitle)} →</button>`
+            : `<button type="button" class="btn-primary btn-pulse" style="min-height:50px;" onclick="${l.world === 'exam' ? 'openExamTrackView()' : 'showHomeView()'}">${l.world === 'exam' ? '🏆 Ver Trilha da Prova' : '🏠 Continuar no Início'}</button>`);
         container.innerHTML = `
           <div class="celebration-card">
             <div class="celebration-icon">🎉⭐🏆</div>
@@ -3393,10 +3517,15 @@
       prof.lessonStatus[l.id] = { status: st, nextReviewAt: Date.now() + days * DAY_MS };
 
       if (!prof.completedLessonIds.includes(l.id)) prof.completedLessonIds.push(l.id);
-      if (activeSession.source === 'dailyMission') prof.lastDailyMissionDate = today;
-      else if (l.world !== 'exam') {
+      if (!prof.lastWorldDate) prof.lastWorldDate = {};
+      if (l.world !== 'exam') {
+        prof.lastWorldDate[l.world] = today;
         if (!prof.dailyWorldDone[today]) prof.dailyWorldDone[today] = {};
         prof.dailyWorldDone[today][l.world] = true;
+      }
+      if (activeSession.source === 'dailyMission') {
+        const hasMoreInBundle = Array.isArray(activeSession.dailyQueue) && (activeSession.dailyQueueIdx + 1) < activeSession.dailyQueue.length;
+        if (!hasMoreInBundle) prof.lastDailyMissionDate = today;
       }
 
       prof.stars += earned;
@@ -3963,6 +4092,11 @@
       const deck = shuffleArray(pool).slice(0, isLiz ? 8 : 10);
       gameState = { mode: 'flipCards', cat, queue: deck, total: deck.length, mastered: 0, flipped: false, completed: false };
       renderGamesView();
+      if (isLiz && deck.length) {
+        const cur = deck[0];
+        const langName = cur.lang === 'es-ES' ? 'Espanhol' : 'Inglês';
+        speakText(`Como se diz ${cur.pt} em ${langName}?`, 'pt-BR');
+      }
     }
     function toggleFlipCard() {
       if (gameState.completed || !gameState.queue.length) return;
@@ -3971,12 +4105,18 @@
       renderGamesView();
     }
     function rateFlipCard(knew) {
+      const isLiz = isYoungProfile();
       const cur = gameState.queue.shift();
       if (knew) { gameState.mastered++; addStars(2, false); }
       else { recordMistake({ id: cur.id, en: cur.target, pt: cur.pt, emoji: cur.emoji }); gameState.queue.push(cur); }
       gameState.flipped = false;
       if (!gameState.queue.length) { gameState.completed = true; addStars(8, true); }
       renderGamesView();
+      if (isLiz && !gameState.completed && gameState.queue.length) {
+        const nxt = gameState.queue[0];
+        const langName = nxt.lang === 'es-ES' ? 'Espanhol' : 'Inglês';
+        speakText(`Como se diz ${nxt.pt} em ${langName}?`, 'pt-BR');
+      }
     }
     function renderFlipCards(content, navTitle, isLiz) {
       navTitle.textContent = `🔄 Flashcards (${gameState.mastered}/${gameState.total})`;
@@ -3985,7 +4125,13 @@
         return;
       }
       const cur = gameState.queue[0];
-      const flag = cur.lang === 'es-ES' ? '🇪🇸' : '🇺🇸';
+      const isEs = cur.lang === 'es-ES';
+      const flag = isEs ? '🇪🇸' : '🇺🇸';
+      const langName = isEs ? 'Espanhol' : 'Inglês';
+      const langBadgeStyle = isEs
+        ? 'background:#FEF3C7; color:#92400E; border:2px solid #F59E0B;'
+        : 'background:#DBEAFE; color:#1E40AF; border:2px solid #3B82F6;';
+      const frontPrompt = `Como se diz ${cur.pt} em ${langName}?`;
       const tabs = !isLiz ? `
         <div class="mode-tabs">
           <button type="button" class="mode-tab ${gameState.cat === 'all' ? 'active' : ''}" onclick="startFlipCardsGame('all')">✨ Tudo</button>
@@ -4000,14 +4146,16 @@
           <div class="flip-card" onclick="toggleFlipCard()">
             <div class="flip-inner ${gameState.flipped ? 'flipped' : ''}">
               <div class="flip-face flip-front">
-                <span style="font-size:2.8em;">${cur.emoji}</span>
-                <strong style="font-size:1.15em;">"${escapeHTML(cur.pt)}"</strong>
-                <button type="button" class="audio-btn audio-btn-mini pt-btn" data-speak="${escapeHTML(cur.pt)}" data-lang="pt-BR">🇧🇷 Ouvir em Português</button>
+                <span style="padding:4px 12px; border-radius:999px; font-weight:900; font-size:0.86em; ${langBadgeStyle}">${flag} Fale em ${langName.toUpperCase()}!</span>
+                <span style="font-size:2.6em;">${cur.emoji}</span>
+                <strong style="font-size:1.18em;">"${escapeHTML(cur.pt)}"</strong>
+                <button type="button" class="audio-btn audio-btn-mini pt-btn" data-speak="${escapeHTML(frontPrompt)}" data-lang="pt-BR">🔊 Ouvir Pergunta</button>
               </div>
               <div class="flip-face flip-back">
-                <span style="font-size:2.3em;">${cur.emoji}</span>
-                <strong style="font-size:1.25em; color:#065F46;">${escapeHTML(cur.target)}</strong>
-                <span style="font-size:0.88em; color:var(--text-muted);">${escapeHTML(cur.pt)}</span>
+                <span style="padding:3px 10px; border-radius:999px; font-weight:900; font-size:0.8em; ${langBadgeStyle}">${flag} ${langName}</span>
+                <span style="font-size:2.2em;">${cur.emoji}</span>
+                <strong style="font-size:1.25em; color:#14532D;">${escapeHTML(cur.target)}</strong>
+                <span style="font-size:0.9em; color:var(--text-muted);">${escapeHTML(cur.pt)}</span>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
                   <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(cur.target)}" data-lang="${cur.lang}">${flag} Ouvir</button>
                   <button type="button" class="audio-btn audio-btn-mini turtle" data-speak="${escapeHTML(cur.target)}" data-lang="${cur.lang}" data-rate="0.68">🐢 Devagar</button>
@@ -4056,8 +4204,8 @@
       navTitle.textContent = `🔗 ${gameState.title}`;
       content.innerHTML = `
         <div class="match-columns">
-          <div class="match-col">${gameState.left.map(it => { const p = gameState.matched[it.id]; return `<button type="button" class="match-item ${p ? 'match-pair-' + p : (gameState.selLeft === it.id ? 'selected' : '')}" onclick="selMatchL('${it.id}')"><span>${escapeHTML(it.label)}</span>${it.speak && !p ? `<span class="audio-btn audio-btn-mini" data-speak="${escapeHTML(it.speak)}" data-lang="${it.lang}">🔊</span>` : ''}</button>`; }).join('')}</div>
-          <div class="match-col">${gameState.right.map(it => { const p = gameState.matched[it.id]; return `<button type="button" class="match-item ${p ? 'match-pair-' + p : (gameState.wrongRight === it.id ? 'wrong-flash' : '')}" onclick="selMatchR('${it.id}')"><span>${escapeHTML(it.label)}</span>${it.speak && !p ? `<span class="audio-btn audio-btn-mini pt-btn" data-speak="${escapeHTML(it.speak)}" data-lang="${it.lang}">🔊</span>` : ''}</button>`; }).join('')}</div>
+          <div class="match-col">${gameState.left.map(it => { const p = gameState.matched[it.id]; return `<button type="button" class="match-item ${p ? 'match-pair-' + p : (gameState.selLeft === it.id ? 'selected' : '')}" onclick="selMatchL('${it.id}')"><span>${p ? '✅ ' : ''}${escapeHTML(it.label)}</span>${it.speak && !p ? `<span class="audio-btn audio-btn-mini" data-speak="${escapeHTML(it.speak)}" data-lang="${it.lang}">🔊</span>` : ''}</button>`; }).join('')}</div>
+          <div class="match-col">${gameState.right.map(it => { const p = gameState.matched[it.id]; return `<button type="button" class="match-item ${p ? 'match-pair-' + p : (gameState.wrongRight === it.id ? 'wrong-flash' : '')}" onclick="selMatchR('${it.id}')"><span>${p ? '✅ ' : ''}${escapeHTML(it.label)}</span>${it.speak && !p ? `<span class="audio-btn audio-btn-mini pt-btn" data-speak="${escapeHTML(it.speak)}" data-lang="${it.lang}">🔊</span>` : ''}</button>`; }).join('')}</div>
         </div>
         ${gameState.completed ? `<div class="lab-feedback ok" style="margin-top:12px;">🎉 Perfeito! (+10 ⭐)</div>` : ''}
         <button type="button" class="btn-primary" style="margin-top:12px;" onclick="startMatchPairsGame(${gameState.deckIdx + 1})">🔄 Próximo Tema (${((gameState.deckIdx + 1) % gameState.totalDecks) + 1}/${gameState.totalDecks})</button>
