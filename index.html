@@ -1911,6 +1911,31 @@
       }
     }
 
+    async function speakQuestionThenOptions(qText, qLang, worldId, triggerBtn) {
+      stopAllSpeech();
+      const mySeq = ++speechRequestSeq;
+      const cleanQ = stripEmojisForSpeech(qText);
+      const normLang = normalizeLang(qLang || 'pt-BR');
+      const foreignLang = worldId === 'espanhol' ? 'es-ES' : 'en-US';
+      if (cleanQ) {
+        if (normLang === 'pt-BR' && /"([^"]{2,45})"/.test(cleanQ)) {
+          const parts = cleanQ.split(/("[^"]{2,45}")/g).filter(Boolean);
+          for (const part of parts) {
+            if (mySeq !== speechRequestSeq) return;
+            const isQ = part.startsWith('"') && part.endsWith('"');
+            const chunk = part.replace(/^"|"$/g, '').trim();
+            if (!chunk) continue;
+            const chunkLang = isQ ? guessSpeechLang(chunk, worldId || 'ingles') : 'pt-BR';
+            await speakUtteranceAsync(chunk, chunkLang === 'pt-BR' && isQ ? foreignLang : chunkLang, globalTurtleMode ? 0.68 : 0.84);
+          }
+        } else {
+          await speakUtteranceAsync(cleanQ, normLang, globalTurtleMode ? 0.68 : 0.84);
+        }
+      }
+      if (mySeq !== speechRequestSeq) return;
+      if (triggerBtn) speakOptionsSequentially(triggerBtn);
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (document.getElementById('exit-confirm-modal')?.classList.contains('open')) closeExitConfirmModal();
@@ -3193,18 +3218,23 @@
         bar.style.width = `${Math.round(((activeSession.index + (q.answered ? 1 : 0)) / total) * 100)}%`;
         helpBox.textContent = 'Ouça a pergunta e escolha a resposta certa! Se não souber, toque em "🤷 Ainda não sei" para aprender sem chutar.';
 
+        const wId = q.worldId || '';
+        const optsSpeakList = q.shuffledOptions.map(o => ({
+          text: o.pt || o.speak || o.text,
+          lang: o.pt ? 'pt-BR' : guessSpeechLang(o.speak || o.text, wId, o.lang)
+        }));
         const optsHTML = q.shuffledOptions.map((opt, idx) => {
           let cls = 'option-btn';
           if (q.answered && opt.text === q.correctText) cls += ' correct';
           else if (!q.answered && q.selectedText === opt.text && opt.text !== q.correctText) cls += ' wrong';
-          const optLang = opt.lang || 'pt-BR';
+          const optLang = guessSpeechLang(opt.speak || opt.text, wId, opt.lang);
           return `
             <div class="option-row">
               <button type="button" class="${cls}" ${q.answered ? 'disabled' : ''} onclick="answerUnifiedQuestion(${idx})">
                 <div>${escapeHTML(opt.text)}</div>
-                ${(q.answered && opt.pt) ? `<div style="font-size:0.78em; font-weight:600; color:var(--text-muted);">${escapeHTML(opt.pt)}</div>` : ''}
+                ${(q.answered && opt.pt) ? `<div style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">${escapeHTML(opt.pt)}</div>` : ''}
               </button>
-              <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(opt.speak || opt.text)}" data-lang="${escapeHTML(optLang)}">🔊</button>
+              <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir opção ${idx + 1}" data-speak="${escapeHTML(opt.speak || opt.text)}" data-lang="${escapeHTML(optLang)}">🔊</button>
             </div>
           `;
         }).join('');
@@ -3216,7 +3246,10 @@
           </div>
           ${q.sceneHTML || ''}
           <p style="font-weight:800; font-size:1.1em; margin-bottom:10px;">${escapeHTML(q.q)}</p>
-          <div style="margin-bottom:12px;">${renderAudioPair(q.q, q.qLang || 'pt-BR', '🔊 Ouvir Pergunta')}</div>
+          <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            ${renderAudioPair(q.q, q.qLang || 'pt-BR', '🔊 Ouvir Pergunta')}
+            ${isLiz ? `<button id="auto-speak-opts-btn" type="button" class="audio-btn audio-btn-mini turtle" data-speak-options="${escapeHTML(JSON.stringify(optsSpeakList))}">🔊 Ouvir Opções</button>` : ''}
+          </div>
           <div>${optsHTML}</div>
           ${!q.answered ? `
             <div style="margin-top:6px; text-align:center;">
@@ -3233,7 +3266,7 @@
             <button type="button" class="btn-primary btn-pulse" style="width:100%; margin-top:14px;" onclick="nextUnifiedQuestion()">${activeSession.index + 1 < total ? 'Continuar →' : '🏆 Ver Resultado!'}</button>
           `}
         `;
-        if (isLiz && !q.answered && q.wrongTries === 0) speakText(q.q, q.qLang || 'pt-BR');
+        if (isLiz && !q.answered && q.wrongTries === 0) speakQuestionThenOptions(q.q, q.qLang || 'pt-BR', wId, document.getElementById('auto-speak-opts-btn'));
         return;
       }
 
@@ -3328,7 +3361,7 @@
           <p style="font-weight:800; font-size:1.08em; margin-bottom:10px;">${escapeHTML(q.q)}</p>
           <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             ${renderAudioPair(q.q, q.qLang || 'pt-BR', '🔊 Ouvir', false)}
-            ${isLiz ? `<button type="button" class="audio-btn audio-btn-mini turtle" data-speak-options="${escapeHTML(JSON.stringify(optsSpeakList))}">🔊 Ouvir Opções</button>` : ''}
+            ${isLiz ? `<button id="auto-speak-opts-btn" type="button" class="audio-btn audio-btn-mini turtle" data-speak-options="${escapeHTML(JSON.stringify(optsSpeakList))}">🔊 Ouvir Opções</button>` : ''}
           </div>
           <div>${optsHTML}</div>
           ${!q.answered ? `
@@ -3346,7 +3379,7 @@
             <button type="button" class="btn-primary btn-pulse" style="width:100%; min-height:50px; margin-top:14px;" onclick="nextUnifiedQuestion()">Continuar →</button>
           `}
         `;
-        if (isLiz && !q.answered && q.wrongTries === 0) speakText(q.q, q.qLang || 'pt-BR');
+        if (isLiz && !q.answered && q.wrongTries === 0) speakQuestionThenOptions(q.q, q.qLang || 'pt-BR', wId, document.getElementById('auto-speak-opts-btn'));
       } else if (s === 4) {
         container.innerHTML = isLiz
           ? `
