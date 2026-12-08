@@ -1,4 +1,4 @@
-const CACHE_NAME = 'think-and-play-v12.9';
+const CACHE_NAME = 'think-and-play-v13.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,16 @@ const CORE_ASSETS = [
   './avatar-liz.jpg',
   './avatar-demo.jpg'
 ];
+const WORLD_BG_ASSETS = [
+  './world-quarto.jpg',
+  './world-jardim.jpg',
+  './world-confeitaria.jpg',
+  './world-praia.jpg',
+  './world-floresta.jpg',
+  './world-castelo.jpg',
+  './world-espaco.jpg',
+  './world-beto-carrero.jpg'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,7 +36,10 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    ).then(() => {
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(WORLD_BG_ASSETS).catch(() => {}));
+      return self.clients.claim();
+    })
   );
 });
 

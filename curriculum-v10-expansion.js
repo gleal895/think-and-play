@@ -924,15 +924,13 @@ function buildYearExpansionLessonsV10(existingLessons) {
           },
           chunks: wid === 'ingles'
             ? [
-                { emoji: '🍓', target: "What's this? It's a strawberry.", lang: 'en-US', pt: 'O que é isto? É um morango.' },
-                { emoji: '🦊', target: "What are those? They're puppets.", lang: 'en-US', pt: 'O que são aqueles? São fantoches.' },
-                { emoji: '🚲', target: 'Do you have a bike? Yes, I do!', lang: 'en-US', pt: 'Você tem uma bicicleta? Sim, eu tenho!' }
+                { emoji: th.emoji, target: `Let's learn ${th.sub || th.title}!`, lang: 'en-US', pt: `Vamos aprender ${th.title}!` },
+                { emoji: '⭐', target: facts[0] ? `Month ${m}: ${th.title}.` : "Practice makes progress!", lang: 'en-US', pt: facts[0] || `Mês ${m}: ${th.title}.` }
               ]
             : (wid === 'espanhol'
               ? [
-                  { emoji: '👋', target: '¡Hola! ¿Cómo estás hoy?', lang: 'es-ES', pt: 'Oi! Como você está hoje?' },
-                  { emoji: '🍓', target: 'Me gustan mucho las frutas.', lang: 'es-ES', pt: 'Eu gosto muito de frutas.' },
-                  { emoji: '📚', target: 'Hay tres libros en mi mochila.', lang: 'es-ES', pt: 'Há três livros na minha mochila.' }
+                  { emoji: th.emoji, target: `¡Vamos a aprender sobre ${th.title}!`, lang: 'es-ES', pt: `Vamos aprender sobre ${th.title}!` },
+                  { emoji: '⭐', target: `Mes ${m}: ¡qué divertido es aprender!`, lang: 'es-ES', pt: facts[0] || `Mês ${m}: aprender é muito divertido!` }
                 ]
               : []),
           practice: practiceObj,

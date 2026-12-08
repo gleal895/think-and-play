@@ -12,7 +12,19 @@ const PHONICS_BANK = {
     { id: 'ph1-3', emoji: '⚽', q: 'Qual palavra rima com BOLA?', opts: ['🎒 Cola', '🐶 Cão', '🍎 Maçã'], ans: '🎒 Cola', why: 'Bola e cola terminam com "-ola"!' },
     { id: 'ph1-4', emoji: '🐝', q: 'Qual palavra rima com ABELHA?', opts: ['🐑 Ovelha', '🚗 Carro', '⭐ Estrela'], ans: '🐑 Ovelha', why: 'Abelha e ovelha terminam com "-elha"!' },
     { id: 'ph1-5', emoji: '🏠', q: 'Com qual letra começa a palavra CASA?', opts: ['Letra C', 'Letra M', 'Letra S'], ans: 'Letra C', why: 'CASA começa com a letra C!' },
-    { id: 'ph1-6', emoji: '🐘', q: 'Com qual vogal começa a palavra ELEFANTE?', opts: ['Letra E', 'Letra A', 'Letra U'], ans: 'Letra E', why: 'E-le-fan-te começa com a vogal E!' }
+    { id: 'ph1-6', emoji: '🐘', q: 'Com qual vogal começa a palavra ELEFANTE?', opts: ['Letra E', 'Letra A', 'Letra U'], ans: 'Letra E', why: 'E-le-fan-te começa com a vogal E!' },
+    { id: 'ph1-7', emoji: '🦷', q: 'Qual palavra rima com DENTE?', opts: ['🎁 Presente', '🍌 Banana', '🌙 Lua'], ans: '🎁 Presente', why: 'Dente e presente terminam com "-ente"!' },
+    { id: 'ph1-8', emoji: '🐔', q: 'Qual palavra rima com GALINHA?', opts: ['🍳 Cozinha', '📚 Livro', '🚌 Ônibus'], ans: '🍳 Cozinha', why: 'Galinha e cozinha terminam com "-inha"!' },
+    { id: 'ph1-9', emoji: '🦴', q: 'Qual palavra rima com OSSO?', opts: ['🍯 Poço', '🍓 Morango', '🌳 Árvore'], ans: '🍯 Poço', why: 'Osso e poço têm o mesmo som final!' },
+    { id: 'ph1-10', emoji: '⛵', q: 'Qual palavra rima com JANELA?', opts: ['🍲 Panela', '🐸 Sapo', '🎨 Tinta'], ans: '🍲 Panela', why: 'Janela e panela terminam com "-ela"!' },
+    { id: 'ph1-11', emoji: '☀️', q: 'Qual palavra rima com ANEL?', opts: ['🍯 Mel', '🍇 Uva', '🧸 Urso'], ans: '🍯 Mel', why: 'Anel e mel terminam com o som "-el"!' },
+    { id: 'ph1-12', emoji: '🦁', q: 'Qual palavra rima com LEÃO?', opts: ['🎈 Balão', '🧀 Queijo', '🚲 Bicicleta'], ans: '🎈 Balão', why: 'Leão e balão terminam com "-ão"!' },
+    { id: 'ph1-13', emoji: '🍇', q: 'Com qual vogal começa a palavra UVA?', opts: ['Letra U', 'Letra O', 'Letra I'], ans: 'Letra U', why: 'U-va começa com a vogal U!' },
+    { id: 'ph1-14', emoji: '⛪', q: 'Com qual vogal começa a palavra IGREJA?', opts: ['Letra I', 'Letra A', 'Letra E'], ans: 'Letra I', why: 'I-gre-ja começa com a vogal I!' },
+    { id: 'ph1-15', emoji: '👀', q: 'Com qual vogal começa a palavra OLHO?', opts: ['Letra O', 'Letra U', 'Letra A'], ans: 'Letra O', why: 'O-lho começa com a vogal O!' },
+    { id: 'ph1-16', emoji: '🍎', q: 'Com qual letra começa a palavra MAÇÃ?', opts: ['Letra M', 'Letra P', 'Letra B'], ans: 'Letra M', why: 'MA-ÇÃ começa com a letra M!' },
+    { id: 'ph1-17', emoji: '🐸', q: 'Quantas palmas (sílabas) tem a palavra SAPO?', opts: ['2 sílabas (sa-po)', '4 sílabas', '1 sílaba'], ans: '2 sílabas (sa-po)', why: 'Abrimos a boca duas vezes: SA - PO!' },
+    { id: 'ph1-18', emoji: '🦋', q: 'Quantas palmas (sílabas) tem BORBOLETA?', opts: ['4 sílabas (bor-bo-le-ta)', '2 sílabas', '6 sílabas'], ans: '4 sílabas (bor-bo-le-ta)', why: 'São 4 pedacinhos: bor - bo - le - ta!' }
   ],
   level2: [
     { id: 'ph2-1', emoji: '🔪', q: 'Se trocarmos o F pelo V na palavra FACA, qual palavra nasce?', opts: ['🐄 VACA', '🦆 PATO', '🏠 CASA'], ans: '🐄 VACA', why: 'F e V são parecidos na boca, mas trocando F por V nasce VACA!' },
@@ -23,19 +35,33 @@ const PHONICS_BANK = {
     { id: 'ph2-6', emoji: '🔑', q: 'Qual destas palavras tem o dígrafo CH?', opts: ['🌧️ Chuva', '🐝 Abelha', '🐟 Peixe'], ans: '🌧️ Chuva', why: 'Chu-va começa com o dígrafo CH!' },
     { id: 'ph2-7', emoji: '🐣', q: 'Qual destas palavras tem o dígrafo NH?', opts: ['🐔 Galinha', '🔑 Chave', '🚗 Carro'], ans: '🐔 Galinha', why: 'Ga-li-nha tem o dígrafo NH!' },
     { id: 'ph2-8', emoji: '❓', q: 'Qual frase usa a pontuação CERTA para fazer uma pergunta?', opts: ['Onde está meu livro?', 'Onde está meu livro.', 'Onde está meu livro!'], ans: 'Onde está meu livro?', why: 'Perguntas sempre terminam com ponto de interrogação (?)!' },
-    { id: 'ph2-9', emoji: '🎉', q: 'Qual sinal mostra alegria ou surpresa em "Que legal__"?', opts: ['Exclamação (!)', 'Interrogação (?)', 'Vírgula (,)'], ans: 'Exclamação (!)', why: 'O ponto de exclamação (!) expressa emoção e surpresa!' }
+    { id: 'ph2-9', emoji: '🎉', q: 'Qual sinal mostra alegria ou surpresa em "Que legal__"?', opts: ['Exclamação (!)', 'Interrogação (?)', 'Vírgula (,)'], ans: 'Exclamação (!)', why: 'O ponto de exclamação (!) expressa emoção e surpresa!' },
+    { id: 'ph2-10', emoji: '🥁', q: 'Qual palavra se escreve com M antes de P e B?', opts: ['🥁 Tambor', '🥁 Tanbor', '🥁 Tamdor'], ans: '🥁 Tambor', why: 'Antes de P e B usamos sempre a letra M (tam-bor)!' },
+    { id: 'ph2-11', emoji: '🌧️', q: 'Qual palavra está escrita certa com M antes de P?', opts: ['⛺ Acampar', '⛺ Acanpar', '⛺ Acampah'], ans: '⛺ Acampar', why: 'Antes de P usamos M: a-cam-par!' },
+    { id: 'ph2-12', emoji: '🧶', q: 'Se trocarmos o C pelo G em COLA, qual palavra nasce?', opts: ['⚽ GOLA', '🎒 BOLA', '🌳 MOLA'], ans: '⚽ GOLA', why: 'Trocando C por G em COLA formamos GOLA!' },
+    { id: 'ph2-13', emoji: '🌊', q: 'Qual palavra tem a sílaba mais forte (tônica) no FINAL?', opts: ['☕ Café', '🏠 Casa', '🌸 Rosa'], ans: '☕ Café', why: 'Em ca-FÉ, a última sílaba é a mais forte (oxítona)!' },
+    { id: 'ph2-14', emoji: '🎹', q: 'Qual destas palavras começa com o encontro consonantal PR?', opts: ['🎁 Presente', '🌳 Árvore', '🥣 Prato'], ans: '🎁 Presente', why: 'Pre-sen-te começa com P + R juntinhos!' },
+    { id: 'ph2-15', emoji: '🦋', q: 'Qual palavra está no PLURAL corretamente?', opts: ['🌸 Flores', '🌸 Flors', '🌸 Floreis'], ans: '🌸 Flores', why: 'Palavras terminadas em R ganham -ES no plural: flor -> flores!' },
+    { id: 'ph2-16', emoji: '🍞', q: 'Qual é o plural correto de PÃO?', opts: ['🥖 Pães', '🥖 Pãos', '🥖 Pãoes'], ans: '🥖 Pães', why: 'O plural de pão é pães!' }
   ],
   level3: [
     { id: 'ph3-1', emoji: '🚗', q: 'Qual palavra está escrita corretamente com RR?', opts: ['🚗 Carro', '🚗 Caro (veículo)', '🚗 Carho'], ans: '🚗 Carro', why: 'Entre vogais, para som forte do R usamos RR (carro)!' },
     { id: 'ph3-2', emoji: '🐦', q: 'Qual palavra está escrita corretamente com SS?', opts: ['🐦 Pássaro', '🐦 Pásaro', '🐦 Páçaro'], ans: '🐦 Pássaro', why: 'Entre vogais, o som de S forte usa SS: pássaro!' },
     { id: 'ph3-3', emoji: '😊', q: 'Qual é um SINÔNIMO (mesmo sentido) de ALEGRE?', opts: ['😄 Feliz', '😢 Triste', '😠 Bravo'], ans: '😄 Feliz', why: 'Alegre e feliz têm sentidos parecidos — são sinônimos!' },
     { id: 'ph3-4', emoji: '❄️', q: 'Qual é o ANTÔNIMO (contrário) de QUENTE?', opts: ['🧊 Frio', '☀️ Calor', '🔥 Morno'], ans: '🧊 Frio', why: 'Antônimo é o contrário: o oposto de quente é frio!' },
-    { id: 'ph3-5', emoji: '🍎', q: 'Qual palavra está escrita corretamente com Ç?', opts: ['🍎 Maçã', '🍎 Masã', '🍎 Massã'], ans: '🍎 Maçã', why: 'Maçã escreve-se com C-cedilha (ç)!' }
+    { id: 'ph3-5', emoji: '🍎', q: 'Qual palavra está escrita corretamente com Ç?', opts: ['🍎 Maçã', '🍎 Masã', '🍎 Massã'], ans: '🍎 Maçã', why: 'Maçã escreve-se com C-cedilha (ç)!' },
+    { id: 'ph3-6', emoji: '🐢', q: 'Qual é o ANTÔNIMO de RÁPIDO?', opts: ['🐢 Lento', '🚀 Veloz', '⚡ Ágil'], ans: '🐢 Lento', why: 'O oposto de rápido é lento (ou devagar)!' },
+    { id: 'ph3-7', emoji: '📖', q: 'Qual palavra é um SINÔNIMO de BONITO?', opts: ['✨ Lindo', '🌧️ Feio', '🌑 Escuro'], ans: '✨ Lindo', why: 'Bonito e lindo têm o mesmo significado!' },
+    { id: 'ph3-8', emoji: '🎸', q: 'Qual palavra tem acento agudo mostrando som aberto?', opts: ['☕ Café', '🌳 Lâmpada', '🤖 Robô'], ans: '☕ Café', why: 'O acento agudo (´) em café deixa o som da vogal E aberto!' },
+    { id: 'ph3-9', emoji: '🦉', q: 'Quantas sílabas tem a palavra PARALELEPÍPEDO?', opts: ['7 sílabas', '5 sílabas', '4 sílabas'], ans: '7 sílabas', why: 'Pa-ra-le-le-pí-pe-do tem 7 sílabas!' }
   ],
   level4: [
     { id: 'ph4-1', emoji: '📖', q: 'Em "A menina correu rápido para o parque", qual palavra indica a AÇÃO (verbo)?', opts: ['correu', 'menina', 'parque'], ans: 'correu', why: 'Verbo é a palavra que indica ação — "correu" vem do verbo correr!' },
     { id: 'ph4-2', emoji: '🌟', q: 'Em "O cachorro peludo latiu alto", qual palavra é uma característica (adjetivo)?', opts: ['peludo', 'cachorro', 'latiu'], ans: 'peludo', why: 'Adjetivo dá característica ao substantivo: "peludo" caracteriza o cachorro!' },
-    { id: 'ph4-3', emoji: '🧠', q: 'Em um texto informativo, qual é o melhor jeito de resumir uma página?', opts: ['Destacar a ideia principal com suas próprias palavras', 'Copiar todas as palavras sem ler', 'Escrever só a primeira frase'], ans: 'Destacar a ideia principal com suas próprias palavras', why: 'Resumir é capturar o essencial entendendo o sentido global!' }
+    { id: 'ph4-3', emoji: '🧠', q: 'Em um texto informativo, qual é o melhor jeito de resumir uma página?', opts: ['Destacar a ideia principal com suas próprias palavras', 'Copiar todas as palavras sem ler', 'Escrever só a primeira frase'], ans: 'Destacar a ideia principal com suas próprias palavras', why: 'Resumir é capturar o essencial entendendo o sentido global!' },
+    { id: 'ph4-4', emoji: '✏️', q: 'Em "As estrelas brilham no céu", qual é o substantivo?', opts: ['estrelas', 'brilham', 'no'], ans: 'estrelas', why: 'Substantivo dá nome aos seres e coisas: estrelas!' },
+    { id: 'ph4-5', emoji: '🔗', q: 'Qual conectivo indica OPOSIÇÃO de ideia entre duas frases?', opts: ['mas / porém', 'e / também', 'porque'], ans: 'mas / porém', why: '"Mas" e "porém" ligam ideias contrastantes!' },
+    { id: 'ph4-6', emoji: '💬', q: 'Qual sinal abre a fala de um personagem em um diálogo?', opts: ['Travessão (—)', 'Ponto final (.)', 'Vírgula (,)'], ans: 'Travessão (—)', why: 'O travessão (—) marca quando um personagem começa a falar!' }
   ]
 };
 
@@ -598,7 +624,7 @@ function getAllLessonsV9() {
 
 function resolveLessonQuestions(lesson, seenSet = new Set()) {
   if (lesson.proceduralType === 'influx') return generateInfluxQuizQuestions(4, seenSet);
-  if (lesson.proceduralType === 'spanish') return generateSpanishQuizQuestions(3);
+  if (lesson.proceduralType === 'spanish') return generateSpanishQuizQuestions(3, seenSet);
   if (lesson.proceduralType === 'phonics1') return generatePhonicsQuizQuestions(1, 3, seenSet);
   if (lesson.proceduralType === 'phonics2') return generatePhonicsQuizQuestions(2, 3, seenSet);
   if (lesson.proceduralType === 'phonics3') return generatePhonicsQuizQuestions(3, 3, seenSet);
@@ -614,24 +640,28 @@ function resolveLessonQuestions(lesson, seenSet = new Set()) {
   return ordered.slice(0, limit);
 }
 
-/* Constrói a REVISÃO DO DIA: pelo menos 3 questões de cada área (ou 1 por área se Liz para ficar leve, mas com 3 no modo completo!) */
+/* Constrói a REVISÃO DO DIA (SRS + erros anteriores, evitando repetir matéria feita hoje!) */
 function buildDailyReviewQueue(prof, isLiz) {
   const seenSet = new Set(prof.seenQuestionIds || []);
   const age = calcAgeFromDOB(prof.birthDate);
   const baseLevel = isLiz ? 1 : Math.min(4, Math.max(2, getExpectedLevelForAge(age)));
-  const perWorld = isLiz ? 2 : 3; // Ester: 3 questões × 6 áreas = 18 questões variadas; Liz: 2 × 6 = 12 (leves e 100% visuais com áudio!)
+  const perWorld = isLiz ? 2 : 3;
+  const todayStr = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
+  const doneTodayMap = (prof.dailyWorldDone || {})[todayStr] || {};
+  const reviewWorlds = WORLDS_V9.filter(w => !doneTodayMap[w.id]);
+  const targetWorlds = reviewWorlds.length >= 3 ? reviewWorlds : WORLDS_V9;
   const queue = [];
 
-  WORLDS_V9.forEach(w => {
+  targetWorlds.forEach(w => {
     let qs = [];
     if (w.id === 'ingles') {
       qs = isLiz
-        ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'ing-1-1'), seenSet).slice(0, perWorld)
+        ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'ing-1-2') || getAllLessonsV9().find(l => l.id === 'ing-1-1'), seenSet).slice(0, perWorld)
         : generateInfluxQuizQuestions(perWorld, seenSet);
     } else if (w.id === 'espanhol') {
       qs = isLiz
-        ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'esp-1-1'), seenSet).slice(0, perWorld)
-        : generateSpanishQuizQuestions(perWorld);
+        ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'esp-1-2') || getAllLessonsV9().find(l => l.id === 'esp-1-1'), seenSet).slice(0, perWorld)
+        : generateSpanishQuizQuestions(perWorld, seenSet);
     } else if (w.id === 'leitura') {
       qs = generatePhonicsQuizQuestions(baseLevel, perWorld, seenSet);
     } else if (w.id === 'logica') {
@@ -649,24 +679,26 @@ function buildDailyReviewQueue(prof, isLiz) {
   return queue;
 }
 
-/* Constrói o SIMULADO SEMANAL cobrindo todas as 6 matérias */
+/* Constrói o SIMULADO SEMANAL cobrindo todas as 7 matérias priorizando questões inéditas */
 function buildWeeklySimuladoQueue(prof, isLiz) {
   const seenSet = new Set(prof.seenQuestionIds || []);
   const age = calcAgeFromDOB(prof.birthDate);
   const lvl = isLiz ? 1 : getExpectedLevelForAge(age);
-  const perWorld = isLiz ? 1 : 2; // 12 questões multidisciplinares para Ester / 6 para Liz!
+  const perWorld = isLiz ? 1 : 2;
   const queue = [];
 
   WORLDS_V9.forEach(w => {
     let qs = [];
-    if (w.id === 'ingles') qs = isLiz ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'ing-1-2'), seenSet).slice(0, perWorld) : generateInfluxQuizQuestions(perWorld, seenSet);
-    else if (w.id === 'espanhol') qs = isLiz ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'esp-1-2'), seenSet).slice(0, perWorld) : generateSpanishQuizQuestions(perWorld);
+    if (w.id === 'ingles') qs = isLiz ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'ing-1-3') || getAllLessonsV9().find(l => l.id === 'ing-1-2'), seenSet).slice(0, perWorld) : generateInfluxQuizQuestions(perWorld, seenSet);
+    else if (w.id === 'espanhol') qs = isLiz ? resolveLessonQuestions(getAllLessonsV9().find(l => l.id === 'esp-1-3') || getAllLessonsV9().find(l => l.id === 'esp-1-2'), seenSet).slice(0, perWorld) : generateSpanishQuizQuestions(perWorld, seenSet);
     else if (w.id === 'leitura') qs = generatePhonicsQuizQuestions(lvl, perWorld, seenSet);
     else if (w.id === 'logica') qs = generateMathQuizQuestions(lvl, perWorld);
     else {
       const worldLessons = getAllLessonsV9().filter(l => l.world === w.id && l.level <= lvl);
-      const allQs = worldLessons.flatMap(l => l.quizPool || []).sort(() => Math.random() - 0.5);
-      qs = allQs.slice(0, perWorld);
+      const allQs = worldLessons.flatMap(l => l.quizPool || []);
+      const fresh = allQs.filter(q => !seenSet.has(q.qId)).sort(() => Math.random() - 0.5);
+      const rest = allQs.filter(q => seenSet.has(q.qId)).sort(() => Math.random() - 0.5);
+      qs = [...fresh, ...rest].slice(0, perWorld);
     }
     qs.forEach(q => queue.push({ ...q, worldId: w.id, worldTitle: w.shortTitle, worldEmoji: w.emoji }));
   });

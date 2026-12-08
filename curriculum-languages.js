@@ -426,52 +426,50 @@ function generateInfluxQuizQuestions(count = 4, seenSet = new Set()) {
 }
 
 /* Gerador Procedural de Espanhol DELE (Hay / Esto / Eso / Plural) */
-function generateSpanishQuizQuestions(count = 3) {
+function generateSpanishQuizQuestions(count = 3, seenSet = new Set()) {
   const numEs = { 2: 'dos', 3: 'tres', 4: 'cuatro' };
   const pool = [...SPANISH_OBJECTS].sort(() => Math.random() - 0.5);
-  const out = [];
-  for (let i = 0; i < count; i++) {
-    const obj = pool[i % pool.length];
-    if (i % 2 === 0) {
-      const qty = [2, 3, 4][Math.floor(Math.random() * 3)];
-      const correct = `Hay ${numEs[qty]} ${obj.pl}.`;
-      out.push({
-        qId: `es-hay-${obj.pl}-${qty}`,
-        sceneHTML: `<div class="visual-scene"><span class="scene-item">${obj.emoji.repeat(qty)}</span><div class="scene-caption">${qty} ${obj.ptPl}</div></div>`,
-        q: `Como dizer "Há ${qty} ${obj.ptPl}" em espanhol?`,
-        qLang: 'pt-BR',
-        options: [
-          { text: correct, speak: correct, lang: 'es-ES', pt: `Há ${qty} ${obj.ptPl}.` },
-          { text: `Hay ${obj.art} ${obj.sg}.`, speak: `Hay ${obj.art} ${obj.sg}.`, lang: 'es-ES', pt: `Há 1 ${obj.ptSg}.` },
-          { text: `¡Buenas noches!`, speak: `Buenas noches`, lang: 'es-ES', pt: 'Boa noite!' }
-        ],
-        correctText: correct,
-        why: `Em espanhol usamos "Hay" tanto para 1 quanto para vários: "${correct}"!`,
-        enAudio: correct,
-        enAudioLang: 'es-ES',
-        ptMeaning: `Há ${qty} ${obj.ptPl}.`
-      });
-    } else {
-      const correct = `Es ${obj.art} ${obj.sg}.`;
-      out.push({
-        qId: `es-que-${obj.sg}`,
-        sceneHTML: `<div class="visual-scene"><span class="scene-hand">👆</span><span class="scene-item">${obj.emoji}</span><div class="scene-caption">¿Qué es esto?</div></div>`,
-        q: `Alguém apontou para a figura e perguntou em espanhol o que é isso. Qual é a resposta certa?`,
-        qLang: 'pt-BR',
-        options: [
-          { text: correct, speak: correct, lang: 'es-ES', pt: `É um(a) ${obj.ptSg}.` },
-          { text: 'Me llamo Ester.', speak: 'Me llamo Ester.', lang: 'es-ES', pt: 'Meu nome é Ester.' },
-          { text: 'Muchas gracias.', speak: 'Muchas gracias.', lang: 'es-ES', pt: 'Muito obrigada.' }
-        ],
-        correctText: correct,
-        why: `"¿Qué es esto?" significa "O que é isto?" e respondemos "${correct}"!`,
-        enAudio: `¿Qué es esto? ${correct}`,
-        enAudioLang: 'es-ES',
-        ptMeaning: `O que é isto? É um(a) ${obj.ptSg}.`
-      });
-    }
-  }
-  return out;
+  const candidates = [];
+  pool.forEach((obj, idx) => {
+    const qty = [2, 3, 4][(idx + Math.floor(Math.random() * 3)) % 3];
+    const correctHay = `Hay ${numEs[qty]} ${obj.pl}.`;
+    candidates.push({
+      qId: `es-hay-${obj.pl}-${qty}`,
+      sceneHTML: `<div class="visual-scene"><span class="scene-item">${obj.emoji.repeat(qty)}</span><div class="scene-caption">${qty} ${obj.ptPl}</div></div>`,
+      q: `Como dizer "Há ${qty} ${obj.ptPl}" em espanhol?`,
+      qLang: 'pt-BR',
+      options: [
+        { text: correctHay, speak: correctHay, lang: 'es-ES', pt: `Há ${qty} ${obj.ptPl}.` },
+        { text: `Hay ${obj.art} ${obj.sg}.`, speak: `Hay ${obj.art} ${obj.sg}.`, lang: 'es-ES', pt: `Há 1 ${obj.ptSg}.` },
+        { text: `¡Buenas noches!`, speak: `Buenas noches`, lang: 'es-ES', pt: 'Boa noite!' }
+      ],
+      correctText: correctHay,
+      why: `Em espanhol usamos "Hay" tanto para 1 quanto para vários: "${correctHay}"!`,
+      enAudio: correctHay,
+      enAudioLang: 'es-ES',
+      ptMeaning: `Há ${qty} ${obj.ptPl}.`
+    });
+    const correctQue = `Es ${obj.art} ${obj.sg}.`;
+    candidates.push({
+      qId: `es-que-${obj.sg}`,
+      sceneHTML: `<div class="visual-scene"><span class="scene-hand">👆</span><span class="scene-item">${obj.emoji}</span><div class="scene-caption">¿Qué es esto?</div></div>`,
+      q: `Alguém apontou para a figura e perguntou em espanhol o que é isso. Qual é a resposta certa?`,
+      qLang: 'pt-BR',
+      options: [
+        { text: correctQue, speak: correctQue, lang: 'es-ES', pt: `É um(a) ${obj.ptSg}.` },
+        { text: 'Me llamo Ester.', speak: 'Me llamo Ester.', lang: 'es-ES', pt: 'Meu nome é Ester.' },
+        { text: 'Muchas gracias.', speak: 'Muchas gracias.', lang: 'es-ES', pt: 'Muito obrigada.' }
+      ],
+      correctText: correctQue,
+      why: `"¿Qué es esto?" significa "O que é isto?" e respondemos "${correctQue}"!`,
+      enAudio: `¿Qué es esto? ${correctQue}`,
+      enAudioLang: 'es-ES',
+      ptMeaning: `O que é isto? É um(a) ${obj.ptSg}.`
+    });
+  });
+  const fresh = candidates.filter(c => !seenSet.has(c.qId)).sort(() => Math.random() - 0.5);
+  const seen = candidates.filter(c => seenSet.has(c.qId)).sort(() => Math.random() - 0.5);
+  return [...fresh, ...seen].slice(0, count);
 }
 
 /* ================= TRILHA COMPLETA: INGLÊS (CAMBRIDGE 1-4) & ESPANHOL (DELE 1-4) ================= */

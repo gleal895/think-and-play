@@ -76,7 +76,7 @@
     body.focus-mode header { display: none; }
 
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-pill { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .brand-pill { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 48px; }
     .brand-avatar {
       width: 54px; height: 36px; border-radius: 10px; object-fit: cover; object-position: center 35%;
       border: 2px solid var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.12); flex-shrink: 0;
@@ -285,8 +285,8 @@
     }
     .house-props-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
     .room-prop-btn {
-      background: #FFFFFF; border: 2px solid var(--card-border); border-radius: 14px; min-height: 44px;
-      padding: 4px 10px; cursor: pointer; display: flex; flex-direction: row; align-items: center; gap: 6px;
+      background: #FFFFFF; border: 2px solid var(--card-border); border-radius: 14px; min-height: 48px; min-width: 48px;
+      padding: 6px 12px; cursor: pointer; display: flex; flex-direction: row; align-items: center; gap: 6px;
       transition: transform 0.16s; color: #1E293B;
     }
     .room-prop-btn:hover { transform: scale(1.05); }
@@ -510,6 +510,8 @@
     .modal-box { background: #FFFFFF; border-radius: 22px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.28); font-size: 15px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .dad-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #E2E8F0; }
+    .dad-section .btn-outline, .dad-section .btn-secondary, #dad-modal .btn-outline, #dad-modal .profile-btn { min-height: 48px; }
+    .world-big-card-btn { background: none; border: none; padding: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font: inherit; color: inherit; min-height: 56px; }
     .dad-field { width: 100%; padding: 9px 10px; border-radius: 10px; border: 2px solid #CBD5E1; font-size: 0.9em; margin-bottom: 8px; }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; }
     .stat-box { background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 10px 8px; text-align: center; }
@@ -628,9 +630,9 @@
     }
     .word-chip-btn.placed { background: #DBEAFE; border-color: #1D4ED8; color: #1E3A8A; box-shadow: 0 3px 0 #93C5FD; }
     .word-chip-btn.used { opacity: 0.35; pointer-events: none; }
-    .ws-grid { display: grid; gap: 4px; width: 100%; max-width: 356px; margin: 12px auto; user-select: none; }
+    .ws-grid { display: grid; gap: 4px; width: 100%; max-width: 400px; margin: 12px auto; user-select: none; }
     .ws-cell {
-      width: 100%; aspect-ratio: 1 / 1; min-height: 36px; border-radius: 9px; border: 2px solid #CBD5E1; background: #FFF;
+      width: 100%; aspect-ratio: 1 / 1; min-height: 48px; border-radius: 9px; border: 2px solid #CBD5E1; background: #FFF;
       font-weight: 900; font-size: clamp(0.86rem, 3.6vw, 1.05rem); cursor: pointer; display: flex; align-items: center; justify-content: center;
       color: #1E293B;
     }
@@ -692,10 +694,16 @@
 
     /* ==================== v11.0 UX MOBILE-FIRST, CARROSSEL, TARTARUGA GLOBAL & TOUCH >=44PX ==================== */
     body.login-open { overflow: hidden; height: 100vh; }
-    .audio-btn { min-height: 44px; min-width: 44px; padding: 9px 14px; justify-content: center; }
-    .audio-btn-mini { min-height: 44px; min-width: 44px; padding: 8px 12px; font-size: 0.84em; }
-    .focus-close-btn, .focus-help-btn { min-width: 44px; min-height: 44px; width: 44px; height: 44px; }
-    .dad-gate-btn { min-height: 44px; min-width: 44px; padding: 8px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .audio-btn { min-height: 48px; min-width: 48px; padding: 9px 14px; justify-content: center; }
+    .audio-btn-mini { min-height: 48px; min-width: 48px; padding: 8px 12px; font-size: 0.84em; }
+    .focus-close-btn, .focus-help-btn { min-width: 48px; min-height: 48px; width: 48px; height: 48px; }
+    .dad-gate-btn { min-height: 48px; min-width: 48px; padding: 8px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .mode-tab, .trimester-tab, .word-chip-btn, .dad-tab-btn, .profile-btn, .games-entry-btn, .btn-primary, .btn-secondary, .btn-outline, .danger-btn, .btn-idk { min-height: 48px; }
+    .demo-close-btn { min-width: 48px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+    .cw-cell { width: 48px; height: 48px; position: relative; }
+    body.theme-liz .audio-btn, body.theme-liz .audio-btn-mini, body.theme-liz .focus-close-btn, body.theme-liz .turtle-toggle-btn, body.theme-liz .demo-close-btn, body.theme-liz .profile-btn { min-height: 56px !important; min-width: 56px !important; }
+    body.theme-liz .btn-primary, body.theme-liz .btn-secondary, body.theme-liz .btn-outline, body.theme-liz .btn-idk, body.theme-liz .brand-pill, body.theme-liz .games-entry-btn, body.theme-liz .mode-tab, body.theme-liz .room-prop-btn, body.theme-liz .trail-node, body.theme-liz .game-tile { min-height: 56px !important; }
+    body.theme-liz .dad-gate-btn { min-height: 56px !important; min-width: 56px !important; }
 
     /* Compact Header (1 linha limpa no mobile ~58px!) */
     header { padding: 8px 12px; flex-wrap: nowrap; gap: 8px; min-height: 58px; }
@@ -749,7 +757,7 @@
 
     /* Carrossel Etapa 1 + Toggle Global Tartaruga */
     .turtle-toggle-btn {
-      min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 2px solid #0F766E;
+      min-height: 48px; min-width: 48px; padding: 6px 12px; border-radius: 999px; border: 2px solid #0F766E;
       background: #F0FDFA; color: #0F766E; font-weight: 900; font-size: 0.82em; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
     }
@@ -783,7 +791,7 @@
       .avatar-frame { width: 116px; height: 116px; }
       .login-profiles-grid { grid-template-columns: 1fr; }
       .trimester-tabs { grid-template-columns: repeat(2, 1fr); }
-      .profile-btn { padding: 6px 10px; font-size: 12.5px; min-height: 44px; }
+      .profile-btn { padding: 6px 10px; font-size: 12.5px; min-height: 48px; }
     }
   </style>
 </head>
@@ -911,12 +919,12 @@
             <strong style="color:#92400E; font-size:0.96em;">✨ Bem-vindo ao Think &amp; Play (Modo Demo)</strong>
             <p style="font-size:0.84rem; color:#78350F; margin-top:2px;">App educativo para 4 e 7 anos (7 mundos, voz nativa e lojinha). Você tem <strong>300 ⭐ grátis</strong> para testar sem salvar na nuvem — troque <strong>7a / 4a</strong> no topo!</p>
           </div>
-          <button type="button" aria-label="Fechar boas-vindas" style="background:none; border:none; font-size:1.1em; font-weight:900; color:#92400E; cursor:pointer; min-width:44px; min-height:44px;" onclick="document.getElementById('demo-welcome-card').classList.add('hidden')">✕</button>
+          <button type="button" class="demo-close-btn" aria-label="Fechar boas-vindas" style="background:none; border:none; font-size:1.1em; font-weight:900; color:#92400E; cursor:pointer;" onclick="document.getElementById('demo-welcome-card').classList.add('hidden')">✕</button>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-          <button type="button" class="btn-primary" style="padding:8px 12px; font-size:0.84em; min-height:44px;" onclick="startDailyMissionNow()">▶️ Testar Aula</button>
-          <button type="button" class="btn-secondary" style="padding:8px 12px; font-size:0.84em; min-height:44px;" onclick="openGamesHub()">🎮 Jogos</button>
-          <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.84em; min-height:44px; border-color:#F59E0B;" onclick="openRoomView('loja')">🛍️ Lojinha (300 ⭐)</button>
+          <button type="button" class="btn-primary" style="padding:8px 12px; font-size:0.84em;" onclick="startDailyMissionNow()">▶️ Testar Aula</button>
+          <button type="button" class="btn-secondary" style="padding:8px 12px; font-size:0.84em;" onclick="openGamesHub()">🎮 Jogos</button>
+          <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.84em; border-color:#F59E0B;" onclick="openRoomView('loja')">🛍️ Lojinha (300 ⭐)</button>
         </div>
       </div>
 
@@ -953,7 +961,7 @@
               <h2 id="exam-hero-title" style="font-size:1.12rem; margin-top:6px;">🏆 Missão Prova de Sábado (Unit 3 &amp; Unit 4)</h2>
               <p id="exam-hero-sub" style="font-size:0.85rem; opacity:0.96; margin-top:3px;">Frutas &amp; Verduras, Perto/Longe, Brinquedos, 11–20 + Simulado!</p>
             </div>
-            <button id="btn-open-exam-track" type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openExamTrackView()">🚀 Abrir Trilha</button>
+            <button id="btn-open-exam-track" type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12;" onclick="openExamTrackView()">🚀 Abrir Trilha</button>
           </div>
           <div class="exam-progress-bar"><div id="exam-progress-fill" class="exam-progress-fill" style="width:0%;"></div></div>
           <div id="exam-progress-label" style="font-size:0.82rem; font-weight:800;">0 de 8 etapas concluídas</div>
@@ -988,7 +996,7 @@
               <h2 style="font-size:1.05rem;">📝 Simulado da Semana</h2>
               <p id="simulado-desc" style="font-size:0.84rem; opacity:0.96; margin-top:3px;">Todas as 7 matérias juntas valendo até +100 ⭐!</p>
             </div>
-            <button id="btn-start-simulado" type="button" class="games-entry-btn" style="min-height:44px;" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
+            <button id="btn-start-simulado" type="button" class="games-entry-btn" onclick="startWeeklySimulado()">📝 Fazer Simulado</button>
           </div>
         </div>
       </div>
@@ -1008,8 +1016,8 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="btn-open-studio" type="button" class="games-entry-btn" style="min-height:44px;" onclick="openRoomView('casinha')">🏠 Casinha</button>
-            <button type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12; min-height:44px;" onclick="openRoomView('loja')">🛍️ Lojinha</button>
+            <button id="btn-open-studio" type="button" class="games-entry-btn" onclick="openRoomView('casinha')">🏠 Casinha</button>
+            <button type="button" class="games-entry-btn" style="background:#FDE047; color:#713F12;" onclick="openRoomView('loja')">🛍️ Lojinha</button>
           </div>
         </div>
       </div>
@@ -1021,7 +1029,7 @@
             <h2 style="font-size:1.12rem;">🎮 Oficina de Jogos</h2>
             <p id="games-banner-sub" style="font-size:0.86rem; opacity:0.96;">Caça-Palavras, Desembaralhe, Diálogo, 22 Cruzadinhas, Memória e mais!</p>
           </div>
-          <button type="button" class="games-entry-btn" style="min-height:44px;" onclick="openGamesHub()">🎮 Abrir Jogos</button>
+          <button type="button" class="games-entry-btn" onclick="openGamesHub()">🎮 Abrir Jogos</button>
         </div>
       </div>
     </section>
@@ -1156,6 +1164,20 @@
         </div>
 
         <div id="dad-pane-progresso">
+          <div class="dad-section" style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:14px; padding:14px;">
+            <h3 style="font-size:1rem; margin-bottom:6px; color:#92400E;">⭐ Depositar Estrelas (Bom Comportamento)</h3>
+            <p style="font-size:0.84rem; color:#78350F; margin-bottom:8px;">Credite estrelas extras para <strong><span id="dad-bonus-name">Ester</span></strong> ou para <strong>as duas juntas</strong>:</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="btn-secondary" onclick="dadGrantStars(50, false)">+50 ⭐</button>
+              <button type="button" class="btn-secondary" onclick="dadGrantStars(100, false)">+100 ⭐</button>
+              <button type="button" class="btn-primary" onclick="dadGrantStars(500, false)">+500 ⭐</button>
+              <button type="button" class="btn-primary" style="background:#15803D;" onclick="dadGrantStars(500, true)">🎁 +500 ⭐ p/ Ester &amp; Liz</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="number" id="dad-custom-stars" aria-label="Quantidade personalizada de estrelas" placeholder="Outro valor (ex: 200)" min="1" max="5000" style="flex:1; min-width:150px; padding:9px; border-radius:10px; border:2px solid #CBD5E1;" />
+              <button type="button" class="btn-outline" onclick="dadGrantStars(parseInt(document.getElementById('dad-custom-stars').value,10)||0, false)">Depositar</button>
+            </div>
+          </div>
           <div class="dad-section">
             <h3 style="font-size:1rem; margin-bottom:8px;">🧭 Radar de Desenvolvimento (<span id="dad-stats-name"></span>)</h3>
             <div id="dad-analytics-box"></div>
@@ -1466,14 +1488,16 @@
     function saveState(st, skipCloudPush = false) {
       if (isGuestSession) return; // Modo Visitante/Demo nunca altera localStorage nem nuvem!
       try {
+        const nowTs = Date.now();
         const clean = {
           version: 10.0,
           resetEpoch: RESET_EPOCH,
-          updatedAt: Date.now(),
+          updatedAt: nowTs,
           activeProfile: st.activeProfile === 'liz' ? 'liz' : 'ester',
           pinLockEnabled: Boolean(st.pinLockEnabled),
           profiles: { ester: st.profiles.ester, liz: st.profiles.liz }
         };
+        if (clean.profiles[clean.activeProfile]) clean.profiles[clean.activeProfile].updatedAt = nowTs;
         st.version = 10.0;
         st.resetEpoch = RESET_EPOCH;
         st.updatedAt = clean.updatedAt;
@@ -1737,12 +1761,24 @@
       });
     }
 
+    async function fetchWithTimeout(url, opts = {}, timeoutMs = 6000) {
+      if (typeof AbortController === 'undefined') return fetch(url, opts);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...opts, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchNeuralTTSClip(cleanText, normLang) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
       const cfg = loadSyncCfg();
       if (cfg.url && cfg.code) {
         try {
           const sep = cfg.url.includes('?') ? '&' : '?';
-          const res = await fetch(`${cfg.url}${sep}action=tts&code=${encodeURIComponent(cfg.code)}&lang=${encodeURIComponent(normLang)}&text=${encodeURIComponent(cleanText)}`);
+          const res = await fetchWithTimeout(`${cfg.url}${sep}action=tts&code=${encodeURIComponent(cfg.code)}&lang=${encodeURIComponent(normLang)}&text=${encodeURIComponent(cleanText)}`, {}, 4000);
           const data = await res.json();
           if (data && data.ok && data.audioBase64) return { audioBase64: data.audioBase64, mimeType: data.mimeType || 'audio/L16;codec=pcm;rate=24000' };
         } catch (e) {}
@@ -1806,7 +1842,7 @@
       const playbackRate = rate ? Math.max(0.65, Math.min(1.0, rate)) : (globalTurtleMode ? 0.72 : (isYoungProfile() ? 0.88 : 1.0));
 
       if (useNeural && clean.length <= 260) {
-        const cacheKey = `${normLang}|${clean.toLowerCase()}`;
+        const cacheKey = `v2:${normLang}|${clean.toLowerCase()}`;
         const cached = await idbGetAudio(cacheKey);
         if (seqGuard !== null && seqGuard !== speechRequestSeq) return;
         if (cached && cached.audioBase64) {
@@ -1914,7 +1950,7 @@
         return;
       }
 
-      const cacheKey = `${normLang}|${cleanText.toLowerCase()}`;
+      const cacheKey = `v2:${normLang}|${cleanText.toLowerCase()}`;
       const playbackRate = customRate
         ? Math.max(0.65, Math.min(1.0, customRate))
         : (globalTurtleMode ? 0.72 : (isYoungProfile() ? 0.88 : 1.0));
@@ -2524,29 +2560,36 @@
         const doneTodayW = isWorldDoneToday(prof, w.id);
         const lvlState = curLvl > expectedLvl ? '🚀 Além!' : (curLvl === expectedLvl ? '✅ OK' : `🎯 N${expectedLvl}`);
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'world-big-card';
-        btn.style.background = w.bg;
-        btn.style.borderColor = w.border;
-        btn.onclick = () => openWorldView(w.id);
-        btn.innerHTML = isLiz
-          ? `
-            <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
-            <div class="world-big-title">${escapeHTML(w.shortTitle)}</div>
-            <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+        if (isLiz) {
+          const card = document.createElement('div');
+          card.className = 'world-big-card';
+          card.style.background = w.bg;
+          card.style.borderColor = w.border;
+          card.innerHTML = `
+            <button type="button" class="world-big-card-btn" onclick="openWorldView('${w.id}')">
+              <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
+              <div class="world-big-title">${escapeHTML(w.shortTitle)}</div>
               <span class="world-daily-badge">${doneTodayW ? '✅ Feito hoje!' : '▶️ Tocar'}</span>
-              <span class="audio-btn audio-btn-mini" data-speak="${escapeHTML(w.shortTitle)}" data-lang="pt-BR" role="button" tabindex="0" aria-label="Ouvir ${escapeHTML(w.shortTitle)}" style="min-height:36px; min-width:36px; padding:4px 8px;">🔊</span>
-            </div>
-          `
-          : `
+            </button>
+            <button type="button" class="audio-btn audio-btn-mini" data-speak="${escapeHTML(w.shortTitle)}" data-lang="pt-BR" aria-label="Ouvir ${escapeHTML(w.shortTitle)}" style="min-height:56px; min-width:56px; width:100%; margin-top:4px;">🔊 Ouvir</button>
+          `;
+          worldsEl.appendChild(card);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'world-big-card';
+          btn.style.background = w.bg;
+          btn.style.borderColor = w.border;
+          btn.onclick = () => openWorldView(w.id);
+          btn.innerHTML = `
             <div class="world-big-icon" style="border:2px solid ${w.border};">${w.emoji}</div>
             <div class="world-big-title">${escapeHTML(w.title)}</div>
             <span class="world-level-pill" style="color:${w.color};">N${curLvl} • ${lvlState}</span>
             <div class="world-mini-bar" title="Progresso anual: ${doneCount} de ${wLessons.length}"><div class="world-mini-fill" style="width:${Math.round((doneCount / Math.max(1, wLessons.length)) * 100)}%; background:${w.color};"></div></div>
             <div class="world-daily-badge">${doneTodayW ? '✅ 1/1 hoje' : '📌 0/1 hoje'} • ${doneCount}/${wLessons.length} (${Math.round((doneCount / Math.max(1, wLessons.length)) * 100)}%)</div>
           `;
-        worldsEl.appendChild(btn);
+          worldsEl.appendChild(btn);
+        }
       });
 
       // 6) Atalhos secundários & Meta da Semana (esconde Simulado pesado da Liz; semana compacta abaixo!)
@@ -2782,7 +2825,9 @@
     function tryStartWorldLesson(lessonId, worldId) {
       const prof = state.profiles[state.activeProfile];
       if (isWorldDoneToday(prof, worldId) && !isLessonCompleted(prof, lessonId)) {
-        showToast('✅ Você já fez sua missão nova de hoje neste mundo! Explore outro tema ou a Oficina de Jogos!');
+        const msg = 'Você já fez sua missão nova de hoje neste mundo! Explore outro tema ou a Oficina de Jogos!';
+        showToast('✅ ' + msg);
+        if (isYoungProfile()) speakText(msg, 'pt-BR');
         return;
       }
       startLesson(lessonId, 'world');
@@ -3001,6 +3046,23 @@
         headSvg = headId === 'hd-9'
           ? `<polygon points="40,${cy+3} 44,${cy-11} 51,${cy}" fill="#1E293B"/><polygon points="80,${cy+3} 76,${cy-11} 69,${cy}" fill="#1E293B"/><polygon points="43,${cy+1} 45,${cy-7} 49,${cy}" fill="#F9A8D4"/><polygon points="77,${cy+1} 75,${cy-7} 71,${cy}" fill="#F9A8D4"/>`
           : `<ellipse cx="48" cy="${cy-8}" rx="4.5" ry="11" fill="#FFF" stroke="#CBD5E1"/><ellipse cx="72" cy="${cy-8}" rx="4.5" ry="11" fill="#FFF" stroke="#CBD5E1"/><ellipse cx="48" cy="${cy-8}" rx="2.2" ry="6.5" fill="#F9A8D4"/><ellipse cx="72" cy="${cy-8}" rx="2.2" ry="6.5" fill="#F9A8D4"/>`;
+      } else if (headId === 'hd-6') {
+        headSvg = `<circle cx="48" cy="${eyeY}" r="9" fill="rgba(253,224,71,0.35)" stroke="#EC4899" stroke-width="2.2"/><circle cx="72" cy="${eyeY}" r="9" fill="rgba(253,224,71,0.35)" stroke="#EC4899" stroke-width="2.2"/><path d="M57 ${eyeY} Q60 ${eyeY-3} 63 ${eyeY}" fill="none" stroke="#EC4899" stroke-width="2.2"/><circle cx="42" cy="${eyeY-7}" r="2.2" fill="#38BDF8"/><circle cx="78" cy="${eyeY-7}" r="2.2" fill="#38BDF8"/>`;
+      } else if (headId === 'hd-7') {
+        const cy = isLiz ? 26 : 16;
+        headSvg = `<ellipse cx="60" cy="${cy+1}" rx="28" ry="6" fill="#D97706" stroke="#78350F" stroke-width="1.6"/><path d="M40 ${cy} Q42 ${cy-14} 60 ${cy-14} Q78 ${cy-14} 80 ${cy} Z" fill="#F59E0B" stroke="#78350F" stroke-width="1.6"/><path d="M41 ${cy-2} Q60 ${cy+2} 79 ${cy-2}" fill="none" stroke="#92400E" stroke-width="2.5"/>`;
+      } else if (headId === 'hd-11') {
+        const cy = isLiz ? 28 : 20;
+        headSvg = `<path d="M26 ${cy+26} Q26 ${cy-14} 60 ${cy-14} Q94 ${cy-14} 94 ${cy+26}" fill="rgba(186,230,253,0.22)" stroke="#94A3B8" stroke-width="2.6"/><path d="M33 ${cy-1} Q42 ${cy-9} 52 ${cy-8}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>`;
+      } else if (headId === 'hd-12') {
+        const cy = isLiz ? 25 : 15;
+        headSvg = `<ellipse cx="60" cy="${cy+2}" rx="30" ry="6.5" fill="#FDE68A" stroke="#D97706" stroke-width="1.6"/><path d="M43 ${cy} Q46 ${cy-13} 60 ${cy-13} Q74 ${cy-13} 77 ${cy} Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.6"/><path d="M43 ${cy-1} Q60 ${cy+2} 77 ${cy-1}" fill="none" stroke="#EC4899" stroke-width="2.8"/>`;
+      } else if (headId === 'hd-15') {
+        const cy = isLiz ? 26 : 17;
+        headSvg = `<rect x="42" y="${cy-7}" width="36" height="8" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><path d="M41 ${cy-7} Q36 ${cy-20} 50 ${cy-18} Q60 ${cy-24} 70 ${cy-18} Q84 ${cy-20} 79 ${cy-7} Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>`;
+      } else if (headId === 'hd-16') {
+        const cy = isLiz ? 25 : 16;
+        headSvg = `<path d="M42 ${cy+2} Q60 ${cy-4} 78 ${cy+2}" fill="none" stroke="#475569" stroke-width="3"/><line x1="60" y1="${cy-2}" x2="60" y2="${cy-15}" stroke="#475569" stroke-width="2.4"/><circle cx="60" cy="${cy-16}" r="4" fill="#38BDF8" stroke="#0284C7" stroke-width="1.4"/>`;
       } else if (headId && headId !== 'hd-1') {
         const cy = isLiz ? 24 : 15;
         const hItem = SHOP_CATALOG.find(i => i.id === headId);
@@ -3078,13 +3140,13 @@
                 ${it.bgImg ? `<img src="${it.bgImg}" alt="${escapeHTML(it.name)}" loading="lazy" class="world-shop-thumb" />` : `<span style="font-size:2.1em;">${it.emoji}</span>`}
                 <strong>${escapeHTML(it.name)}</strong>
                 ${equipped
-                  ? `<button type="button" class="btn-outline" style="width:100%; min-height:44px; font-size:0.82rem;" onclick="buyOrEquipItem('${it.id}')">✅ Usando</button>`
+                  ? `<button type="button" class="btn-outline" style="width:100%; font-size:0.82rem;" onclick="buyOrEquipItem('${it.id}')">✅ Usando</button>`
                   : (owned
-                    ? `<button type="button" class="btn-secondary" style="width:100%; min-height:44px; font-size:0.82rem;" onclick="buyOrEquipItem('${it.id}')">Usar agora</button>`
+                    ? `<button type="button" class="btn-secondary" style="width:100%; font-size:0.82rem;" onclick="buyOrEquipItem('${it.id}')">Usar agora</button>`
                     : `
-                      <button type="button" class="btn-primary" style="width:100%; min-height:44px; font-size:0.84rem;" onclick="buyOrEquipItem('${it.id}')">⭐ ${it.price} Comprar</button>
+                      <button type="button" class="btn-primary" style="width:100%; font-size:0.84rem;" onclick="buyOrEquipItem('${it.id}')">⭐ ${it.price} Comprar</button>
                       <div style="display:flex; gap:4px; width:100%; margin-top:2px;">
-                        ${it.cat !== 'house' ? `<button type="button" class="btn-outline" style="flex:1; min-height:40px; padding:4px 6px; font-size:0.78rem;" onclick="tryOnShopItem('${it.id}')">${isTrying ? '✖️ Tirar' : '👀 Provar'}</button>` : ''}
+                        ${it.cat !== 'house' ? `<button type="button" class="btn-outline" style="flex:1; padding:6px 10px; font-size:0.82rem;" onclick="tryOnShopItem('${it.id}')">${isTrying ? '✖️ Tirar' : '👀 Provar'}</button>` : ''}
                         <button type="button" class="audio-btn audio-btn-mini" aria-label="Ouvir ${escapeHTML(it.name)}" data-speak="${escapeHTML(it.name)}" data-lang="pt-BR">🔊</button>
                       </div>
                       ${prof.stars < it.price ? `<div class="shop-prog-bar" title="${prof.stars}/${it.price} ⭐"><div class="shop-prog-fill" style="width:${progPct}%;"></div></div>` : ''}
@@ -3112,7 +3174,7 @@
               <strong>${escapeHTML(prof.name)}</strong>
               <span>${health.hearts}</span>
               <span>🛋️ Objetos: ${(av.house || []).length}/6</span>
-              <button type="button" class="btn-outline" style="margin-top:4px; min-height:36px; padding:3px 9px; font-size:0.78rem;" onclick="showPhotoAvatar=!showPhotoAvatar; renderRoomView();">${showPhotoAvatar ? '👗 Ver Bonequinha' : '📷 Ver Foto'}</button>
+              <button type="button" class="btn-outline" style="margin-top:6px; padding:6px 12px; font-size:0.82rem;" onclick="showPhotoAvatar=!showPhotoAvatar; renderRoomView();">${showPhotoAvatar ? '👗 Ver Bonequinha' : '📷 Ver Foto'}</button>
             </div>
           </div>
           ${propsHTML ? `<div class="house-props-grid">${propsHTML}</div>` : ''}
@@ -3486,11 +3548,11 @@
                 <button type="button" class="audio-btn pt-btn" data-speak="${escapeHTML(c.pt)}" data-lang="pt-BR">🇧🇷 Significado</button>
               </div>
               <div class="carousel-nav-row">
-                <button type="button" class="btn-outline" style="min-height:44px; ${ci === 0 ? 'opacity:0.45;' : ''}" ${ci === 0 ? 'disabled' : ''} onclick="activeSession.chunkIndex--; renderSessionStep();">◀️ Anterior</button>
+                <button type="button" class="btn-outline" style="${ci === 0 ? 'opacity:0.45;' : ''}" ${ci === 0 ? 'disabled' : ''} onclick="activeSession.chunkIndex--; renderSessionStep();">◀️ Anterior</button>
                 <span style="font-weight:900; color:var(--primary-dark);">${ci + 1} / ${chunks.length}</span>
                 ${ci + 1 < chunks.length
-                  ? `<button type="button" class="btn-primary btn-pulse" style="min-height:44px;" onclick="activeSession.chunkIndex++; renderSessionStep();">Próxima ▶️</button>`
-                  : `<button type="button" class="btn-primary btn-pulse" style="min-height:44px;" onclick="activeSession.step=2; renderSessionStep();">🛠️ Praticar! →</button>`}
+                  ? `<button type="button" class="btn-primary btn-pulse" onclick="activeSession.chunkIndex++; renderSessionStep();">Próxima ▶️</button>`
+                  : `<button type="button" class="btn-primary btn-pulse" onclick="activeSession.step=2; renderSessionStep();">🛠️ Praticar! →</button>`}
               </div>
             </div>
           `;
@@ -3505,7 +3567,7 @@
           <div style="margin-bottom:10px; text-align:center;">${renderAudioPair(l.concept.speak || l.concept.text, 'pt-BR', '🔊 Ouvir Explicação', false)}</div>
           ${chunkCardHTML}
           ${!chunks.length ? `<button type="button" class="btn-primary btn-pulse" style="width:100%; min-height:50px; margin-top:8px;" onclick="activeSession.step=2; renderSessionStep();">🛠️ Vamos Praticar! →</button>`
-            : (activeSession.chunkIndex + 1 < chunks.length ? `<button type="button" class="btn-outline" style="width:100%; min-height:44px;" onclick="activeSession.step=2; renderSessionStep();">Ir direto para Praticar →</button>` : '')}
+            : (activeSession.chunkIndex + 1 < chunks.length ? `<button type="button" class="btn-outline" style="width:100%;" onclick="activeSession.step=2; renderSessionStep();">Ir direto para Praticar →</button>` : '')}
         `;
         if (isLiz && (activeSession.chunkIndex || 0) === 0) speakText(l.concept.speak || l.concept.text, 'pt-BR');
       } else if (s === 2) {
@@ -3555,7 +3617,7 @@
           <div>${optsHTML}</div>
           ${!q.answered ? `
             <div style="margin-top:6px; text-align:center;">
-              <button type="button" class="btn-idk" style="min-height:44px;" onclick="markIDontKnow()">🤷 Ainda não sei — Me explica!</button>
+              <button type="button" class="btn-idk" onclick="markIDontKnow()">🤷 Ainda não sei — Me explica!</button>
             </div>
           ` : `
             <div class="why-box">
@@ -3771,6 +3833,19 @@
       document.getElementById('games-view').classList.remove('hidden');
       renderGamesView();
       window.scrollTo({ top: 0, behavior: 'instant' });
+      if (isYoungProfile()) speakText('Escolha um joguinho!', 'pt-BR');
+    }
+
+    const _recentGameHistory = {};
+    function pickFreshGameItems(pool, count, slotKey = 'default') {
+      if (!pool || !pool.length) return [];
+      const recent = _recentGameHistory[slotKey] || [];
+      const fresh = pool.filter(x => !recent.includes(x.id || x.target));
+      const older = pool.filter(x => recent.includes(x.id || x.target));
+      const picked = [...shuffleArray(fresh), ...shuffleArray(older)].slice(0, count);
+      const pickedIds = picked.map(x => x.id || x.target);
+      _recentGameHistory[slotKey] = [...pickedIds, ...recent].slice(0, Math.max(count * 2, 12));
+      return picked;
     }
 
     function gamesBack() {
@@ -3791,27 +3866,48 @@
 
       if (!gameState || gameState.mode === 'hub') {
         navTitle.textContent = '🎮 Oficina de Jogos';
-        const extraTiles = isLiz
-          ? `<button type="button" class="game-tile" onclick="startVisualSeqGame()"><span style="font-size:2.2em;">🧩</span><strong>Monta-História (15 Figuras!)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Com voz devagarinha!</span></button>`
-          : `
+        const lizTiles = isLiz ? `
+          <div class="games-hub-grid">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="game-tile" onclick="startVisualSeqGame()"><span style="font-size:2.2em;">🧩</span><strong>Monta-História (15 Figuras!)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Com voz devagarinha!</span></button>
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="Monta História com figuras!" data-lang="pt-BR" style="width:100%;">🔊 Ouvir nome</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="game-tile" onclick="startListenPointGame('all')"><span style="font-size:2.2em;">👂</span><strong>Ouvir e Tocar (Figuras)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Ouça, use 🐢 Devagar e descubra!</span></button>
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="Ouvir e Tocar figuras!" data-lang="pt-BR" style="width:100%;">🔊 Ouvir nome</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="game-tile" onclick="startMemoryGame('ingles')"><span style="font-size:2.2em;">🃏</span><strong>Jogo da Memória</strong><span style="font-size:0.84rem; color:var(--text-muted);">Combine os pares com figuras!</span></button>
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="Jogo da Memória!" data-lang="pt-BR" style="width:100%;">🔊 Ouvir nome</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="game-tile" onclick="startFlipCardsGame('all')"><span style="font-size:2.2em;">🔄</span><strong>Cartinhas Mágicas</strong><span style="font-size:0.84rem; color:var(--text-muted);">Áudio nativo + significado em português!</span></button>
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="Cartinhas Mágicas!" data-lang="pt-BR" style="width:100%;">🔊 Ouvir nome</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.84rem; color:var(--text-muted);">Ligue cada desenho ao seu par!</span></button>
+              <button type="button" class="audio-btn audio-btn-mini" data-speak="Ligar os Pontos!" data-lang="pt-BR" style="width:100%;">🔊 Ouvir nome</button>
+            </div>
+          </div>
+        ` : `
+          <div class="games-hub-grid">
             <button type="button" class="game-tile" style="border-color:#F59E0B; background:#FFFBEB;" onclick="startUnscrambleGame()"><span style="font-size:2.2em;">🧩</span><strong>Desembaralhe a Frase (inFlux!)</strong><span style="font-size:0.84rem; color:#92400E;">Frases da p. 108, Unit 3 &amp; Unit 4!</span></button>
             <button type="button" class="game-tile" style="border-color:#2563EB; background:#EFF6FF;" onclick="startWordSearchGame(0)"><span style="font-size:2.2em;">🔍</span><strong>Caça-Palavras (10 Tabuleiros!)</strong><span style="font-size:0.84rem; color:#1E40AF;">Frutas, Verduras, Brinquedos, 11–20 &amp; Emoções!</span></button>
             <button type="button" class="game-tile" style="border-color:#0F766E; background:#F0FDFA;" onclick="startDialogGame(0)"><span style="font-size:2.2em;">💬</span><strong>Complete o Diálogo &amp; Perto/Longe</strong><span style="font-size:0.84rem; color:#115E59;">pp. 68, 74, 76 e 108 do livro de Inglês!</span></button>
             <button type="button" class="game-tile" onclick="startCrosswordGame(0)"><span style="font-size:2.2em;">🔤</span><strong>22 Cruzadinhas (incl. Brinquedos p. 91)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Prova Sábado, Inglês, Espanhol &amp; Escola!</span></button>
-          `;
+            <button type="button" class="game-tile" onclick="startListenPointGame('all')"><span style="font-size:2.2em;">👂</span><strong>Listen &amp; Point (EN + ES)</strong><span style="font-size:0.84rem; color:var(--text-muted);">Ouça, use 🐢 Devagar e descubra!</span></button>
+            <button type="button" class="game-tile" onclick="startMemoryGame('ingles')"><span style="font-size:2.2em;">🃏</span><strong>Memória Multidisciplinar</strong><span style="font-size:0.84rem; color:var(--text-muted);">Inglês, Prova inFlux, Espanhol, Contas e Ciências!</span></button>
+            <button type="button" class="game-tile" onclick="startFlipCardsGame('all')"><span style="font-size:2.2em;">🔄</span><strong>Flashcards Viráveis</strong><span style="font-size:0.84rem; color:var(--text-muted);">Áudio nativo + significado em português!</span></button>
+            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.84rem; color:var(--text-muted);">Unit 3, Unit 4, Espanhol, Matemática &amp; Ciências!</span></button>
+          </div>
+        `;
 
         content.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h2 class="section-title" style="margin:0;">🎮 Escolha um Jogo!</h2>
             <span style="font-size:0.82rem; font-weight:900; background:#FEF3C7; color:#92400E; padding:4px 10px; border-radius:999px;">⭐ Jogos hoje: ${Math.min(DAILY_GAME_STAR_CAP, gStarsToday)}/${DAILY_GAME_STAR_CAP}</span>
           </div>
-          <div class="games-hub-grid">
-            ${extraTiles}
-            <button type="button" class="game-tile" onclick="startListenPointGame('all')"><span style="font-size:2.2em;">👂</span><strong>${isLiz ? 'Ouvir e Tocar (Figuras)' : 'Listen &amp; Point (EN + ES)'}</strong><span style="font-size:0.84rem; color:var(--text-muted);">Ouça, use 🐢 Devagar e descubra!</span></button>
-            <button type="button" class="game-tile" onclick="startMemoryGame('ingles')"><span style="font-size:2.2em;">🃏</span><strong>${isLiz ? 'Jogo da Memória' : 'Memória Multidisciplinar'}</strong><span style="font-size:0.84rem; color:var(--text-muted);">${isLiz ? 'Combine os pares com figuras!' : 'Inglês, Prova inFlux, Espanhol, Contas e Ciências!'}</span></button>
-            <button type="button" class="game-tile" onclick="startFlipCardsGame('all')"><span style="font-size:2.2em;">🔄</span><strong>${isLiz ? 'Cartinhas Mágicas' : 'Flashcards Viráveis'}</strong><span style="font-size:0.84rem; color:var(--text-muted);">Áudio nativo + significado em português!</span></button>
-            <button type="button" class="game-tile" onclick="startMatchPairsGame(0)"><span style="font-size:2.2em;">🔗</span><strong>Ligar os Pontos</strong><span style="font-size:0.84rem; color:var(--text-muted);">${isLiz ? 'Ligue cada desenho ao seu par!' : 'Unit 3, Unit 4, Espanhol, Matemática &amp; Ciências!'}</span></button>
-          </div>
+          ${lizTiles}
         `;
         return;
       }
@@ -4048,8 +4144,8 @@
             <h3 style="font-size:1.08em;">${escapeHTML(p.title)}</h3>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-outline" aria-label="Tabuleiro anterior" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
-            <button type="button" class="btn-outline" aria-label="Próximo tabuleiro" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
+            <button type="button" class="btn-outline" aria-label="Tabuleiro anterior" style="min-width:48px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" aria-label="Próximo tabuleiro" style="min-width:48px; padding:6px 10px;" onclick="startWordSearchGame(${gameState.idx + 1})">▶️</button>
           </div>
         </div>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">Toque na <strong>primeira</strong> e na <strong>última letra</strong> (ou em todas as letras) de cada palavra!</p>
@@ -4117,7 +4213,7 @@
         `;
       }).join('');
 
-      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" style="min-height:44px;" data-dialog-word="${escapeHTML(w)}" onclick="pickDialogWord(this.dataset.dialogWord)">${escapeHTML(w)}</button>`).join('');
+      const bankHTML = d.wordBank.map(w => `<button type="button" class="word-chip-btn" data-dialog-word="${escapeHTML(w)}" onclick="pickDialogWord(this.dataset.dialogWord)">${escapeHTML(w)}</button>`).join('');
 
       content.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -4126,8 +4222,8 @@
             <p style="font-size:0.88em; color:#334155; font-weight:700;">${escapeHTML(d.scene)}</p>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startDialogGame(${gameState.idx - 1})">◀️</button>
-            <button type="button" class="btn-outline" style="min-width:44px; min-height:44px; padding:6px 10px;" onclick="startDialogGame(${gameState.idx + 1})">▶️</button>
+            <button type="button" class="btn-outline" style="min-width:48px; padding:6px 10px;" onclick="startDialogGame(${gameState.idx - 1})">◀️</button>
+            <button type="button" class="btn-outline" style="min-width:48px; padding:6px 10px;" onclick="startDialogGame(${gameState.idx + 1})">▶️</button>
           </div>
         </div>
         ${linesHTML}
@@ -4148,7 +4244,7 @@
       const isLiz = isYoungProfile();
       const rawBank = isLiz ? GAMES_VOCAB_BANK.liz : GAMES_VOCAB_BANK.ester;
       const bank = cat === 'all' ? rawBank : rawBank.filter(x => x.cat === cat);
-      const targets = shuffleArray(bank).slice(0, isLiz ? 5 : 6);
+      const targets = pickFreshGameItems(bank, isLiz ? 5 : 6, `lp_${state.activeProfile}_${cat}`);
       const questions = targets.map(t => ({
         target: t,
         options: shuffleArray([t, ...shuffleArray(bank.filter(x => x.id !== t.id)).slice(0, isLiz ? 2 : 3)])
@@ -4238,7 +4334,7 @@
       const isLiz = isYoungProfile();
       let pairs = [];
       if (isLiz) {
-        const chosen = shuffleArray(GAMES_VOCAB_BANK.liz).slice(0, 4);
+        const chosen = pickFreshGameItems(GAMES_VOCAB_BANK.liz, 4, `mem_liz`);
         pairs = chosen.map(it => ({ pairId: it.id, a: { emoji: it.emoji, label: it.target, speak: it.target, lang: it.lang }, b: { emoji: it.emoji, label: it.pt, speak: it.pt, lang: 'pt-BR' } }));
       } else if (variant === 'math') {
         const qs = generateMathQuizQuestions(2, 6);
@@ -4256,7 +4352,7 @@
         const pool = variant === 'espanhol'
           ? GAMES_VOCAB_BANK.ester.filter(x => x.cat === 'espanhol')
           : (variant === 'influx' ? GAMES_VOCAB_BANK.ester.filter(x => x.cat === 'influx') : GAMES_VOCAB_BANK.ester.filter(x => x.cat === 'ingles'));
-        pairs = shuffleArray(pool).slice(0, 6).map(it => ({ pairId: it.id, a: { emoji: it.emoji, label: it.target, speak: it.target, lang: it.lang }, b: { emoji: '🇧🇷', label: it.pt, speak: it.pt, lang: 'pt-BR' } }));
+        pairs = pickFreshGameItems(pool, 6, `mem_ester_${variant}`).map(it => ({ pairId: it.id, a: { emoji: it.emoji, label: it.target, speak: it.target, lang: it.lang }, b: { emoji: '🇧🇷', label: it.pt, speak: it.pt, lang: 'pt-BR' } }));
       }
       const deck = [];
       pairs.forEach((p, idx) => { deck.push({ uid: `a-${idx}`, pairId: p.pairId, ...p.a, flipped: false, matched: false }); deck.push({ uid: `b-${idx}`, pairId: p.pairId, ...p.b, flipped: false, matched: false }); });
@@ -4311,7 +4407,7 @@
       const isLiz = isYoungProfile();
       const raw = isLiz ? GAMES_VOCAB_BANK.liz : GAMES_VOCAB_BANK.ester;
       const pool = cat === 'all' ? raw : raw.filter(x => x.cat === cat);
-      const deck = shuffleArray(pool).slice(0, isLiz ? 8 : 10);
+      const deck = pickFreshGameItems(pool, isLiz ? 8 : 10, `fc_${state.activeProfile}_${cat}`);
       gameState = { mode: 'flipCards', cat, queue: deck, total: deck.length, mastered: 0, flipped: false, completed: false };
       renderGamesView();
       if (isLiz && deck.length) {
@@ -4657,7 +4753,7 @@
       if (prevEl) prevEl.textContent = dadLizDraftPin.length ? dadLizDraftPin.join(' ') + (dadLizDraftPin.length < 3 ? ' ...' : ' ✅') : 'Manter atual';
       const box = document.getElementById('dad-liz-emoji-picker');
       if (!box) return;
-      box.innerHTML = LIZ_PIN_EMOJIS.map(em => `<button type="button" class="btn-outline" style="min-width:44px; min-height:44px; font-size:1.3rem; padding:4px 8px;" onclick="pickDadLizEmoji('${em}')">${em}</button>`).join('');
+      box.innerHTML = LIZ_PIN_EMOJIS.map(em => `<button type="button" class="btn-outline" style="min-width:48px; font-size:1.3rem; padding:4px 8px;" onclick="pickDadLizEmoji('${em}')">${em}</button>`).join('');
     }
     function pickDadLizEmoji(em) {
       if (dadLizDraftPin.length >= 3) dadLizDraftPin = [];
@@ -4682,6 +4778,8 @@
       document.getElementById('dad-pick-liz')?.classList.toggle('active', dadInspectPid === 'liz');
       document.getElementById('dad-profile-name').textContent = prof.name;
       document.getElementById('dad-stats-name').textContent = prof.name;
+      const bonusNameEl = document.getElementById('dad-bonus-name');
+      if (bonusNameEl) bonusNameEl.textContent = prof.name;
       document.getElementById('reward-input').value = prof.rewardText;
       document.getElementById('pin-enabled-toggle').checked = Boolean(state.pinLockEnabled);
       document.getElementById('pin-ester-input').value = '';
@@ -4734,6 +4832,27 @@
         </div>
         ${rows}
       `;
+    }
+
+    function dadGrantStars(amount, both = false) {
+      const qty = Math.round(Number(amount) || 0);
+      if (qty <= 0) { showToast('Digite uma quantidade maior que 0.'); return; }
+      const targets = both ? ['ester', 'liz'] : [dadInspectPid || 'ester'];
+      const todayBr = new Date().toLocaleDateString('pt-BR');
+      targets.forEach(pid => {
+        const p = state.profiles[pid];
+        if (!p) return;
+        p.stars = (Number(p.stars) || 0) + qty;
+        if (!Array.isArray(p.history)) p.history = [];
+        p.history.unshift({ date: todayBr, topic: '🎁 Bônus do Papai (Bom comportamento)', stars: qty });
+      });
+      const inp = document.getElementById('dad-custom-stars');
+      if (inp) inp.value = '';
+      saveState(state);
+      updateStarCounter();
+      renderDadPanel();
+      if (document.getElementById('home-view') && !document.getElementById('home-view').classList.contains('hidden')) renderHome();
+      showToast(both ? `🎁 +${qty} ⭐ depositadas para Ester e Liz!` : `🎁 +${qty} ⭐ depositadas para ${state.profiles[targets[0]]?.name || ''}!`);
     }
 
     function savePinSettings() {
@@ -4817,14 +4936,57 @@
       cloudPushTimer = setTimeout(() => pushCloudState(false), 1500);
     }
 
+    function mergeProfileStates(localP, cloudP) {
+      if (!localP) return cloudP;
+      if (!cloudP) return localP;
+      const lTs = Number(localP.updatedAt || 0);
+      const cTs = Number(cloudP.updatedAt || 0);
+      const newer = cTs >= lTs ? cloudP : localP;
+      const unionArr = (a, b) => [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
+      const mergedDailyEarned = { ...(localP.dailyEarned || {}), ...(cloudP.dailyEarned || {}) };
+      Object.keys(mergedDailyEarned).forEach(k => {
+        mergedDailyEarned[k] = Math.max(Number(localP.dailyEarned?.[k] || 0), Number(cloudP.dailyEarned?.[k] || 0));
+      });
+      const mergedDailyWorldDone = { ...(localP.dailyWorldDone || {}), ...(cloudP.dailyWorldDone || {}) };
+      Object.keys(mergedDailyWorldDone).forEach(k => {
+        mergedDailyWorldDone[k] = unionArr(localP.dailyWorldDone?.[k], cloudP.dailyWorldDone?.[k]);
+      });
+      return {
+        ...newer,
+        stars: cTs >= lTs ? Number(cloudP.stars ?? newer.stars ?? 0) : Number(localP.stars ?? newer.stars ?? 0),
+        streak: Math.max(Number(localP.streak || 0), Number(cloudP.streak || 0)),
+        completedLessonIds: unionArr(localP.completedLessonIds, cloudP.completedLessonIds),
+        seenQuestionIds: unionArr(localP.seenQuestionIds, cloudP.seenQuestionIds),
+        ownedIds: unionArr(localP.ownedIds, cloudP.ownedIds),
+        weeklyDaysDone: unionArr(localP.weeklyDaysDone, cloudP.weeklyDaysDone),
+        dailyEarned: mergedDailyEarned,
+        dailyWorldDone: mergedDailyWorldDone,
+        updatedAt: Math.max(lTs, cTs)
+      };
+    }
+
+    function mergeCloudStates(localS, cloudS) {
+      const base = upgradeStateToV9(cloudS);
+      const loc = upgradeStateToV9(localS);
+      return {
+        ...base,
+        updatedAt: Math.max(Number(loc.updatedAt || 0), Number(base.updatedAt || 0), Date.now()),
+        profiles: {
+          ester: mergeProfileStates(loc.profiles?.ester, base.profiles?.ester),
+          liz: mergeProfileStates(loc.profiles?.liz, base.profiles?.liz)
+        }
+      };
+    }
+
     async function pullCloudState(manual = false) {
       if (isGuestSession) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) { setSyncPill('error', '📴 Offline'); return; }
       const cfg = loadSyncCfg();
       if (!cfg.url || !cfg.code) return;
       setSyncPill('syncing', '🔄 Sincronizando...');
       try {
         const sep = cfg.url.includes('?') ? '&' : '?';
-        const res = await fetch(`${cfg.url}${sep}code=${encodeURIComponent(cfg.code)}`);
+        const res = await fetchWithTimeout(`${cfg.url}${sep}code=${encodeURIComponent(cfg.code)}`, {}, 8000);
         const data = await res.json();
         if (data && data.ok && data.state && data.state.profiles) {
           const remoteEpoch = Number(data.state.resetEpoch) || 0;
@@ -4839,8 +5001,8 @@
           }
           const rTs = Number(data.updatedAt || data.state.updatedAt || 0);
           if (rTs > (state.updatedAt || 0) || manual) {
-            state = upgradeStateToV9(data.state);
-            state.updatedAt = rTs || Date.now();
+            state = mergeCloudStates(state, data.state);
+            state.updatedAt = Math.max(rTs || 0, state.updatedAt || 0, Date.now());
             saveState(state, true);
             if (unlockedSessionProfiles[state.activeProfile]) switchProfile(state.activeProfile || 'ester');
             if (manual) showToast('☁️ Atualizado da nuvem!');
@@ -4852,6 +5014,7 @@
 
     async function pushCloudState(showToastOk = false) {
       if (isGuestSession) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) { setSyncPill('error', '📴 Offline'); return; }
       const cfg = loadSyncCfg();
       if (!cfg.url || !cfg.code) return;
       setSyncPill('syncing', '⏳ Salvando...');
@@ -4864,11 +5027,11 @@
           pinLockEnabled: Boolean(state.pinLockEnabled),
           profiles: { ester: state.profiles.ester, liz: state.profiles.liz }
         };
-        const res = await fetch(cfg.url, {
+        const res = await fetchWithTimeout(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'push', code: cfg.code, updatedAt: payloadState.updatedAt, state: payloadState })
-        });
+        }, 8000);
         const data = await res.json();
         if (data && data.ok) {
           setSyncPill('ok', '☁️ Sincronizado');
